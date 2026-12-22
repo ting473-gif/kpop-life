@@ -92,6 +92,8 @@ body{overflow-wrap:anywhere}textarea.gr{resize:none;overflow:hidden;line-height:
 textarea.gr.bigT{min-height:220px}
 .bl{display:table;max-width:100%;background:var(--s3);border-radius:4px 14px 14px 14px;padding:6px 11px;margin-top:5px}.zh{white-space:pre-line}.mine{text-align:right;margin:10px 0}.me8{display:table;margin:4px 0 0 auto;max-width:85%;text-align:left;background:var(--ac);color:var(--on,#1c1626);border-radius:14px 4px 14px 14px;padding:7px 12px}
 .st8{padding:11px 0;border-top:1px solid var(--ln)}.st8:first-child{border-top:0;padding-top:0}.s1{display:flex;align-items:center;gap:8px;margin-bottom:6px}.s1 strong{font-size:17px}.s1 b{white-space:nowrap}.s1 .tagd{margin-right:auto}.spk{width:60px;height:18px;flex:none}.spk polyline{fill:none;stroke:var(--ac);stroke-width:1.5;vector-effect:non-scaling-stroke}.s2{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dm);margin-top:5px}.s2 .up{color:var(--ok)}.s2 .dn{color:var(--no)}.s2 .r{margin-left:auto}.st8 .bar{height:6px}
+
+.sw12{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -1361,7 +1363,7 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);S.sch.gi=gr10();S.sch.sk=sysK();
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);S.sch.gi=gr10();S.sch.sk=sysK();mig12(S);
   dress();S.fit=fit9()||S.fit;startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
@@ -1480,13 +1482,13 @@ function acts(){
     if(a>=11&&!S.co_)A('aud','🏢','公司徵選','HYBE、SM、JYP、YG 與中小型');
     if(S.vis&&!S.vis.arc)A('arc','🪪','辦外國人登錄證','入境 90 天內要辦');
     if(S.co_&&!S.deb&&a>=15&&S.showN<2)A('pitch','📺','爭取選秀出演','向公司毛遂自薦',S.once.pitch);
-    if(S.deb){A('cb','💿','回歸活動',S.t-S.cbT<2?'下一季才能再回歸':'選概念、拍 MV、打歌',S.t-S.cbT<2);A('live','📡','開直播','漲粉，小心用字',S.once.live);A('sign','✍️','簽售會','人氣、簽售後記',S.once.sign);A('ad','💎','代言邀約',S.fan>=50000?'團體與個人高奢':'粉絲 5 千起',S.fan<5000||S.once.ad);if(S.fan>=35000)A('gig','🌏','世界巡演','含家鄉場',S.once.gig)}
+    if(S.deb){A('cb','💿','回歸活動',S.t-S.cbT<2?'下一季才能再回歸':'選概念、拍 MV、打歌',S.t-S.cbT<2);A('gv','🎬','自製團綜',cd12()?`活動期還有 ${cd12()} 天`:(S.om.gv||0)>=2?'這個月拍滿兩集了':`空白期熱度 ${Math.round(S.ht)}`,cd12()||(S.om.gv||0)>=2);A('live','📡','開直播','漲粉，小心用字',S.once.live);A('sign','✍️','簽售會','人氣、簽售後記',S.once.sign);A('ad','💎','代言邀約',S.fan>=50000?'團體與個人高奢':'粉絲 5 千起',S.fan<5000||S.once.ad);if(S.fan>=35000)A('gig','🌏','世界巡演','含家鄉場',S.once.gig)}
     if((S.deb||a>=19)&&S.mo<800000)A('ask','🙏','向家人求助','依家境與父母支持',S.once.ask);
     if(a>=12&&S.loc.c!=='KR'&&(S.co_||S.par>=65&&S.p.w!=='poor'))A('move','✈️','搬到首爾','轉入韓國學校');
     if(S.sch.st==='in'||S.sch.st==='out'&&S.edu<3&&stg()!=='pre'&&a<19||S.edu===3&&S.sch.st!=='wait')A('trans','🏫',S.sch.st==='in'?'轉學':S.edu>=3?'報考大學':'重返校園','自己選學校');
   }
   if(S.kidAg||a>=13)A('model','📸',a<13?'童模通告':'平面模特兒通告',S.om.model?'這個月已經試鏡過':'收入、魅力，每月一次',S.om.model);else A('agent','📇','找童模經紀人','開啟童模支線');
-  A('home','🏠',S.abroad?'和家人視訊':'陪家人','父母支持、心理');A('rest','🛌','好好休息','體力');o.push(...moreA());const F1='arc cb live sign ad gig ask pitch'.split(' ');return[...o.filter(x=>F1.includes(x.id)),...o.filter(x=>!F1.includes(x.id))];
+  A('home','🏠',S.abroad?'和家人視訊':'陪家人','父母支持、心理');A('rest','🛌','好好休息','體力');o.push(...moreA());const F1='arc cb gv live sign ad gig ask pitch'.split(' ');return[...o.filter(x=>F1.includes(x.id)),...o.filter(x=>!F1.includes(x.id))];
 }
 const FREE=new Set(['move','trans']);
 function act0(id,arg,free,kd11){
@@ -1495,7 +1497,7 @@ function act0(id,arg,free,kd11){
   if(id==='lang'&&!arg)return dlg(`<h2>想學哪一種語言？</h2>${LEARN().map(l=>`<button class="btn" data-a="act:lang|${l}">${LG[l]}<small>目前熟練度 ${Math.floor(prof(l))}</small></button>`).join('')}<button class="btn c" data-a="close">取消</button>`);
   if((id==='dance'||id==='vocal')&&!arg)return studio(id);
   if(id==='aud')return openS('aud');
-  if(id==='cb'&&!arg)return cbD();
+  if(id==='cb'&&!arg)return cbD();if(id==='gv'&&!arg)return gvD();
   if(id==='song')return arg?songDo(arg):songD();
   if(id==='ad')return arg?adGo(arg):adD();
   if(id==='move'&&!arg)return dlg(`<h2>搬到首爾</h2><p style="margin:8px 0">居住地會改成韓國首爾，商店、學校、教室和 NPC 語言都會跟著改變。</p><label class="fld"><span>想住在哪一區</span><input class="in" id="mv" placeholder="自由填寫"></label><button class="btn pri" data-a="move">搬過去</button><button class="btn c" data-a="close">先不要</button>`);
@@ -1622,7 +1624,7 @@ function schedH(){
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
-  ${mateH()}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
+  ${mateH()}${fanBox12()}${S.deb?`<button class="btn" data-a="mel12">📈 音源榜單<small>${S.mel[0]?`《${esc(S.mel[0].n)}》MelOn ${rt12(S.mel[0].h[S.mel[0].h.length-1])}`:'下次發歌後開始計算'}</small></button>`:''}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
   <div class="sec"><h3>人生紀錄</h3></div>${logH()||'<p class="dm sm">你的故事會寫在這裡。</p>'}`;
 }
 function kakaoH(){
@@ -1652,7 +1654,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -1753,7 +1755,8 @@ function extra(id,arg){
   else if(id==='cb'){
     const c=CB[+arg],own=c[1]==='co';owe('mv',{big:0,mid:22e6,small:14e6}[T]);S.cbT=S.t;
     const pop=S[c[1]]*.42+S.ch*.13+S.ex*.06+S.ac*.03+lg(S.fan)*8+(S.sp-50)*.12+{big:11,mid:4,small:-4}[T]+R(-9,9),m=RI(0,5),song=songName();addForum(FORUM2.cb,{g:S.deb.g});hot(S.deb.g+' 컴백',S.deb.g+' 回歸');
-    log(`${S.deb.g} 回歸《${song}》`,`${c[0]}概念，MV 拍了兩天一夜。${S.sp>=65?'團魂讓刀群舞整齊到像同一個人。':S.sp<40?'分組練習時，大家的話很少。':''}`,eff({st:-8,ch:1}));ask('wk0',{pop,m,own,song,c:c[0],k:c[1]})}
+    log(`${S.deb.g} 回歸《${song}》`,`${c[0]}概念，MV 拍了兩天一夜。${S.sp>=65?'團魂讓刀群舞整齊到像同一個人。':S.sp<40?'分組練習時，大家的話很少。':''}`,eff({st:-8,ch:1}));mig12(S);ask('sal',{pop:pop+(S.ht-45)*.06,m,own,song,c:c[0],k:c[1],lk:lk0(c[0])})}
+  else if(id==='gv')gvGo(+arg);
   else if(id==='live'){log('開了一場直播','你關掉大燈，只留一盞小檯燈，和大家聊了四十分鐘。',eff({fan:400+S.fan*R(.004,.014),me:2,lk:1.5,st:-5}));crisis('直播')}
   else if(id==='sign'){const x=fan('warm'),txt=`${dF(dOf())} 簽售：${pick(['有人帶了你第一支影片的截圖來。','第七位粉絲緊張到把自己的名字寫錯。','一位粉絲問你最近睡得好不好，你愣了一下才回答。','有人送你一張手畫的小卡，背面寫滿了字。'])}`;S.sign.unshift({txt,x});S.sign.length=Math.min(S.sign.length,8);S.rev+=S.fan*25;log('簽售會',txt,eff({fan:300+S.fan*.006,me:5,fr:2,st:-8,lk:1}),'粉絲',x);crisis('簽售會')}
   else if(id==='gig')tourD();
@@ -1993,10 +1996,10 @@ QE.wk1=d=>({t:'事前預錄',p:'粉絲在寒風裡等了一整夜，舞台燈亮
   ['三次都全力跳完','舞台評價提升，體力 -14',()=>{d.pop+=6;eff({st:-14});wkEnd(d)}],['第一次就拿出最好的','保留體力，看舞蹈',()=>{d.pop+=S.da>62?4:-1;eff({st:-6});wkEnd(d)}],['先和隊友圍圈喊口號','團魂加成',()=>{spUp(5);allAff(3,-3);d.pop+=(S.sp-40)*.09;eff({st:-9});wkEnd(d)}]]});
 function wkEnd(d){
   const win=d.pop>=84,m=MS[d.m][0],sp=Math.round(S.fan*R(.25,.5)*d.pop/62)+800;S.rev+=sp*1100;const g=Math.round((2500+S.fan*R(.04,.1))*d.pop/70*{big:1.4,mid:1,small:.75}[cp().tier]);
-  {const w=Math.round(S.fan*R(2,7)*d.pop/70+2e4);addPost({k:'fc',g:`《${m}》${nm()} 直拍，${d.song}`,vw:w,like:Math.round(w*.06),fx:[],cm:[fan('dance'),fan('dance'),fan('warm')]});S.nw.yt=(S.nw.yt||0)+1}
+  {const w=Math.round((S.fan*R(2,7)*d.pop/70+2e4)*(d.vm||1));addPost({k:'fc',g:`《${m}》${nm()} 直拍，${d.song}`,vw:w,like:Math.round(w*.06),fx:[],cm:[fan('dance'),fan('dance'),fan('warm')]});S.nw.yt=(S.nw.yt||0)+1}
   if(d.own){const r=Object.keys(ROLE).filter(q=>S.sk[q]>=18);S.kom=1;S.cat.unshift({n:d.song,r:r.length?r:['ly'],h:Math.min(900,60+d.pop*2+S.fan/900),t:S.t});S.cat.length=Math.min(S.cat.length,24)}
   log(`《${d.song}》活動結束`,`${d.c}回歸，專輯賣出 ${sp.toLocaleString()} 張。${win?`在《${m}》拿下第一名。`:d.pop>=70?`登上《${m}》一位候補。`:'榜單普通，舞台直拍慢慢累積點閱。'}${d.own?'你的創作名字印在歌本上。':''}`,eff({fan:g,me:win?10:-2,[d.k]:2}));
-  if(win)S.wins=(S.wins||0)+1;if(Math.random()<.65)ask('cross',{g:fresh(allG(),'cg'),where:`《${m}》後台走廊`});ask('rev',d);if(win)ask('enc',d);
+  if(win)S.wins=(S.wins||0)+1;if(Math.random()<.65)ask('cross',{g:fresh(allG(),'cg'),where:`《${m}》後台走廊`});ask('rev',d);if(win)ask('enc',d);launch12(d,win);
 }
 QE.enc=d=>({t:'一位！無墊音安可舞台',p:`《${MS[d.m][0]}》彩紙落下，伴奏只剩節拍，麥克風收得到每一口呼吸。`,w:'韓國經紀人',x:d.x||(d.x=say('won')),o:[['全開麥唱完整首',`看歌唱 ${Math.floor(S.vo)} 與體力 ${Math.floor(S.st)}`,()=>encGo(S.vo*.75+S.st*.2+R(-10,8),1.4)],['和隊友分段唱','看團魂',()=>encGo(S.vo*.4+S.sp*.35+S.st*.15+R(-8,8),1)],['邊哭邊抱著隊友','情感滿分，實力評價看運氣',()=>{allAff(5,-5);spUp(5);encGo(R(35,72),.9)}]]});
 function encGo(s,k){const g=s>=58;post(g?'encg':'encb',{});hot(nm()+(g?' 앙코르 라이브':' 앙코르 논란'),nm()+(g?' 安可實力':' 安可爭議'));log('安可舞台',g?`現場評價 ${Math.round(s)}。論壇把清唱片段循環了一整晚。`:`現場評價 ${Math.round(s)}。有人剪出走音的那兩秒，也有人說喘才是真的。`,eff({fan:g?(S.fan*.02+800)*k:-S.fan*.004,vo:1.5,me:g?6:-5}))}
@@ -2136,7 +2139,7 @@ kakao:['KakaoTalk','💬','#f6d94e','chat'],line:['LINE','🗯️','#49c76b','ch
 bubble:['Bubble','🫧','#8ecbf5','fan'],fromm:['fromm','💌','#f59ab5','fan'],weverse:['Weverse','🪐','#4fd3c4','fan'],fans:['FANS','🎀','#b79bf7','fan'],
 ig:['Instagram','📷','#f08bb0','soc'],yt:['YouTube','▶️','#ff7a72','soc'],tt:['TikTok','🎵','#6fe0e6','soc'],x:['X','𝕏','#d5d9e2','soc'],
 th:['Threads','🧵','#c9c3d3','soc'],xhs:['小紅書','📕','#ff8a80','soc'],wb:['微博','👁️','#ffb067','soc'],
-cal:['行程','📅','#ffab8a','sys'],forum:['論壇熱搜','🔥','#ff8ba0','sys'],shop:['逛街','🛍️','#f3c27a','sys'],ward:['衣櫃','👗','#cda8f2','sys'],save:['存檔','💾','#a9b6c9','sys'],set:['設定','⚙️','#9d94ab','sys']};
+cal:['行程','📅','#ffab8a','sys'],forum:['論壇熱搜','🔥','#ff8ba0','sys'],shop:['逛街','🛍️','#f3c27a','sys'],ward:['衣櫃','👗','#cda8f2','sys'],melon:['音源榜','📈','#8fd9a8','sys'],save:['存檔','💾','#a9b6c9','sys'],set:['設定','⚙️','#9d94ab','sys']};
 const FAR={KR:'kakao',TW:'line',JP:'line',TH:'line',CN:'wechat'};
 function appOf(w){
   if(/^k\d$/.test(w))return FAR[S.hc]||'wa';if(['teach','friend','agent'].includes(w))return FAR[S.loc.c]||'wa';
@@ -2153,10 +2156,10 @@ function lockOf(a){
   if(a==='dc'&&S.fan<1500)return'粉絲 1,500 人後有應援伺服器';if(a==='wechat'&&FAR[S.hc]!=='wechat'&&S.loc.c!=='CN')return'目前沒有聯絡人';return'';
 }
 const unOf=a=>AP[a][3]==='chat'&&a!=='dc'?Object.keys(S.un).filter(w=>S.un[w]&&appOf(w)===a).reduce((n,w)=>n+S.un[w],0):S.nw[a]||0;
-const openApp=a=>{if(a==='cal'){U.tab='s';return render()}if(a==='forum'){U.tab='f';return render()}if(a==='shop'||a==='ward')return openS(a);if(a==='save'||a==='set')return a==='save'?savesD():setD();
+const openApp=a=>{if(a==='cal'){U.tab='s';return render()}if(a==='forum'){U.tab='f';return render()}if(a==='melon')return mel12();if(a==='shop'||a==='ward')return openS(a);if(a==='save'||a==='set')return a==='save'?savesD():setD();
   const l=lockOf(a);if(l)return toast(l);U.tab='a';U.app=a;U.chat=null;S.last=a;S.nw[a]=0;render()};
 function homeH(){
-  const G1=[['私人通訊',['kakao','line','wa','dc',...(lockOf('wechat')?[]:['wechat'])]],['藝人官方平台',['bubble','fromm','weverse','fans']],['社群與影音',['ig','yt','tt','x','th','xhs','wb']],['工具',['cal','forum','shop','ward','save','set']]];
+  const G1=[['私人通訊',['kakao','line','wa','dc',...(lockOf('wechat')?[]:['wechat'])]],['藝人官方平台',['bubble','fromm','weverse','fans']],['社群與影音',['ig','yt','tt','x','th','xhs','wb']],['工具',['cal','forum','melon','shop','ward','save','set']]];
   return`${G1.map(([t,l])=>`<div class="sec" style="margin-top:6px"><h3>${t}</h3></div><div class="apps">${l.map(a=>{const q=AP[a],k=lockOf(a),n=unOf(a);return`<button class="app ${k?'lk':''}" data-a="app:${a}" aria-label="${q[0]}${k?'，'+k:''}"><span class="ai" style="background:${q[2]}">${q[1]}${n?`<span class="bdg" style="left:auto;right:-6px;top:-5px">${n>99?'99+':n}</span>`:''}</span>${q[0]}</button>`}).join('')}</div>`).join('')}
   ${age()<14?'<p class="dm sm" style="margin-top:12px">未滿 14 歲，社群帳號由家長代管。</p>':''}`;
 }
@@ -2180,7 +2183,7 @@ function appH0(){
   case'weverse':return appHead(a,fanN)+`<div class="g2">${act4('wvp','發布貼文','穿搭與近況')}<button class="btn" ${S.once.live||S.ap<1||S.need.length||S.over?'disabled':''} data-a="act:live">Weverse Live<small>${S.once.live?'這一季已經直播過':'消耗 1 次行動，小心用字'}</small></button>${act4('wvr','回覆粉絲評論','韓文進步')}</div><div class="sec"><h3>粉絲貼文</h3></div>${S.dm.slice(0,6).map(x=>bub('粉絲',x)).join('')}<div class="sec"><h3>簽售後記</h3></div>${signH()}`;
   case'fans':return appHead(a,`JYP 體系專用，${fanN}`)+`<div class="g2">${act4('fnp','寫一則 FROM 貼文','粉絲好感')}${act4('fnr','看 TO 留言板並回覆','心理、韓文')}<button class="btn" ${S.once.live||S.ap<1||S.need.length||S.over?'disabled':''} data-a="act:live">開直播<small>消耗 1 次行動，小心用字</small></button></div><div class="sec"><h3>留言板</h3></div>${S.dm.slice(0,6).map(x=>bub('粉絲',x)).join('')}<div class="sec"><h3>簽售後記</h3></div>${signH()}`;
   case'ig':return appHead(a,fanN+kid)+`<div class="g2"><button class="btn pri" ${S.selfie||S.over?'disabled':''} data-a="selfie">發 OOTD 貼文<small>${S.selfie?'這個月已發布':'今日穿搭 '+ootd().score+' 分'}</small></button><button class="btn pri" ${S.chal||S.over||age()<4?'disabled':''} data-a="chalD">Reels Challenge<small>${age()<4?'4 歲後開放':S.chal?'這個月已發布':'和現實團體合拍'}</small></button></div>${act4('sty','更新限時動態','日常的一小段')}<div class="sec"><h3>貼文</h3></div>${plist(['fit','ch','st'])}<div class="sec"><h3>${kid?'家長篩選過的訊息':'粉絲私訊'}</h3></div>${S.dm.map(x=>bub('粉絲',x)).join('')||'<p class="dm sm">發出第一則貼文後會開始收到訊息。</p>'}`;
-  case'yt':return appHead(a,fanN+kid)+`<button class="btn pri" ${S.cov||S.over||age()<8?'disabled':''} data-a="cover">🎤 上傳翻唱 Cover<small>${age()<8?'8 歲後開放':S.cov?'這個月已發布':'唱得好有機會爆紅，被公司私訊'}</small></button>${act4('vlog','📹 上傳 Vlog'+(S.deb?'／團綜':''),S.deb?'和隊友一起拍，團魂提升':'記錄練習日常',age()<8)}<div class="sec"><h3>影片</h3></div>${plist(['cov','fc','vl'])}`;
+  case'yt':return appHead(a,fanN+kid)+`<button class="btn pri" ${S.cov||S.over||age()<8?'disabled':''} data-a="cover">🎤 上傳翻唱 Cover<small>${age()<8?'8 歲後開放':S.cov?'這個月已發布':'唱得好有機會爆紅，被公司私訊'}</small></button>${act4('vlog','📹 上傳 Vlog',S.deb?'和隊友一起拍，團魂提升':'記錄練習日常',age()<8)}${S.deb?`<button class="btn" data-a="gvD">🎬 拍自製團綜<small>已上架 ${S.gn||S.gc.length} 集，空白期熱度 ${Math.round(S.ht)}</small></button>`:''}<div class="sec"><h3>影片</h3></div>${plist(['cov','fc','vl'])}`;
   case'tt':return appHead(a,fanN+kid)+`${act4('tik','🎵 跟拍熱門音樂','看舞蹈，有機會在海外爆紅',age()<6)}<div class="sec"><h3>你的短影音</h3></div>${plist(['tk'])}<div class="sec"><h3>大家的二創</h3></div>${S.fan>600?feed('tt','創作者'):'<p class="dm sm">粉絲超過 600 人後會出現二創影片。</p>'}`;
   case'x':return appHead(a,'全球即時趨勢')+`<div class="pn"><h3 style="margin-bottom:6px">Trending</h3><div class="hot">${hotL()}</div></div>${S.fan>600?`<div class="sec"><h3>站姐預覽圖</h3></div>${(S.soc.pv||[]).map(x=>`<div class="post">${bub(x.w||'站姐',x.x)}${boardH(S.fit)}<p class="sm dm" style="margin-top:6px">預覽只顯示當天穿搭</p></div>`).join('')}<div class="sec"><h3>全球粉絲</h3></div>${feed('x','@fan')}`:'<p class="dm sm">粉絲超過 600 人後，這裡會出現討論你的貼文。</p>'}`;
   case'th':return appHead(a,'華語圈與亞洲粉絲討論')+act4('thp','發一段文字','用華語或英文說說近況',age()<14)+`<div class="sec"><h3>推薦</h3></div>`+(S.fan>600?feed('th','路人'):'<p class="dm sm">粉絲超過 600 人後會出現討論。</p>');
@@ -2405,7 +2408,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -2723,7 +2726,7 @@ function statH(){
   let sj='';if(sc.st==='in'&&SUBJ[sc.g]){const base=S.stu*.68+34-({e:0,m:5,h:9,u:9}[sc.lv]||0)-sc.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);sj=`<table class="num" style="margin:4px 0 0"><tr><td class="dm">科目</td><td class="dm">上次成績</td><td class="dm">現在考大約</td></tr>${sj11().map((n,i)=>{const p=l&&l.lines.find(x=>x[0]===n);return`<tr><td>${esc(n)}</td><td>${p?esc(p[1]):'尚無'}</td><td>${esc(gs(sc.g,cl(base+(i===1&&prof('en')>40?5:0),5,100),sc.lv))}</td></tr>`}).join('')}</table>`}
   else if(l)sj=`<table class="num" style="margin:4px 0 0">${l.lines.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`;
   return`<p class="dm sm" style="margin:2px 2px 4px">數值滿分 100，顯示到小數第二位。小線圖是最近 30 天的變化。</p>
-  ${sec('舞台實力',R1(['da','vo','ra','ex','ac','ch']))}${sec('創作',R1(['co','ly','cp','ar'])+`<p class="sm dm" style="margin-top:8px">登記作品 ${S.songs||0} 首</p>`)}
+  ${sec('舞台實力',R1(['da','vo','ra','ex','ac','ch','va']))}${sec('創作',R1(['co','ly','cp','ar'])+`<p class="sm dm" style="margin-top:8px">登記作品 ${S.songs||0} 首</p>`)}
   ${sec('學業',row8('stu','課業')+sj+`<button class="btn" data-a="sch10">🏫 學校與學制<small>${esc(sc.st==='in'?sc.name+'，':'')}${esc(lab10())}</small></button>`+`<p class="sm dm" style="margin-top:8px">${sc.st==='in'?`${esc(sc.name)}，出勤率 ${(100-sc.abs).toFixed(1)}%`:'目前沒有在學校上課'}${l?`。上次總評 ${esc(l.label)}`:''}</p>`)}
   ${sec('語言',ls.map(x=>x===S.p.mo?`<div class="st8"><div class="s1"><b>${LG[x]}</b><span class="tagd">母語</span><strong class="num" style="margin-left:auto">100.00</strong></div><div class="bar"><i style="width:100%"></i></div></div>`:row8('@'+x,LG[x])).join(''),'25 以下大多看不懂，66 以上可以完整翻譯')}
   ${sec('身心與人際',R1(['st','me','fr','par',...(S.deb?['sp']:[])]))}
@@ -3053,11 +3056,168 @@ function cv11(){
   <h3 style="margin-top:14px">學歷</h3>${edh().length?`<table>${edh().map(e=>row(esc((e.a||'')+(e.b?'～'+e.b:e.k==='G'?'':'～')),`${esc(e.n)}<br><span class="dm sm">${e.k==='G'?'同等學歷':esc(kl11(e.k,e.lv))}${e.dp?'，'+esc(e.dp):''}${e.r?'，'+esc(e.r):e.k==='G'?'':'，在學中'}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有入學紀錄。</p>'}
   <h3 style="margin-top:14px">升學考試</h3>${(S.xh||[]).length?`<table>${S.xh.map(e=>row(e.y,`${esc(e.n)}<br><span class="dm sm">${esc(e.v)}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有參加過。</p>'}
   <h3 style="margin-top:14px">舞蹈與聲樂</h3>${(S.sth||[]).length?`<table>${S.sth.map(e=>row(e.d==='dance'?'舞蹈':'歌唱',`${esc(e.n)}<br><span class="dm sm">${esc(skd(e.d,e.k)[1])}${e.c?`，上過 ${e.c} 堂`:''}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有選過教室。</p>'}
-  ${S.co_||S.deb?`<h3 style="margin-top:14px">演藝經歷</h3><table>${S.co_?row('公司',esc(S.co_)):''}${S.deb?row('團體',esc(S.deb.g)):''}</table>`:''}<button class="btn c" data-a="close">關閉</button>`);
+  ${S.co_||S.deb?`<h3 style="margin-top:14px">演藝經歷</h3><table>${S.co_?row('公司',esc(S.co_)):''}${S.deb?row('團體',esc(S.deb.g)):''}${f12()?row('粉絲名',esc(f12().n)+'<br><span class="dm sm">'+esc(f12().cn)+'，'+SH12[f12().s]+'手燈</span>'):''}${S.mir?row('音源','逆襲第一 '+S.mir+' 次'):''}</table>`:''}<button class="btn c" data-a="close">關閉</button>`);
 }
 const EDL=['尚無','國小','國中','高中','大學'];
 {const A=(k,c,o)=>{const q=CT[k]&&CT[k].ct[c];if(q)for(const f in o)q[f]=[...new Set([...(q[f]||[]),...o[f]])]};
 A('FR','巴黎',{vocal:['Conservatoire Nadia et Lili Boulanger','Conservatoire à rayonnement régional de Paris']});A('FR','里昂',{vocal:['Conservatoire de Lyon']});A('FR','馬賽',{vocal:['Conservatoire Pierre Barbizet']});A('DE','慕尼黑',{dance:['Iwanson International'],vocal:['Münchner Singschul’']});A('IT','羅馬',{vocal:['Conservatorio Santa Cecilia']});A('IT','米蘭',{vocal:['Civica Scuola di Musica Claudio Abbado']});A('ES','巴塞隆納',{vocal:['Taller de Músics']});A('US','芝加哥',{vocal:['Old Town School of Folk Music']});A('US','舊金山',{vocal:['Community Music Center']});A('PT','里斯本',{vocal:['Hot Clube de Portugal']})}
+/* ---------- 第十二部：美容室造型、粉絲名與手燈、音源榜、自製團綜 ---------- */
+EN.va='藝能感';SKN.va='藝能感';
+function mig12(s){if(s.va===undefined)s.va=Math.round((s.ch*.35+s.fr*.2)*100)/100;if(s.ht===undefined)s.ht=s.deb?48:0;if(!s.mel)s.mel=[];if(!s.gc)s.gc=[];if(!s.hd)s.hd=0;if(!s.lks)s.lks=[]}
+
+/* ===== 一、美容室 샵 ===== */
+/* 名稱|顏色|五種概念的合適度（清新 強烈 Hip-hop 抒情 自作）|漂髮次數 */
+const LK={
+h:[['黑髮','#1d1a22',[8,7,6,9,8],0],['深棕','#4a2f24',[9,5,5,9,8],0],['蜜糖棕','#8f5f38',[9,5,6,8,7],1],['亮金','#e5c67f',[6,8,8,5,6],3],['銀灰','#bcc0cb',[4,9,8,6,7],3],['櫻花粉','#eda8bc',[9,5,6,6,6],3],['火紅','#b92a33',[4,9,8,3,6],2],['霧藍','#5e7fb5',[5,8,8,6,7],3],['薄荷綠','#7fc4a6',[5,7,9,3,6],3],['薰衣草紫','#a993d6',[7,7,6,8,7],3],['黑髮白挑染','#3a3742',[4,10,9,4,7],2]],
+s:[['長直髮','',[8,7,5,9,7]],['大波浪','',[7,7,4,9,7]],['高馬尾','',[8,9,8,4,6]],['層次狼尾','',[4,9,9,5,8]],['齊長短髮','',[8,7,7,7,8]],['微濕背頭','',[2,9,8,6,6]]],
+m:[['透明感水光','#f3c3bd',[9,3,4,8,7]],['蜜桃腮紅','#f2a58d',[10,2,4,6,6]],['貓眼煙燻','#4a4050',[1,10,8,4,6]],['水鑽眼淚','#cfe3f7',[6,8,6,9,7]],['金屬亮片','#d6b35c',[4,8,10,2,6]],['裸妝雀斑','#c98f6d',[8,4,6,7,9]]],
+o:[['學院制服','#4a5a86',[10,4,5,5,6]],['白色蕾絲','#f1ece6',[9,3,1,9,6]],['黑色皮革','#1f1c24',[0,10,8,2,5]],['機能賽車服','#c23b3b',[4,9,9,1,6]],['寬版街頭','#6d7a52',[4,6,10,2,8]],['剪裁西裝','#39394a',[3,9,6,8,8]],['緞面禮服','#8d6fb0',[4,5,1,10,6]],['Y2K 牛仔','#6f95c2',[8,6,9,3,8]]]};
+const LKN={h:'髮色',s:'髮型',m:'妝容',o:'打歌服'},ci12=c=>Math.max(0,CB.findIndex(x=>x[0]===c));
+const lk0=c=>{const i=ci12(c),f={};for(const k in LK){const a=LK[k].map((x,j)=>j).sort((p,q)=>LK[k][q][2][i]-LK[k][p][2][i]);f[k]=a[RI(0,5)]}return f};
+function base12(l,c){const i=ci12(c),W={h:.3,s:.13,m:.22,o:.35};let v=0;for(const k in W)v+=LK[k][l[k]][2][i]*10*W[k];const p=S.lks[0];if(p&&p.o===l.o)v-=6;return v-Math.max(0,S.hd-40)*.35}
+/* 造型示意圖 */
+function face12(l){
+  const h=LK.h[l.h][1],m=LK.m[l.m],o=LK.o[l.o][1],s=l.s,sk='#f0cdb8',dk=l.m===2,tip=l.h===10?'#e9e6ef':h;
+  const back=[`<path d="M28 44Q26 12 60 12T92 44V104H28Z" fill="${h}"/>`,`<path d="M27 44Q24 11 60 11T93 44Q101 58 94 70Q103 84 93 104H27Q17 84 26 70Q19 58 27 44Z" fill="${h}"/>`,`<path d="M74 16Q104 8 104 52Q104 78 96 92Q92 60 76 34Z" fill="${h}"/><path d="M34 46Q30 14 60 14T86 46V54H34Z" fill="${h}"/>`,`<path d="M30 46Q28 12 60 12T90 46L93 72 86 68 90 92 78 80H42L30 92 34 68 27 72Z" fill="${h}"/>`,`<path d="M27 46Q25 12 60 12T93 46V76H27Z" fill="${h}"/>`,`<path d="M33 44Q32 13 60 12T87 44V54H33Z" fill="${h}"/>`][s];
+  const fr=s===5?`<path d="M35 40Q38 18 60 18T85 40Q74 27 60 27T35 40Z" fill="${h}"/>`:`<path d="M34 50Q32 20 60 19T86 50Q82 36 72 33Q58 42 40 38Q36 42 34 50Z" fill="${h}"/>`;
+  return`<svg viewBox="0 0 120 128" role="img" aria-label="造型示意圖" style="width:118px;flex:none;background:var(--s2);border-radius:14px">${back}<path d="M52 76H68V92H52Z" fill="#e3b9a2"/><path d="M16 128Q18 96 50 90L60 98 70 90Q102 96 104 128Z" fill="${o}" stroke="rgba(255,255,255,.18)"/>${l.o===0||l.o===5?'<path d="M50 90L60 112 70 90" fill="#f7f3f0"/><path d="M58 100H62L64 118 60 122 56 118Z" fill="#a5333f"/>':l.o===3?'<path d="M34 98L46 128M86 98L74 128" stroke="#fff" stroke-width="4"/>':l.o===1||l.o===6?'<path d="M40 94Q60 112 80 94" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="2 3"/>':'<path d="M60 98V128" stroke="rgba(255,255,255,.35)" stroke-width="2"/>'}<ellipse cx="60" cy="54" rx="25" ry="30" fill="${sk}"/><ellipse cx="45" cy="64" rx="6" ry="3.6" fill="${m[1]}" opacity="${dk?.12:.6}"/><ellipse cx="75" cy="64" rx="6" ry="3.6" fill="${m[1]}" opacity="${dk?.12:.6}"/>${dk?'<path d="M39 53Q48 46 57 54L54 57Q47 52 38 57ZM81 53Q72 46 63 54L66 57Q73 52 82 57Z" fill="#4a4050"/>':''}<ellipse cx="49" cy="55" rx="3.4" ry="4" fill="#2b2230"/><ellipse cx="71" cy="55" rx="3.4" ry="4" fill="#2b2230"/><circle cx="50.2" cy="53.6" r="1.1" fill="#fff"/><circle cx="72.2" cy="53.6" r="1.1" fill="#fff"/>${l.m===3?'<g fill="#e8f3ff"><circle cx="46" cy="62" r="1.3"/><circle cx="45" cy="66.5" r="1.1"/><circle cx="74" cy="62" r="1.3"/><circle cx="75" cy="66.5" r="1.1"/></g>':l.m===4?'<g fill="#e7c566"><circle cx="43" cy="49" r="1.2"/><circle cx="47" cy="47.5" r="1"/><circle cx="73" cy="47.5" r="1"/><circle cx="77" cy="49" r="1.2"/></g>':l.m===5?'<g fill="#b87a59"><circle cx="54" cy="63" r=".8"/><circle cx="58" cy="65" r=".8"/><circle cx="63" cy="65" r=".8"/><circle cx="67" cy="63" r=".8"/></g>':''}<path d="M54 72Q60 76 66 72" stroke="#c4615f" stroke-width="2.6" fill="none" stroke-linecap="round"/>${fr}${l.h===10?`<path d="M44 22Q38 32 37 46M50 20Q46 28 45 36" stroke="${tip}" stroke-width="2.6" fill="none"/>`:''}</svg>`;
+}
+const say12=v=>v>=80?'「這套我有信心，直拍會好看。」':v>=62?'「可以，細節我再調一下。」':v>=48?'「有點冒險，要看燈光。」':'「說真的，這跟概念不太合。」';
+QE.sal=d=>{const l=d.lk,b=base12(l,d.c),go=(w,c,st)=>()=>salGo(d,w,c,st);return{t:'美容室試妝',p:`《${d.song}》是${d.c}概念。凌晨的샵還亮著燈，造型師把色卡攤在你面前。`,
+  h:`<div style="display:flex;gap:12px;align-items:center;margin-top:12px">${face12(l)}<div><b>造型師的看法</b><p style="margin-top:4px">${say12(b)}</p><p class="sm dm" style="margin-top:6px">髮質損傷 ${Math.round(S.hd)}${LK.h[l.h][3]?`，這次要漂 ${LK.h[l.h][3]} 次`:'，不用漂髮'}</p></div></div>${Object.keys(LK).map(k=>`<p class="sm" style="font-weight:700;margin:12px 0 6px">${LKN[k]}</p><div class="chips w" style="margin:0;padding:0">${LK[k].map((x,i)=>`<button class="chip ${l[k]===i?'on':''}" aria-pressed="${l[k]===i}" data-a="lk12:${k}|${i}">${x[1]?`<i class="sw12" style="background:${x[1]}"></i>`:''}${x[0]}</button>`).join('')}</div>`).join('')}<p class="sm" style="font-weight:700;margin:16px 0 0">交給誰做？</p>`,
+  o:[['公司合作的美容室','免費，成果穩定',go(0,0,0)],['清潭洞名店，指定院長',fmt(1500000)+'，成功率較高',go(9,1500000,0),S.mo<1500000],['自己和造型師開會到半夜','體力 -10，看你的穿搭品味',go(ootd().score>=65?8:1,0,-10)]]}};
+function salGo(d,w,c,st){
+  const l=d.lk,v=cl(base12(l,d.c)+w+R(-18,11)),g=v>=87?2:v<52?0:1,nl=`${LK.h[l.h][0]}${LK.s[l.s][0]}、${LK.m[l.m][0]}妝、${LK.o[l.o][0]}`;S.hd=cl(S.hd+LK.h[l.h][3]*11);S.lks.unshift({...l,v:Math.round(v),s1:d.song});S.lks.length=Math.min(S.lks.length,8);
+  d.vm=g===2?2:g===0?.75:1;d.lv=g;d.pop+=g===2?5:g===0?-5:0;const fx=eff({...(c?{mo:-c}:{}),...(st?{st}:{}),ch:g===2?2:.3,me:g===2?5:g===0?-6:1,fan:g===2?S.fan*.015+500:0});
+  log(`${d.c}造型公開`,nl+'。'+['預告照一出，留言區的第一句是「造型師呢？」。','照片修得不多，因為本人就長這樣。','預告照上線十分鐘，伺服器慢了下來。'][g]+`造型評價 ${Math.round(v)}。`,fx);
+  if(g===2){post('lookg',{h:[KH12[l.h],LK.h[l.h][0]]});hot(`${nm()} ${KH12[l.h]}`,`${nm()} ${LK.h[l.h][0]}`);ask('wk0',d)}
+  else if(g===0){post('lookb',{});post('lookb',{});hot(`${S.deb.g} 코디 논란`,`${S.deb.g} 造型爭議`);ask('wk0',d);ask('lkb',{})}
+  else ask('wk0',d);
+}
+const KH12=['흑발','흑갈색','허니브라운','금발','은발','핑크머리','레드머리','블루머리','민트머리','보라머리','브릿지'];
+QE.lkb=()=>({t:'Cody 造型師挨罵了',p:'論壇首頁三篇熱帖都在罵造型師。她傳訊息跟你道歉，說整晚沒睡。',o:[['在直播替造型師說話','人緣和團魂上升，風波較快平息',()=>{spUp(4);log('一起負責','你說那套是大家一起選的。隔天造型師帶了紅豆麵包來。',eff({fr:6,me:2,fan:S.fan*.008}))}],['請公司換一套打歌服','花 '+fmt(600000)+'，之後的舞台回穩',()=>{const q=S.qq.find(x=>x.k==='wk0');if(q){q.d.vm=1;q.d.pop+=3}log('換裝','第二天的舞台，留言變成「這才對」。',eff({mo:-600000,me:2}))},S.mo<600000],['用舞台說話','體力 -8，看舞蹈',()=>{const ok=S.da>=58,q=S.qq.find(x=>x.k==='wk0');if(q&&ok){q.d.vm=1.3;q.d.pop+=3}log('衣服輸了，舞台沒輸',ok?'有人留言：衣服很怪，但眼睛離不開。':'討論還是停在衣服上。',eff({st:-8,da:1}))}]]});
+
+/* ===== 二、官方粉絲名與手燈 ===== */
+const SH12=['球形','星星','花朵','愛心','月亮','鑽石','皇冠','貓耳'],CP12=[['櫻花粉','#f7a8c4'],['珊瑚橘','#ff9477'],['檸檬黃','#ffe27a'],['薄荷綠','#8fe3c0'],['海洋藍','#6db7ff'],['薰衣草紫','#b79bf7'],['酒紅','#b0304f'],['珍珠白','#f4f1ff']];
+/* 中文與外文名字之間補空格 */
+const gp12=t=>t.replace(/([\u4e00-\u9fff])([A-Za-z가-힣ก-๛])/g,'$1 $2').replace(/([A-Za-z가-힣ก-๛])([\u4e00-\u9fff])/g,'$1 $2');
+const f12=()=>S.f12&&S.deb&&S.f12.g===S.deb.g?S.f12:null,fn12=()=>f12()?f12().n:'粉絲',fc12=()=>f12()||{c1:'#cbb8f0',c2:'#ffffff',cn:'白色'};
+function ls12(c1,c2,s,w=92){
+  const P=['<circle cx="50" cy="42" r="27"/>','<path d="M50 12L59 32 81 34 64 49 70 71 50 59 30 71 36 49 19 34 41 32Z" stroke-linejoin="round" stroke-width="5" stroke="currentColor"/>','<g><circle cx="50" cy="24" r="12"/><circle cx="68" cy="37" r="12"/><circle cx="61" cy="58" r="12"/><circle cx="39" cy="58" r="12"/><circle cx="32" cy="37" r="12"/></g>','<path d="M50 70C14 46 24 16 41 18 47 19 50 26 50 26S53 19 59 18C76 16 86 46 50 70Z"/>','<path d="M62 14A29 29 0 1 0 74 58 24 24 0 0 1 62 14Z"/>','<path d="M32 18H68L82 36 50 72 18 36Z"/>','<path d="M20 66L15 28 33 42 50 14 67 42 85 28 80 66Z" stroke-linejoin="round"/>','<path d="M25 44L23 13 41 24Q50 21 59 24L77 13 75 44Q76 70 50 70T25 44Z"/>'][s]||'';
+  return`<svg viewBox="0 0 100 150" style="width:${w}px;flex:none" role="img" aria-label="${SH12[s]}手燈"><defs><radialGradient id="g12"><stop offset="0" stop-color="${c1}" stop-opacity=".55"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="42" r="50" fill="url(#g12)"/><g fill="${c1}" style="color:${c1}">${P}</g><circle cx="50" cy="43" r="9" fill="${c2}"/><path d="M42 74H58L56 82H44Z" fill="${c2}"/><rect x="43" y="82" width="14" height="58" rx="7" fill="#f5eff8"/><circle cx="50" cy="96" r="3" fill="${c1}"/></svg>`;
+}
+/* 燈海：rate 是點亮比例，part 小於 1 時右側是其他團的粉絲 */
+function sea12(part=1){
+  const f=fc12(),rate=Math.max(.3,Math.min(.97,lg(S.fan)*.165)),o=['#ffd36e','#7ad0ff','#ff9db3'];let a='';
+  for(let r=0;r<8;r++)for(let i=0;i<26+r*2;i++){const q=(r*37+i*53)%97/97,x=(i+.5+((r*i*7)%5-2)*.09)/(26+r*2)*320,y=34+r*9.5+Math.sin(i/(26+r*2)*3.14)*5,ours=x<320*part;if(q>rate+(ours?0:-.25))continue;a+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1+r*.24).toFixed(2)}" fill="${ours?(i+r)%5?f.c1:f.c2:o[(i+r)%3]}" opacity="${(.55+q*.45).toFixed(2)}"/>`}
+  return`<div style="margin:12px 0 4px"><svg viewBox="0 0 320 118" role="img" aria-label="${esc(fn12())}的燈海" style="width:100%;display:block;border-radius:12px;background:#0d0a14"><path d="M120 0L96 40H224L200 0Z" fill="#fff" opacity=".09"/><rect x="104" y="20" width="112" height="7" rx="2" fill="#fff" opacity=".7"/>${a}</svg><p class="sm dm" style="margin-top:6px">${f12()?`${gp12(esc(fn12())+'點亮了'+(part<1?'自己那一區的':'整座場館的')+esc(f.cn||'應援色'))}，燈海 ${Math.round(rate*100)}%。`:'還沒有官方手燈，台下是手機的白光。'}</p></div>`;
+}
+const TK12={ARMY:'BTS',BLINK:'BLACKPINK',ONCE:'TWICE',STAY:'Stray Kids',CARAT:'SEVENTEEN',MY:'aespa',DIVE:'IVE',FEARNOT:'LE SSERAFIM',BUNNIES:'NewJeans',MOA:'TXT',ENGENE:'ENHYPEN',NCTZEN:'NCT','EXO-L':'EXO',REVELUV:'Red Velvet',NEVERLAND:'i-dle',MIDZY:'ITZY',NSWER:'NMIXX',BRIIZE:'RIIZE',VIP:'BIGBANG',GLLIT:'ILLIT',ATINY:'ATEEZ',ZEROSE:'ZEROBASEONE',MONSTIEZ:'BABYMONSTER'};
+QE.fdm=()=>({t:'該幫粉絲取名字了',p:`公司會議室的白板上寫著：官方粉絲名、應援色、手燈。經紀人把筆遞給你。`,w:'韓國經紀人',x:null,o:[['現在就來設計','粉絲名、應援色、手燈造型都由你決定',()=>setTimeout(fdD,0)],['先放著','之後在隊友名單下方可以設計',()=>{}]]});
+function fdD(){if(!S.deb)return toast('出道後開放');const f=f12();U.fd=f?{...f}:{n:'',c1:'#f7a8c4',c2:'#ffffff',cn:'櫻花粉',s:0};const q=U.fd;
+  dlg(`<h2>官方粉絲名與手燈</h2><div style="display:flex;gap:14px;align-items:center;margin-top:10px"><div id="pv12">${ls12(q.c1,q.c2,q.s)}</div><div style="flex:1;min-width:0"><label class="fld" style="margin:0"><span>粉絲名</span><input class="in" id="fn12" placeholder="例如 Stellar、밤하늘" value="${esc(q.n)}"></label><p class="sm dm" style="margin-top:6px">給 ${esc(S.deb.g)} 粉絲的名字，語言不限。</p></div></div>
+  <p class="sm" style="font-weight:700;margin:14px 0 6px">應援色</p><div class="chips w" style="margin:0;padding:0">${CP12.map((c,i)=>`<button class="chip" data-a="fc12:${i}"><i class="sw12" style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>
+  <div class="g2" style="margin-top:10px"><label class="fld" style="margin:0"><span>主色</span><input class="in" type="color" id="c112" value="${q.c1}" style="height:46px;padding:5px"></label><label class="fld" style="margin:0"><span>副色</span><input class="in" type="color" id="c212" value="${q.c2}" style="height:46px;padding:5px"></label></div><label class="fld" style="margin:10px 0 0"><span>應援色的名字</span><input class="in" id="cn12" value="${esc(q.cn||'')}" placeholder="例如 凌晨四點的藍"></label>
+  <p class="sm" style="font-weight:700;margin:14px 0 6px">手燈造型</p><div class="chips w" style="margin:0;padding:0">${SH12.map((c,i)=>`<button class="chip ${q.s===i?'on':''}" data-a="fs12:${i}">${c}</button>`).join('')}</div>
+  <button class="btn pri" style="margin-top:16px" data-a="fok12">${f?'儲存變更':'正式公布'}</button><button class="btn c" data-a="close">取消</button>`)}
+const pv12=()=>{const e=$('#pv12');if(e)e.innerHTML=ls12(U.fd.c1,U.fd.c2,U.fd.s)};
+document.addEventListener('input',e=>{const k={c112:'c1',c212:'c2'}[e.target.id];if(k&&U.fd){U.fd[k]=e.target.value;pv12()}});
+function fok12(){
+  const n=$('#fn12').value.trim();if(!n)return toast('先幫粉絲取個名字');if(guard(n)||guard($('#cn12').value))return;const t=TK12[n.toUpperCase()];if(t)return toast(`${n} 已經是 ${t} 的粉絲名了，換一個吧`);
+  const old=f12();S.f12={g:S.deb.g,n,c1:U.fd.c1,c2:U.fd.c2,s:U.fd.s,cn:$('#cn12').value.trim()||'應援色'};closeD();
+  if(!old){post('fdm',{w:[n,n]});hot(`${S.deb.g} 팬덤명 ${n}`,`${S.deb.g} 粉絲名 ${n}`);S.rev+=S.fan*60;log('官方粉絲名公布',`${S.deb.g} 的粉絲從今天起叫「${n}」。${S.f12.cn}的${SH12[S.f12.s]}手燈開放預購，半天就補了一次貨。`,eff({fan:S.fan*.02+800,me:8}))}else toast('手燈與粉絲名已更新');after();
+}
+const fanBox12=()=>{if(!S.deb)return'';const f=f12();return`<div class="sec"><h3>${f?esc(f.n):'官方粉絲名'}</h3><span class="sm dm">${f?esc(f.cn):'尚未決定'}</span></div>${f?`<button class="pn" style="display:flex;gap:14px;align-items:center;width:100%;text-align:left" data-a="fdD">${ls12(f.c1,f.c2,f.s,52)}<span><b>${SH12[f.s]}手燈</b><br><span class="sm dm">點一下可以修改設計</span></span></button>`:'<button class="btn pri" data-a="fdD">💡 設計粉絲名與手燈</button>'}`};
+for(const[k,p]of[['tour',1],['home0',1],['aw1',.45]]){const o=QE[k];QE[k]=d=>{const e=o(d);e.h=(e.h||'')+sea12(p);return e}}
+{const a=tourGo;tourGo=function(d,k,st){a(d,k,st);if(f12()){post('sea',{w:[fn12(),fn12()]});log('燈海',gp12(`安可前燈全暗，${fn12()}用${f12().cn}排出了 ${S.deb.g} 的名字。你把耳機拿下來，想聽清楚一點。`),eff({me:6,fan:S.fan*.006}))}}}
+{const a=awEnd;awEnd=function(d,st){a(d,st+(f12()?Math.min(4,lg(S.fan)*.6):0));if(f12()){post('sea',{w:[fn12(),fn12()]});log('典禮上的燈海',gp12(`十幾種顏色裡，你一眼就找到了${f12().cn}。${fn12()}喊得比伴奏還大聲。`),eff({me:4}))}}}
+
+/* ===== 三、音源榜與逆襲 ===== */
+const rk12=x=>x>=50?Math.max(1,Math.min(100,Math.round(1+(100-x)*1.98))):0,sk12=x=>x>=34?Math.max(1,Math.min(200,Math.round(1+(100-x-6)*3.3))):0,sg12=x=>{const y=x*.6+lg(S.fan)*6.2;return y>=62?Math.max(1,Math.min(200,Math.round(1+(100-y)*5.2))):0};
+const rt12=(r,n=100)=>r?r+' 位':'榜外',tier12=()=>S.co_&&cp()?cp().tier:'small';
+function launch12(d,win){
+  const T=tier12(),x=cl(d.pop*.8+{big:5,mid:1,small:-3}[T]+(S.ht-45)*.08+R(-4,4),5,104),s={n:d.song,g:S.deb.g,d0:S.dn,y:year()+'.'+mon(),x,T,vir:(d.lv===2?1.8:1)+(win?.2:0),h:[rk12(x)],b:rk12(x)||999,rv:0};S.mel.unshift(s);S.mel.length=Math.min(S.mel.length,12);S.cbD=S.dn;S.ht=cl(Math.max(S.ht,50)+18);
+  const r=rk12(x);log('音源榜',r?`《${d.song}》空降 MelOn TOP100 第 ${r} 位，Spotify 韓國榜 ${rt12(sk12(x))}。`:`《${d.song}》沒有進入 MelOn TOP100。公司群組安靜了幾分鐘，有人先傳了貼圖。`,eff({me:r&&r<=30?5:r?1:-3,fan:r?S.fan*(101-r)/9000:0}));if(r&&r<=20)post('mel',{s:d.song});
+  ask('mel1',{n:d.song,x,r});
+}
+QE.mel1=d=>({t:d.r?`空降 MelOn 第 ${d.r} 位`:'TOP100 沒有我們的名字',p:d.r===1?'整點更新，宿舍裡有人尖叫，有人直接坐到地上。':d.r?'整點一到，所有人同時按下重新整理。':'整點更新了，名單拉到最底，沒有找到。經紀人說，歌會自己走路，只是走得比較慢。',h:`<table class="num" style="margin-top:10px"><tr><td>MelOn TOP100</td><td>${rt12(d.r)}</td></tr><tr><td>Spotify 韓國每日 TOP200</td><td>${rt12(sk12(d.x))}</td></tr><tr><td>Spotify 全球每日 TOP200</td><td>${rt12(sg12(d.x))}</td></tr></table>`,o:[['截圖存起來','之後可以在「音源榜」看每天的變化',()=>{}]]});
+const RV12=[['有人把你的直拍重新上傳，配了一句「這首為什麼沒紅」','직캠이 다시 뜸'],['一段下雨天的音樂節舞台被轉了上百萬次，你跌倒後馬上站起來','빗속 무대 영상이 뜸'],['大學祭的現場全開麥片段，被當成聽力測驗瘋傳','대학 축제 라이브가 뜸'],['一位知名演員在節目上說，這首歌陪她撐過了拍攝','배우 추천으로 뜸'],['短影音上突然有很多人用副歌拍下班後的回家路','쇼츠 배경음악으로 뜸']];
+function start12(s,why){
+  s.rv=1;s.r0=S.dn;s.tx=cl(R(60,100)+(best()-60)*.25,0,106);s.x=Math.max(s.x,38);S.rvT=S.dn;const w=why||pick(RV12);post('rvs',{s:s.n});hot(`${s.n} 역주행`,`《${s.n}》逆襲`);
+  log('역주행 的開始',`《${s.n}》發行 ${S.dn-s.d0} 天後，${w[0]}。收聽數在一夜之間翻了四倍。`,eff({me:8,fan:S.fan*.02+1200}));ask('rvs',{n:s.n,w:w[0]},1);
+}
+QE.rvs=d=>{const s=S.mel.find(x=>x.n===d.n)||{};const up=(v,t,e)=>()=>{s.tx=(s.tx||85)+v;log('逆襲進行中',t,eff(e))};return{t:`《${d.n}》正在往上爬`,p:`${d.w}。${s.T==='small'?'經紀人連續接了三十通電話，中間那通是房東。':'公司緊急開會，把下個月的行程全部重排。'}`,w:'韓國經紀人',o:[['回到音樂節目打歌','體力 -16，衝上第一的機會最高',up(9,'衣服是臨時借的，袖子長了一截。唱到副歌，全場都會唱。',{st:-16,me:4})],['拍影片謝謝聽到這首歌的人',`用${f12()?'「'+fn12()+'」':'粉絲'}開頭，漲粉最多`,up(5,`你們擠在練習室地板上，說了二十分鐘的謝謝。`,{fan:S.fan*.05+2500,fr:3,st:-4})],['照原本的行程走','保留體力，讓歌自己走',up(0,'你照常去練習。路上經過的便利商店正在放這首歌。',{me:5})]]}};
+const MS12=[[100,'重新進榜',.01],[50,'闖進前五十',.02],[10,'站上前十',.05],[1,'登上第一',.12]];
+function mel12d(){ /* 每天更新 */
+  for(const s of S.mel){const age=S.dn-s.d0;if(s.rv===1){s.x+=(s.tx-s.x)*.075+R(-1.2,1.8);if(S.dn-s.r0>55)s.rv=2}else s.x-=(s.rv===2?.3:.26)*R(.2,1.8)*(s.x>85?.8:1);s.x=cl(s.x,2,106);
+    const r=rk12(s.x),p=s.h[s.h.length-1];if(age<430||s.rv===1||r){s.h.push(r);if(s.h.length>60)s.h.shift()}if(r&&r<s.b)s.b=r;if(r)S.rev+=(101-r)*({big:900,mid:1100,small:1300}[s.T]);
+    if(s.rv===1)MS12.forEach((m,i)=>{if(r&&r<=m[0]&&!((s.ms||0)>>i&1)){s.ms=(s.ms||0)|1<<i;const one=i===3;log(one?`《${s.n}》逆襲第一`:`《${s.n}》${m[1]}`,one?`發行 ${age} 天，《${s.n}》登上 MelOn TOP100 第一位。${s.T==='small'?'代表在樓梯間哭了，說本來這個月要關掉練習室。':'連公司都沒有準備慶祝的蛋糕。'}`:`MelOn TOP100 第 ${r} 位，比昨天${p?`上升 ${Math.max(0,p-r)} 位`:'重新進榜'}。`,eff({fan:S.fan*m[2]+[500,1200,5000,20000][i],me:one?18:4,par:one?8:1}));if(i>=2)post('rvs',{s:s.n});if(one){S.wins=(S.wins||0)+1;S.mir=(S.mir||0)+1;hot(`${s.n} 멜론 1위`,`《${s.n}》MelOn 第一`);spUp(12);allAff(8,-10);say11('mel');ask('rv1',{n:s.n,a:age,T:s.T},1)}}});
+    if(!s.rv&&s.b>15&&S.deb&&s.g===S.deb.g&&age>25&&age<420&&s.x<72&&!(S.dn-S.rvT<720)&&best()>=45&&Math.random()<.00042*{big:.5,mid:1.3,small:2.3}[s.T]*Math.min(1.7,(best()-38)/22)*s.vir*Math.max(.5,1+(S.ht-40)/70))start12(s)}
+}
+QE.rv1=d=>({t:`《${d.n}》逆襲第一位`,p:`發行 ${d.a} 天後，它走到了最前面。${d.T==='small'?'大公司的歌排在你們下面，新聞用了「奇蹟」兩個字。':'新聞說，好歌會找到自己的時間。'}`,h:sea12(1),o:[['打給家人','父母支持上升',()=>log('那通電話','你還沒開口，電話那頭已經在哭了。',eff({par:10,me:6}))],['和隊友在練習室吃炸雞','團魂上升',()=>{spUp(8);allAff(6,-6);log('凌晨的炸雞','有人提議許願，結果大家都說不出還想要什麼。',eff({me:8,st:6}))}]]});
+function mel12(){
+  const row=s=>{const r=s.h[s.h.length-1],w=s.h.length>7?s.h[s.h.length-8]:null,df=w==null?'':r&&w?(w-r>0?`▲ ${w-r}`:w-r<0?`▼ ${r-w}`:'持平'):r?'重新進榜':w?'掉出榜外':'',P=s.h.map((v,i)=>[i/(Math.max(1,s.h.length-1))*300+5,v?6+v*.62:74]);
+    return`<div class="pn"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="min-width:0;overflow-wrap:anywhere">《${esc(s.n)}》</b><strong class="num" style="color:var(--ac);white-space:nowrap">${rt12(r)}</strong></div><p class="sm dm num">${esc(s.g)}，${s.y} 發行${s.b<999?`，最高 ${s.b} 位`:''}${df?`，一週 ${df}`:''}${s.rv===1?'，<span style="color:var(--ac)">逆襲中</span>':s.ms&8?'，逆襲第一':''}</p>${s.h.length>1?`<svg viewBox="0 0 310 80" style="width:100%;display:block;margin:8px 0" role="img" aria-label="最近 ${s.h.length} 天的 MelOn 排名"><path d="M5 68.6H305" stroke="var(--ln)" stroke-dasharray="3 4"/><text x="305" y="78" text-anchor="end" font-size="8.5" fill="var(--dm)">虛線以下是榜外</text><polyline points="${P.map(p=>p.map(q=>q.toFixed(1)).join()).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2.2" stroke-linejoin="round"/></svg>`:''}<p class="sm num dm">Spotify 韓國 ${rt12(sk12(s.x))}，全球 ${rt12(sg12(s.x))}</p></div>`};
+  dlg(`<h2>音源榜單</h2><p class="dm sm" style="margin-top:4px">MelOn TOP100 每天更新。排名為遊戲模擬，與真實榜單無關。</p>${S.mel.length?S.mel.map(row).join(''):`<p style="margin:14px 0">${S.deb?'下一次回歸發歌後，就會看到排名。':'出道發歌後開放。'}</p>`}<button class="btn c" data-a="close">關閉</button>`)}
+
+/* ===== 四、自製團綜 ===== */
+/* 選項：[文字, 類型 f 搞笑 g 反差 t 照顧隊友 s 認真, 成功, 冷場]；{m} {k} 是隊友 */
+const GV12=[
+['camp','🏕️','露營','搭帳篷、煮拉麵、睡不著的夜聊','下雨了，帳篷只搭好一半，{m} 還在找營釘。',[['假裝專業，指揮大家','f','你講得頭頭是道，帳篷在你身後慢慢倒下。這三秒被做成迷因。','帳篷倒了，大家都在忙，沒有人笑。'],['默默把帳篷全部搭好','g','平常最冷的你，用五分鐘搭好三頂帳篷，還替營釘排好隊。','你搭得很好，但鏡頭那時候在拍拉麵。'],['煮宵夜給大家吃','t','{m} 吃第一口就安靜了，第二口開始哭，說很像家裡的味道。','拉麵煮成了湯，{k} 還是喝完了。']]],
+['ghost','👻','試膽大會','廢棄校舍、一支手電筒、兩人一組','走廊盡頭的門自己關上，{m} 抓住你的衣服。',[['尖叫著往反方向跑','f','你跑過了工作人員、攝影機，和出口。字幕只打了「…」。','你跑太快，攝影機沒有拍到。'],['跟鬼鞠躬問好','g','你鞠了九十度的躬，扮鬼的工作人員也鞠躬了。留言說這是什麼公司教育。','鬼先生愣住了，現場有點尷尬。'],['牽著 {m} 走完','t','你一路說著沒事，手卻抖得比 {m} 還厲害。','你們走得很順利，順利到剪不出內容。']]],
+['mafia','🃏','黑手黨遊戲','全團心理戰，找出說謊的人','',[]],
+['room','🔐','密室逃脫','六十分鐘，四道鎖','只剩十分鐘，最後一道鎖要一串數字，{m} 開始亂按。',[['認真解謎','s','你把前三間的線索連起來，門開的時候你還在解釋。','你算對了，但時間早就到了。'],['跟鎖講道理','f','你拜託那個鎖三分鐘，結果 {k} 不小心轉開了。','鎖沒有回應，隊友也沒有。'],['大膽拆掉道具','g','一向乖巧的你拆下整面書櫃，製作組衝進來阻止。','道具壞了，節目賠了一點錢。']]],
+['cook','🍳','料理對決','主廚蒙眼試吃，輸的人洗碗','計時器剩三分鐘，{m} 的鍋子冒煙了。',[['端出家鄉菜','t','你做了小時候吃的那道菜，全場安靜地把盤子清空。','味道很好，只是看起來像另一道菜。'],['發明新料理','f','你把辣炒年糕和冰淇淋放在同一個盤子裡，主廚沉默了十秒。','沒有人敢試第二口。'],['用精緻擺盤決勝負','g','沒人知道你會用鑷子擺花。留言說這個人到底還會什麼。','擺盤花了太久，菜涼了。']]],
+['sports','🏃','迷你運動會','名牌撕撕樂、兩人三腳','最後一局，只剩你和 {m}。',[['用盡全力贏','s','你從後面繞過去，乾淨俐落。慢動作重播了五次。','你贏了，但 {m} 有點悶。'],['假摔再偷襲','f','你演得太逼真，隊醫都跑進來了。','演技被看穿，直接出局。'],['故意輸給 {m}','t','{m} 後來看花絮才發現，傳了一整排哭臉給你。','大家都看出來了，{m} 要求重賽。']]],
+['farm','🚜','鄉下兩天一夜','採高麗菜、抓雞、借住奶奶家','奶奶遞給你一件花褲子，說穿這個比較好做事。',[['穿上花褲子走台步','g','從品牌大使到花褲模特兒，同一個人，同一個眼神。','褲子很合身，合身到沒有笑點。'],['跟雞吵架','f','雞贏了。片段在一天內被翻成七種字幕。','雞不理你。'],['陪奶奶聊天到半夜','t','奶奶叫你有空再來，三個月後你真的帶 {m} 去了。','奶奶九點就睡了。']]],
+['quiz','🎧','聽歌搶答','聽一秒猜歌名，還要跳副歌','前奏響了一秒，{m} 和你同時舉手。',[['搶答並跳完整段','s','你連別人的走位都跳了。原唱在留言區按讚。','動作對了，歌名錯了。'],['自信滿滿答錯','f','你唱了整段完全不同的歌，還要大家一起合音。','錯得太離譜，連主持人都來不及笑。'],['跳前輩女團、男團舞','g','音樂一換，你的表情也換了。粉絲說這支要存進手機一輩子。','跳到一半忘記動作，用微笑帶過。']]]];
+/* 每種企劃的第二、第三種場面 */
+const GV13={
+camp:[['營火升起來了，{m} 提議輪流講一個沒說過的秘密。',[['講一個沒人相信的秘密','f','你說自己其實怕香菜，{k} 當場從包包拿出一把香菜。','秘密太普通，營火聲比較大。'],['唱一段清唱','g','你唱到第二句，收音師把耳機戴得更緊。前一秒你還在搶棉花糖。','風太大，收音全毀。'],['先聽 {m} 說','t','{m} 說練習生時期差點回家，是你留了一盒草莓牛奶。沒有人知道這件事。','大家都等別人先說，最後聊起天氣。']]],['半夜三點，帳篷外面有奇怪的聲音。',[['拿平底鍋出去查看','f','兇手是一隻貓。你跟牠道歉，還分了牠一塊魷魚。','是風。你站在外面吹了十分鐘。'],['冷靜分析腳步聲','s','你說是四隻腳、體重不到五公斤，結果全部說中。','你分析完，大家早就睡著了。'],['把大家的睡袋拉在一起','t','六個人擠成一排，隔天醒來沒有人在原本的位置。','{k} 的鼾聲比怪聲還可怕。']]]],
+ghost:[['任務是進保健室拿一張照片，{m} 說他死也不進去。',[['唱自己的主打歌壯膽','f','你越唱越大聲，走廊另一頭的鬼跟著跳了副歌。','唱到一半忘詞，更可怕了。'],['一個人走進去','g','你面無表情拿了照片，出來才發現鞋子穿反了。','你走得太快，三十秒就結束任務。'],['背著 {m} 進去','t','{m} 全程閉眼，還幫你指了錯的方向。','兩個人一起卡在門口。']]],['鏡子裡多了一個人影，{k} 已經蹲在地上。',[['跟鏡子猜拳','f','你輸了。字幕：連鬼都贏不了。','鏡子沒有出拳。'],['檢查鏡子後面的機關','s','你找到了工作人員的便當。現場改成美食節目。','機關沒找到，手沾滿灰。'],['蹲下來陪 {k}','t','你們兩個蹲著聊起新歌，鬼在旁邊等了三分鐘。','兩個人都不敢站起來，錄影暫停。']]]],
+room:[['房間突然全黑，只剩 {m} 手上一支快沒電的手電筒。',[['負責喊加油','f','你一題都沒解，卻是全場最忙的人。','加油聲太大，沒人聽到提示。'],['徒手摸出暗門','g','你把袖子捲起來推開整面牆，{k} 嚇到鼓掌。','那是普通的牆。'],['分配每個人的工作','t','第一次有人在三十八分鐘內逃出去，店長拿了紙筆請你們簽名。','分工太細，沒有人負責開門。']]],['保險箱要回答一題：團員最喜歡的食物。',[['憑印象亂猜','f','你把 {m} 的答案全部猜成自己喜歡的，還說這是默契。','答錯三次，箱子鎖住了。'],['一次全部答對','g','你平常什麼都不說，原來什麼都記得。{m} 轉過去擦眼睛。','你只記得 {k} 的，其他人有點受傷。'],['大家一起回想','t','你們聊到忘記計時，時間到了還在講第一次聚餐。','每個人的記憶都不一樣，差點吵起來。']]]],
+cook:[['製作組藏起所有調味料，只留下可樂和醬油。',[['做可樂料理','f','你說這叫創意，{m} 說這叫事件。成品意外好吃。','鍋底黑了，刷了四十分鐘。'],['默默做出五道菜','g','節目組以為你偷叫外送，倒帶檢查了三次。','五道都是煎蛋。'],['教 {k} 切菜','t','{k} 切出了人生第一顆完整的洋蔥，兩個人都哭了，因為洋蔥。','OK 繃用掉一整盒。']]],['要幫 {m} 做一桌驚喜生日餐，剩四十分鐘。',[['負責拖住 {m}','f','你講了二十分鐘的停車場故事，{m} 還認真聽完了。','{m} 三分鐘就發現了。'],['照食譜一克一克量','s','蛋糕切面像教科書，留言都在問烤箱型號。','量得太仔細，只來得及做湯。'],['找 {m} 的媽媽視訊教學','t','媽媽一開口，{m} 在門外就聽到了，還沒進門就紅了眼。','網路一直斷，只學到一半。']]]],
+sports:[['兩人三腳，你和 {m} 綁在一起，步伐完全不同。',[['邊跑邊唱節拍','f','節拍是對的，方向是錯的。你們衝進了觀眾席。','跌倒一次，慢慢走完。'],['抱起 {m} 直接衝','g','你看起來最瘦，卻一口氣跑到終點。裁判翻了規則書。','被判犯規，重來。'],['慢慢對上步伐','t','最後一名進場，但只有你們一次都沒跌倒。','慢到攝影機先收工了。']]],['水上瞬間移動台，掉下去的人要素顏三分鐘。',[['笑著掉下去','f','你掉下去前還比了愛心，那一格成了最新表情包。','掉得太快，沒拍到臉。'],['用舞蹈核心撐住','s','平台翻了四圈，你還站著。留言說這就是練習量。','撐到最後一秒腳滑。'],['拉住快掉下去的 {k}','t','結果兩個人一起掉下去，素顏照登上熱搜，稱讚的比較多。','你拉到的是 {k} 的假髮片。']]]],
+farm:[['要在太陽下山前拔完一整排蘿蔔，{m} 已經躺在田埂上。',[['給每根蘿蔔取名字','f','你捨不得交出第七根「小智」，奶奶說那你帶回家。','取到第三根就詞窮了。'],['安靜地拔完整排','g','你一個人拔了六十根，奶奶問你要不要留下來。','拔斷了一半，奶奶沉默。'],['把 {m} 用推車載著走','t','{m} 坐在蘿蔔中間揮手，像巡演謝幕。','推車翻了，蘿蔔滾下山坡。']]],['村裡廣播請你們上台唱一首歌，觀眾平均七十歲。',[['唱演歌版的主打歌','f','爺爺奶奶站起來跳舞，你的歌在村裡紅了三個月。','前奏一下，有人回家煮飯了。'],['翻唱一首老歌','g','第一句出來，奶奶摘下眼鏡。那支影片的留言全是長輩。','只會唱副歌，重複了四次。'],['邀大家一起唱','t','唱到最後，麥克風傳到了最後一排，{k} 負責跑來跑去。','麥克風沒電了。']]]],
+quiz:[['隊伍對抗，輸的隊伍要用自己的手機打給公司代表。',[['故意輸掉','f','代表接起來說「又怎麼了」，全場跪地大笑。','代表沒接。'],['一秒說出編曲細節','s','你連哪一年混音的都講出來，主持人請你坐到旁邊的席位。','講太久，被搶答了。'],['把答案寫給 {m}','t','{m} 看錯字，答出一首不存在的歌，現在粉絲希望你們真的錄。','被主持人抓到，扣一分。']]],['要用身體比出歌名，{m} 猜了八次都錯。',[['越比越誇張','f','你比到趴在地上，{m} 還是猜成「颱風」。','比到一半抽筋。'],['改用眼神示意','g','你只抬了一下眼，{k} 就答對了。現場所有人起雞皮疙瘩。','{m} 說你眼睛進沙子嗎。'],['抱著 {m} 一起想','t','最後一秒 {m} 大喊出來，兩個人抱著轉圈。','時間到，兩個人一起嘆氣。']]]]};
+function sc12(i){const g=GV12[i],L=[[g[4],g[5]],...(GV13[g[0]]||[])];S.gsq=S.gsq||{};const u=S.gsq[g[0]]||[],o=L.map((_,j)=>j).filter(j=>!u.includes(j)),v=pick(o.length?o:L.map((_,j)=>j).filter(j=>j!==u[u.length-1]));S.gsq[g[0]]=o.length?[...u,v]:[v];return v}
+const gs12=d=>{const g=GV12[d.i],x=d.v?GV13[g[0]][d.v-1]:null;return x||[g[4],g[5]]};
+const cd12=()=>S.deb?Math.max(0,28-(S.dn-(S.cbD??-99))):0;
+const gvQ=()=>(S.gc||[]).reduce((a,x)=>a+x.w,0);
+function gvD(){
+  const c=cd12(),m=S.om.gv||0;dlg(`<h2>自製團綜</h2><p class="dm sm" style="margin-top:4px">${c?`活動期還有 ${c} 天，結束後才有空檔拍攝。`:m>=2?'這個月已經拍了兩集，下個月再約。':'回歸空白期，用綜藝把熱度留住。體力 -10。'}</p>${heat12()}${GV12.map((g,i)=>`<button class="btn" ${c||m>=2||g[0]==='mafia'&&S.mb.length<3?'disabled':''} data-a="act:gv|${i}">${g[1]} ${g[2]}<small>${g[3]}${(S.gc||[]).some(e=>e.k===g[0])?'，拍過了':''}</small></button>`).join('')}${S.gc.length?`<h3 style="margin-top:16px">已上架 ${S.gn||S.gc.length} 集，最近累計播放 ${gvQ().toLocaleString()} 次</h3><table class="num">${S.gc.slice(0,8).map(e=>`<tr><td>EP.${e.n} ${esc(e.t)}</td><td>${e.w.toLocaleString()}</td></tr>`).join('')}</table>`:''}<button class="btn c" data-a="close">關閉</button>`)}
+const heat12=()=>`<div style="margin:12px 0"><div class="s1 num" style="display:flex;justify-content:space-between"><span>空白期熱度</span><b>${Math.round(S.ht)}</b></div><div class="bar" style="height:7px"><i style="width:${S.ht}%"></i></div><p class="sm dm" style="margin-top:5px">${S.ht>=65?'討論度很高，粉絲每天自然增加，下次回歸也會加分。':S.ht>=30?'熱度平穩。':'大家快忘記你們了，粉絲正在慢慢流失。'}</p></div>`;
+function gvGo(i){
+  const g=GV12[i];if(!g||cd12()||(S.om.gv||0)>=2)return;S.om.gv=(S.om.gv||0)+1;const a=S.mb.map((_,j)=>j).sort(()=>Math.random()-.5),N=j=>S.mb[a[j]]?S.mb[a[j]].n:'隊友';
+  if(g[0]==='mafia'){const L=a.slice(0,5);if(Math.random()<.3)return ask('maf2',{L});const b=pick(L),SU=['笑得比平常大聲','一直喝水','把同一句話說了兩次','突然很認真地分析別人','眼睛沒有看鏡頭'],OK=['打了一個哈欠','在偷吃零食','說自己完全搞不懂規則','跟平常一樣吵','正在幫別人整理頭髮'];const c=L.map(j=>(Math.random()<(j===b?.82:.2)?pick(SU)+'（可疑）':pick(OK)));return ask('maf1',{L,b,c})}
+  ask('gv',{i,v:sc12(i),m:N(0),k:N(1)});
+}
+const f12t=(t,d)=>t.replace(/\{m\}/g,d.m).replace(/\{k\}/g,d.k);
+QE.gv=d=>{const g=GV12[d.i];return{t:`${g[1]} ${g[2]}`,p:f12t(gs12(d)[0],d),o:gs12(d)[1].map(c=>[f12t(c[0],d),{f:`搞笑，看藝能感 ${Math.floor(S.va)}`,g:`反差萌，形象越酷越有效（${Math.floor(gap12())}）`,t:`團隊合作，看團魂 ${Math.floor(S.sp)}`,s:`認真，看表演實力 ${Math.floor(best())}`}[c[1]],()=>ep12(g,c[1],{f:S.va*1.05,g:gap12(),t:S.sp*.9,s:best()*.85}[c[1]],f12t(c[2],d),f12t(c[3],d))])}};
+const gap12=()=>{const l=S.lks[0],c=l&&[2,3,5].includes(l.o)?14:0;return cl(Math.max(S.ex,S.ch)*.75+S.va*.25+c)};
+function ep12(g,ty,sc,ok,no){
+  const q=sc*.62+S.sp*.18+S.va*.18+R(-9,15),r=q>=62?2:q>=34?1:0,w=Math.round((9000+S.fan*R(.5,1.1))*[.5,1.3,4.2][r]),n=S.gn=Math.max(S.gn||0,S.gc.length)+1;S.gc.unshift({n,k:g[0],t:g[2],w});S.gc.length=Math.min(S.gc.length,40);S.ht=cl(S.ht+[2,7,14][r]);S.rev+=w*1.2;
+  if(ty==='t'){spUp(8);allAff(6,-7)}else{spUp(4);allAff(3,-3)}const fx=eff({va:[1.2,2.6,3.6][r]*(ty==='f'?1.3:1)*Math.max(.05,1-S.va/108),ch:ty==='g'?1.2:.3,me:[-1,5,8][r],st:-10,fan:S.fan*[.002,.012,.04][r]+[60,500,2500][r]});
+  addPost({k:'vl',g:`${S.deb.g} 團綜 EP.${n} ${g[2]}`,vw:w,like:Math.round(w*.07),fx:[]});S.nw.yt=(S.nw.yt||0)+1;log(`團綜 EP.${n} ${g[2]}`,`${r?ok:no} 播放 ${w.toLocaleString()} 次。`,fx);
+  if(r===2){post('gvg',{});hot(`${S.deb.g} 자컨`,`${S.deb.g} 團綜`);const s=S.mel.find(x=>x.g===S.deb.g&&!x.rv&&x.b>15);if(s){s.vir=Math.min(4,s.vir+.6);if(tier12()!=='big'&&S.dn-s.d0>25&&best()>=45&&!(S.dn-S.rvT<720)&&Math.random()<.03)start12(s,['團綜裡即興唱的副歌被剪成短影音，點進來的人都在找歌名','자컨 클립이 뜸'])}}
+}
+QE.maf1=d=>({t:'🃏 黑手黨遊戲',p:'你是平民。天亮了，桌上少了一個人，黑手黨就在這幾位裡面。',h:`<table style="margin-top:10px">${d.L.map((j,i)=>`<tr><td><b>${esc(S.mb[j]?S.mb[j].n:'隊友')}</b></td><td>${d.c[i]}</td></tr>`).join('')}</table><p class="sm dm" style="margin-top:8px">可疑的人不一定是黑手黨。你要投給誰？</p>`,o:d.L.map(j=>[S.mb[j]?S.mb[j].n:'隊友','',()=>{const g=j===d.b,b=S.mb[d.b]?S.mb[d.b].n:'隊友';ep12(GV12[2],'f',g?88:S.va*.7+18,g?`你指著 ${b} 說「就是你」，對方笑到跪在地上認罪。`:`你錯怪了人。真正的黑手黨 ${b} 還幫你拍手，全網都在喊冤。`,`你投錯了，黑手黨是 ${b}，遊戲三分鐘就結束。`)}])});
+QE.maf2=d=>({t:'🃏 你是黑手黨',p:'紙條上寫著「黑手黨」。所有人都在看你的表情。',o:[['面無表情，保持安靜',`看表情管理 ${Math.floor(S.ex)}`,()=>ep12(GV12[2],'g',S.ex*.95,'一直到最後一輪，沒有人懷疑你。攤牌時全場尖叫。','太安靜了，第一輪就被抓。')],['主動帶風向，指控別人',`看演技 ${Math.floor(S.ac)}`,()=>ep12(GV12[2],'f',S.ac*1.05,`你哭著說自己被冤枉，${S.mb[d.L[0]]?S.mb[d.L[0]].n:'隊友'} 還來抱你。`,'你說太多，自己把自己講出去了。')],['一秒承認','搞笑',()=>ep12(GV12[2],'f',S.va*1.1,'「好啦是我。」製作組沉默，這集只剩四分鐘，卻是點閱最高的一集。','遊戲結束得太快，只好重拍。')]]});
+
+/* ===== 每日更新與接點 ===== */
+function day12(){
+  mig12(S);S.hd=Math.max(0,S.hd-.14);mel12d();if(!S.deb||S.over)return;const v=S.ht;S.ht=Math.max(0,v-(cd12()?.08:.42));if(v>=65)S.fan+=Math.round(S.fan*.0006);else if(v<25)S.fan=Math.max(0,Math.round(S.fan*.9993));
+  if(!f12()&&S.fdA!==S.deb.g&&S.t>S.deb.t0||!f12()&&S.fdA!==S.deb.g&&S.d>=12){S.fdA=S.deb.g;ask('fdm',{},1)}
+}
+L11.mel=[['我在超市聽到你的歌\n站在冷凍櫃前面聽完才走 好冷','마트에서 네 노래 나왔어\n냉동 코너 앞에서 끝까지 들었어 추워','your song came on at the supermarket\nI stood by the frozen food till it ended. freezing','スーパーで歌が流れてきた\n冷凍コーナーの前で最後まで聴いた、寒かった','ta chanson est passée au supermarché\nje suis resté devant les surgelés jusqu’à la fin. gelé','al supermercato è partita la tua canzone\nsono rimasto davanti ai surgelati fino alla fine. gelo'],['第一名？\n是我知道的那個第一名？\n等一下我先坐下','1위?\n내가 아는 그 1위??\n잠깐 나 좀 앉을게','number one?\nlike actual number one??\nhold on let me sit down','一位？\n私が知ってるあの一位？？\nちょっと座るね','premier ?\nle vrai premier ??\nattends je m’assois','primo?\nprimo primo??\naspetta che mi siedo']];
+Object.assign(TT,{
+lookg:['pos',['{n} {h} 이번에 샵 바꿈? 미쳤다','{n} 這次{h}是換美容室了嗎 太瘋'],['{n} {h} 평생 해라 제발','{n} 拜託一輩子維持{h}'],['코디님 보너스 드려라 {n} 직캠 조회수 봐','給造型師發獎金 你們看 {n} 的直拍點閱'],['{n} {h} 티저 배경화면 바로 바꿈','{n} {h}預告照 我馬上換成桌布']],
+lookb:['neg',['{u} 코디 누구냐 나와봐','{u} 的造型師是誰 出來一下'],['{n} 얼굴로 이 옷을 이겨야 됨?','{n} 要用臉來贏過這套衣服嗎'],['코디 진짜 {u}한테 왜 그래','造型師到底為什麼這樣對 {u}'],['{n} 메이크업 샵에 악감정 있음?','{n} 是跟美容室有仇嗎'],['커튼 뜯어서 만든 줄 {u} 의상','還以為 {u} 的打歌服是拆窗簾做的']],
+fdm:['pos',['{u} 팬덤명 {w} 떴다','{u} 的粉絲名 {w} 公布了'],['나 오늘부터 {w} 함','我今天開始就是 {w} 了'],['{w} 응원봉 예약 서버 터짐','{w} 手燈預購把伺服器擠爆了']],
+sea:['pos',['{u} 응원봉 물결 실화냐 {w} 단합력','{u} 的燈海是真的嗎 {w} 也太團結'],['{w} 떼창 음원보다 큼','{w} 的合唱比音源還大聲'],['현장에서 {w} 불빛 보고 울었음','在現場看到 {w} 的燈光就哭了']],
+mel:['pos',['{u} 신곡 {s} 진입 순위 봄?','看到 {u} 新歌《{s}》的進榜名次了嗎'],['{s} 멜론에서 안 내려오네','《{s}》在 MelOn 都不下來'],['{u} {s} 첫날부터 이용자 수 미쳤음','{u}《{s}》第一天的收聽人數太誇張']],
+rvs:['pos',['{s} 역주행 가자 이건 떠야 됨','《{s}》逆襲吧 這首必須紅'],['{u} {s} 왜 이제 알았지','為什麼我現在才知道 {u} 的《{s}》'],['{s} 멜론 순위 올라가는 거 실시간으로 보는 중','正在即時看《{s}》的 MelOn 名次往上爬'],['{u} 안 망해서 다행이다 진짜','{u} 沒有倒真的太好了']],
+gvg:['pos',['{u} 자컨 보다가 입덕함 책임져','看 {u} 團綜看到入坑 負責'],['{n} 저 얼굴로 저러는 거 반칙','{n} 用那張臉做這種事是犯規'],['{u} 자컨 편집자 월급 올려줘라','請幫 {u} 團綜的剪輯師加薪'],['밥 먹을 때 볼 거 찾으면 {u} 자컨','找吃飯配的影片就看 {u} 團綜']]});
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -3066,7 +3226,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},sch10,nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
