@@ -1275,7 +1275,8 @@ function lineH(x){
   U.reg[x.id]=x;const p=prof(x.l),same=x.l===S.p.mo;let t='';
   if(same)t=x.l==='zh'||x.o===x.z?'':`<div class="zh"><em>母語，直接看懂</em>${esc(x.z)}</div>`;
   else if(p>=85)t=`<div class="zh"><em>${LG[x.l]} ${Math.floor(p)}，自動雙語</em>${esc(x.z)}</div>`;
-  else if(x.r)t=`<div class="zh"><em>${LG[x.l]}熟練度 ${Math.floor(p)}，${p<=25?'只聽懂零星幾個字':p<=65?'大致聽得懂':'完整翻譯'}</em>${maskHTML(x.z,p,x.id)}</div>`;
+  else if(x.f)t=`<div class="zh"><em>完整翻譯（${LG[x.l]}熟練度 ${Math.floor(p)}）</em>${esc(x.z)}</div>`;
+  else if(x.r)t=`<div class="zh"><em>${LG[x.l]}熟練度 ${Math.floor(p)}，${p<=25?'只聽懂零星幾個字':p<=65?'大致聽得懂':'完整翻譯'}</em>${maskHTML(x.z,p,x.id)}</div>${maskRate(p)?`<button class="tr" data-a="tf:${x.id}">📖 看完整翻譯</button>`:''}`;
   else t=`<button class="tr" data-a="tr:${x.id}">🌐 翻譯（${LG[x.l]}）</button>`;
   return`<div class="ln" id="l${x.id}"><div class="o" dir="auto" lang="${x.l==='zh'?'zh-Hant':x.l==='yue'?'zh-HK':x.l}">${x.o.includes('\n')?x.o.split('\n').map(q=>`<span class="bl">${esc(q)}</span>`).join(''):esc(x.o)}</div>${t}</div>`;
 }
@@ -2231,7 +2232,7 @@ function quarter4(){ /* 每季更新社群內容 */
 /* ---------- 設定 ---------- */
 const langList=()=>`<datalist id="lgs">${LALL.map(l=>`<option value="${LG[l]}">`).join('')}</datalist>`;
 function setD(){
-  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="apld">⚡ 每日行動次數：${(APL[S.apl]||APL.n)[0]}<small>${(APL[S.apl]||APL.n)[1]}</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
+  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="tlsw">🌐 翻譯方式：${S.tl==='full'?'直接看完整翻譯':'先看聽懂多少，再看全文'}<small>點一下切換</small></button><button class="btn" data-a="apld">⚡ 每日行動次數：${(APL[S.apl]||APL.n)[0]}<small>${(APL[S.apl]||APL.n)[1]}</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
 }
 
 /* ---------- 成年後的狗仔危機 ---------- */
@@ -2694,7 +2695,7 @@ const babyT=()=>pick(['ㄅㄅㄅㄅ88888','jjjjjjj;;;;','ㄟㄟㄟㄟㄟ6','哇�
 function repBox(w){
   if(NOR.test(w))return'<p class="dm sm" style="text-align:center;margin-top:14px">這是通知訊息，不能回覆。</p>';if(S.over)return'';
   if(age()<3)return`<div style="margin-top:16px"><p class="dm sm">你還不會打字，不過家人的手機就在旁邊。</p><button class="btn" data-a="babyrep">👶 亂按家人的手機</button></div>`;
-  return`<div style="margin-top:16px"><p class="dm sm" style="margin:0 2px 6px">${age()<7?'用講的，家人幫你打字傳出去':'自己打字回覆，沒有字數限制'}</p><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="rep" placeholder="輸入訊息" enterkeyhint="send">${esc(U.rep||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="repgo">傳送</button></div></div>`;
+  return`<div style="margin-top:16px"><p class="dm sm" style="margin:0 2px 6px">${age()<7?'用講的，家人幫你打字傳出去':'用你會的語言打就好，會自動翻譯給對方'}</p><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="rep" placeholder="輸入訊息" enterkeyhint="send">${esc(U.rep||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="repgo">傳送</button></div></div>`;
 }
 const bubs=t=>t.split(/\n+/).map(l=>`<span class="me8">${esc(l)}</span>`).join('');
 function chatV(w){
@@ -2739,10 +2740,13 @@ function statH(){
 }
 function mig8(s){if(s.ex===undefined)s.ex=Math.round((s.ch*.55+s.ac*.35)*100)/100;if(!s.rc)s.rc={};if(!s.op)s.op=[];if(!s.sn||!s.sn.length){s.sn=[];snap8()}}
 
+/* 翻譯：先看自己聽懂多少，再一鍵看全文 */
+function trGo(id,full){const x=U.reg[id]||U.dreg?.[id];if(!x)return;const first=!x.r;x.r=1;if(full)x.f=1;const L=x.l,b=S.lang[L]||0;const el=document.getElementById('l'+id);if(el)el.outerHTML=lineH(x);if(first&&b<84)S.lang[L]=Math.min(84,b+.4);save('auto')}
+
 /* ---------- 事件 ---------- */
 const AC={
   seg(a){const[k,v]=a.split('|');F[k]=v;render()},trait(k){F.tr=F.tr.includes(k)?F.tr.filter(x=>x!==k):F.tr.length<2?[...F.tr,k]:(toast('最多選兩項'),F.tr);render()},birth,
-  tr(id){const x=U.reg[id]||U.dreg?.[id];if(!x)return;x.r=1;const L=x.l,b=S.lang[L]||0;const el=document.getElementById('l'+id);if(el)el.outerHTML=lineH(x);if(b<84)S.lang[L]=Math.min(84,b+.4);save('auto')},
+tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');act(id,CITY()[id][+i])},stux(id){const v=$('#stx').value.trim();if(!v)return toast('請輸入教室名稱');S['x'+id]=v;act(id,v)},
@@ -2758,7 +2762,7 @@ const AC={
   saves:savesD,save(s){const ok=save(s);savesD();toast(ok?'已存到欄位 '+s:'無法儲存，請改用存檔碼')},load(s){load(peek(s))},
   exp(){const v=enc(S);$('#code').value=v;$('#code').select();navigator.clipboard?.writeText(v).then(()=>toast('存檔碼已複製')).catch(()=>toast('請手動複製存檔碼'))||toast('請手動複製存檔碼')},imp(){try{load(dec($('#code').value.trim()))}catch(e){toast('存檔碼不完整，請重新貼上')}},
   k5s(){S.k5=!S.k5;save('auto');setD()},set:setD,app:openApp,soc:M4(soc),reset(){dlg('<h2>要重新投胎嗎？</h2><p style="margin:8px 0">目前的人生會離開畫面。欄位 1～3 的存檔不受影響，自動存檔會在新的人生開始後被覆蓋。</p><button class="btn pri" data-a="reset2">回到開局表單</button><button class="btn c" data-a="close">取消</button>')},reset2(){S=null;U={tab:'s',reg:{},free:'',chat:null};F=blank();FE={};closeD();render()},
-  repgo(){sendMe(U.rep)},babyrep(){sendMe(babyT())},owngo:ownGo,ac(k){U.ac=k;render()},apld:aplD,apl:aplSet,
+  tlsw(){S.tl=S.tl==='full'?'':'full';save('auto');setD()},repgo(){sendMe(U.rep)},babyrep(){sendMe(babyT())},owngo:ownGo,ac(k){U.ac=k;render()},apld:aplD,apl:aplSet,
   close:closeD,end:endD
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='dlg')closeD();return}if(b.disabled)return;const s=b.dataset.a,i=s.indexOf(':');const f=AC[i<0?s:s.slice(0,i)];f&&f(i<0?undefined:s.slice(i+1))});
