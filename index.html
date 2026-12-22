@@ -961,7 +961,7 @@ function eff(e){
   }if(AGG)for(const[a,v,k]of out){const q=AGG[a]=AGG[a]||{v:0,k};q.v+=v}return out;
 }
 const fxH=f=>f&&f.length?`<div class="fx">${f.map(([n,v,k])=>`<span class="${v<0?'n':''}">${n} ${v>0?'+':''}${k==='mo'?fmt(v):k==='fan'?Math.round(v).toLocaleString():Math.abs(v)<1?Math.round(v*100)/100:Math.round(v*10)/10}</span>`).join('')}</div>`:'';
-function log(ttl,txt,fx,who,l){if(QUIET)return;S.log.unshift({t:S.t,d:S.d,ttl,txt,fx,who,l});S.log.length=Math.min(S.log.length,30)}
+function log(ttl,txt,fx,who,l){if(QUIET)return;S.log.unshift({t:S.t,d:S.d,ttl,txt,fx,who,l});S.log.length=Math.min(S.log.length,60)}
 
 /* ---------- 訊息 ---------- */
 const CO={mom:['媽媽','👩'],dad:['爸爸','👨'],agent:['童模經紀人','📸'],teach:['導師','👩‍🏫'],friend:['朋友','🎒'],mg:['韓國經紀人','🗂️'],mate:['練習生隊友','🩰'],sun:['前輩偶像','🌟'],hoo:['練習生後輩','🌱']};
@@ -1132,7 +1132,7 @@ function gedTake(){
 }
 
 /* ---------- 行動 ---------- */
-const CLASS=12000;
+const CLASS=5000;
 const famPay=()=>S.co_?false:S.par>=65&&S.p.w!=='poor'||S.par>=35&&S.p.w==='rich';
 const payer=()=>S.co_?(cp().tier==='big'?'公司負擔':'公司先付，計入債務'):famPay()?'家人付學費':'自費 '+fmt(CLASS);
 function acts(){
@@ -1143,7 +1143,7 @@ function acts(){
     if(S.sch.st==='in')A('study','✏️','專心念書','課業');
     if(S.sch.st==='out'){A('gedp','📖','準備檢定考','課業');if(S.edu<3&&!(S.edu===2&&a<15))A('gedt','📝','報考檢定考',S.loc.c==='KR'?([4,8].includes(mon())?'這個月有考試':'每年 4 月、8 月舉行'):'依當地公告',S.once.gedt||S.loc.c==='KR'&&![4,8].includes(mon()))}
     A('dance','🕺','舞蹈教室',payer());A('vocal','🎤','歌唱教室',payer());A('street','🪩','自主練習','免費，進步較慢');A('lang','🗣️','學外語','選一種語言');
-    if(S.sch.st==='in')A('skip','🚪','請假去練習','進步多，出勤下降');
+    if(isSch())A('skip','🚪','請假去練習','進步多，出勤下降');
     if(a>=12)A('song','🎹','作詞作曲編曲',S.kom?'KOMCA 已登記':'創作');
     if(a>=10)A('rap','🎧','Rap 與 Hip-hop','Rap、律動');A('act','🎭','表演練習','演技、魅力');if(a>=11)A('cam','🎥','鏡頭訓練','魅力、演技');A('hang','🍜','和朋友出去','心理、人緣');
     if(a>=11&&!S.co_)A('aud','🏢','公司徵選','HYBE、SM、JYP、YG 與中小型');
@@ -1155,12 +1155,12 @@ function acts(){
     if(S.sch.st!=='wait'&&a>=8&&a<19)A('trans','🏫',S.sch.st==='in'?'轉學':'重返校園','選擇學校');
   }
   if(S.kidAg||a>=13)A('model','📸',a<13?'童模通告':'平面模特兒通告',S.om.model?'這個月已經試鏡過':'收入、魅力，每月一次',S.om.model);else A('agent','📇','找童模經紀人','開啟童模支線');
-  A('home','🏠',S.abroad?'和家人視訊':'陪家人','父母支持、心理');A('rest','🛌','好好休息','體力');const F1='arc cb live sign ad gig ask pitch'.split(' ');return[...o.filter(x=>F1.includes(x.id)),...o.filter(x=>!F1.includes(x.id))];
+  A('home','🏠',S.abroad?'和家人視訊':'陪家人','父母支持、心理');A('rest','🛌','好好休息','體力');o.push(...moreA());const F1='arc cb live sign ad gig ask pitch'.split(' ');return[...o.filter(x=>F1.includes(x.id)),...o.filter(x=>!F1.includes(x.id))];
 }
 const FREE=new Set(['move','trans']);
 function act0(id,arg,free){
   if(S.over)return;if(S.need.length)return toast('先處理上方的重要決定');
-  if(!FREE.has(id)){if(S.ap<1)return toast('今天的行動用完了');if(S.st<12&&!['rest','home','hang','play'].includes(id))return toast('體力不足，先休息一下')}
+  if(!FREE.has(id)){if(S.ap<1)return toast('今天的行動用完了');if(S.st<12&&!['rest','home','hang','play'].includes(id)&&!(MORE[id]&&!(MORE[id][5].st<0)))return toast('體力不足，先休息一下')}
   if(id==='lang'&&!arg)return dlg(`<h2>想學哪一種語言？</h2>${LEARN().map(l=>`<button class="btn" data-a="act:lang|${l}">${LG[l]}<small>目前熟練度 ${Math.floor(prof(l))}</small></button>`).join('')}<button class="btn c" data-a="close">取消</button>`);
   if((id==='dance'||id==='vocal')&&!arg)return studio(id);
   if(id==='aud')return openS('aud');
@@ -1196,7 +1196,7 @@ function act0(id,arg,free){
     else{msg('agent','k_fail');log('試鏡沒有選上',`${b} 選了其他人。提高魅力和穿搭分數會更有機會。`,eff({me:-2,ac:.6,st:-5}))}return after()}
   case'rap':e={ra:f(4.3),da:.5,st:-7};ttl='Rap 與 Hip-hop';txt='你把同一段節奏拆成三種斷句，選了最像自己的那一種。';break;
   case'cam':e={ch:f(3.6),ac:1.4,st:-6};ttl='鏡頭訓練';txt='老師把螢幕轉過來，讓你看自己眨眼的時機。';break;
-  default:return extra(id,arg)}
+  default:return MORE[id]?moreGo(id,free):extra(id,arg)}
   S.ap--;const fx=eff(e);if(S.tmpfx){fx.push(S.tmpfx);S.tmpfx=null}log(free?`「${free}」`:ttl,(free?ttl+'。':'')+txt,fx,who,x);closeD();after();
 }
 function studio(id){
@@ -1295,8 +1295,7 @@ function schedH(){
   else if(S.ev){const e=EV.find(x=>x[0]===S.ev.id);m=`<div class="pn"><h2>${e[3]}</h2><p style="margin-top:6px">${esc(e[4].replace('{city}',S.loc.city))}</p>${S.ev.x?bub(WH[S.ev.w],S.ev.x):''}${e[6].map((o,i)=>`<button class="btn" data-a="ev:${i}">${esc(o[0])}</button>`).join('')}</div>`}
   const lock=S.need.length||S.over;
   return`${S.over?'':dayH()}${m}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>今日穿搭 ${ootd().score} 分</small></button></div>
-  ${lock?'':`<div class="sec"><h3>今天的行動</h3><span class="sm dm">剩 ${S.ap} 次 <span class="ap">${Array.from({length:apMax()},(_,i)=>`<i class="${i<S.ap?'':'u'}"></i>`).join('')}</span></span></div>
-  <div class="g2">${acts().map(a=>`<button class="btn" ${a.x||S.ap<1&&!FREE.has(a.id)?'disabled':''} data-a="act:${a.id}">${a.i} ${a.n}<small>${esc(a.d)}</small></button>`).join('')}</div>
+  ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
   ${mateH()}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
@@ -1901,7 +1900,7 @@ function quarter4(){ /* 每季更新社群內容 */
 /* ---------- 設定 ---------- */
 const langList=()=>`<datalist id="lgs">${LALL.map(l=>`<option value="${LG[l]}">`).join('')}</datalist>`;
 function setD(){
-  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
+  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="apld">⚡ 每日行動次數：${(APL[S.apl]||APL.n)[0]}<small>${(APL[S.apl]||APL.n)[1]}</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
 }
 
 /* ---------- 成年後的狗仔危機 ---------- */
@@ -1948,12 +1947,11 @@ const holi=()=>{const h=HOL[mon()+'-'+dOf().getUTCDate()];return h&&(!h[1]||h[1]
 const vac=()=>[1,7,8].includes(mon());
 const isSch=()=>S.sch.st==='in'&&dow()>0&&dow()<6&&!vac()&&!['元旦','聖誕節','國慶日'].includes(holi());
 const dayKind=()=>S.t%4===0&&S.d===0&&S.t>0?'你的生日':(S.kin.some(isKb)?kinName(S.kin.findIndex(isKb))+'的生日':'')||holi()||(isSch()?'上學日':dow()===0||dow()===6?'週末':S.sch.st==='in'?'寒暑假':age()<7?'在家的日子':S.deb?'行程日':'平日');
-const apMax=()=>age()<3?2:age()<7?3:isSch()?2:S.deb?3:4;
 
 /* 每日行動的成長比例：同一季做得越多，單次效果越小，總量和原本的平衡接近 */
 let SC=0,GF=1,QUIET=0,AGG=null;
-const grow=()=>(.004+.028*Math.exp(-(S.gu||0)/70))*(age()<7?.4:1);
-const scV=(k,v)=>SC===2?v*(k==='fan'?.25:.4):k==='st'?v*.32:k==='me'?v*.2:k==='mo'?v*.35:k==='par'||k==='fr'?v*GF*3:k==='abs'?v*.05:v*GF;
+const grow=()=>(.0014+.012*Math.exp(-(S.gu||0)/200))*(age()<7?.4:1);
+const scV=(k,v)=>SC===2?v*(k==='fan'?.25:.4):k==='st'?v*(v>0?.3:.1):k==='me'?v*.08:k==='mo'?v*.35:k==='par'||k==='fr'?v*GF*4:k==='abs'?v*.03:v*GF;
 function act(id,arg,free){const o=SC,a=S.ap;SC=1;GF=grow();try{return act0(id,arg,free)}finally{SC=o;if(S&&S.ap<a)S.gu=(S.gu||0)+1}}
 function M4(f){return(...a)=>{const o=SC;SC=2;try{return f(...a)}finally{SC=o}}}
 
@@ -2059,16 +2057,16 @@ function kbTick(){ /* 今天有沒有家人過生日 */
 }
 
 /* ---------- 日常安排 ---------- */
-const RTN=['study','gedp','dance','vocal','rap','act','cam','song','lang','street','home','hang','rest','play','lull','rhythm','book'];
-const rtAuto=w=>{const a=age();return a<3?['play','lull']:a<7?['book','rhythm','play']:S.deb?['vocal','dance','rest']:w==='wd'?[S.sch.st==='out'?'gedp':'study',S.co_||famPay()?'dance':'street','home']:['street','study','home','rest']};
-const rtOf=w=>{const ok=new Set(acts().map(x=>x.id)),l=(S.rt[w]||[]).filter(x=>ok.has(x));return l.length?l:rtAuto(w).filter(x=>ok.has(x))};
+const RTN0=['study','gedp','dance','vocal','rap','act','cam','song','lang','street','home','hang','rest','play','lull','rhythm','book'];
+const rtAuto=w=>{const a=age(),p=S.st<50?['rest']:[];return a<3?['play','lull','crawl','babble','bath']:a<7?['book','rhythm','play','draw','show0','help0']:S.deb?['vocal','dance','standb','stretch','letter','rest']:w==='wd'?[S.sch.st==='out'?'gedp':'study','hw',S.co_||famPay()?'dance':'street','stretch','home','breath']:['street','study','home','stretch','chore','walk','read','breath']};
+const rtOf=(w,A)=>{const ok=new Set((A||acts()).map(x=>x.id)),l=(S.rt[w]||[]).filter(x=>ok.has(x));return l.length?l:rtAuto(w).filter(x=>ok.has(x))};
 function rtD(){
-  const L=acts().filter(x=>RTN.includes(x.id)),row=(w,t)=>`<h3 style="margin-top:14px">${t}</h3><div class="chips w" style="margin:6px 0 0;padding:0">${L.map(x=>`<button class="chip ${rtOf(w).includes(x.id)?'on':''}" data-a="rt:${w}|${x.id}">${x.i} ${x.n}</button>`).join('')}</div>`;
+  const A=acts(),L=A.filter(x=>(RTN0.includes(x.id)||MORE[x.id])),row=(w,t)=>{const on=rtOf(w,A);return`<h3 style="margin-top:14px">${t}</h3><div class="chips w" style="margin:6px 0 0;padding:0">${L.map(x=>`<button class="chip ${on.includes(x.id)?'on':''}" data-a="rt:${w}|${x.id}">${x.i} ${x.n}</button>`).join('')}</div>`};
   dlg(`<h2>日常安排</h2><p class="dm sm">快轉時會照這份安排輪流過日子。體力太低會自動休息。</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
 }
 function runRoutine(){ /* 照安排過完今天 */
-  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0;QUIET=1;
-  try{while(S.ap>0&&g++<8){const b=S.ap;let id=S.st<24?'rest':l[(S.dn+g)%l.length]||'rest';
+  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0;QUIET=1;S.ap=Math.min(S.ap,8);
+  try{while(S.ap>0&&g++<14){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':l2[(S.dn+g)%l2.length]||'rest';
     const arg=id==='dance'||id==='vocal'?S['x'+id]||CITY()[id][0]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
   }finally{QUIET=0}
 }
@@ -2083,7 +2081,7 @@ function tick(auto){ /* 前進一天 */
   if(auto)runRoutine();const a0=age(),m0=mKey();
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
-  if(S.over)return;S.ap=apMax();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
+  if(S.over)return;S.ap=apMax();S.od={};if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
   if(!S.need.length)trigEv();const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
@@ -2099,14 +2097,14 @@ function go(k){
 }
 const next=()=>go('q'); /* 快轉到下一季 */
 function dayH(){return`<div class="pn"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="num">${dLong().replace(/ (星期.)$/,' <span style="white-space:nowrap">$1</span>')}</h2><span class="tagd">${dayKind()}</span></div><p style="margin-top:6px">${esc(S.diary||'')}</p></div>`}
-function goH(){const B=(k,t,d)=>`<button class="btn c" data-a="go:${k}">${t}<small>${d}</small></button>`;
-  return`<button class="btn pri" style="margin-top:16px" data-a="go:1">過一天<small>${S.ap?`今天還有 ${S.ap} 次行動沒用`:'今天的行動都完成了'}</small></button><div class="g3" style="margin-top:8px">${B('w','過一週','遇事會停')}${B('m','到下個月','遇事會停')}${B('q','到下件大事','最多一季')}</div><button class="btn" data-a="rtd">🗓️ 日常安排<small>快轉時照這份安排過：平日 ${rtOf('wd').map(aN).join('、')}</small></button>`}
+function goH(){const A=acts(),nm1=new Map(A.map(x=>[x.id,x.n]));const B=(k,t,d)=>`<button class="btn c" data-a="go:${k}">${t}<small>${d}</small></button>`;
+  return`<button class="btn pri" style="margin-top:16px" data-a="go:1">過一天<small>${S.apl==='x'?'想休息時就按':S.ap?`今天還有 ${S.ap} 次行動沒用`:'今天的行動都完成了'}</small></button><div class="g3" style="margin-top:8px">${B('w','過一週','遇事會停')}${B('m','到下個月','遇事會停')}${B('q','到下件大事','最多一季')}</div><button class="btn" data-a="rtd">🗓️ 日常安排<small>快轉時照這份安排過：平日 ${rtOf('wd',A).map(x=>nm1.get(x)).join('、')}</small></button>`}
 const aN=id=>(acts().find(x=>x.id===id)||{n:''}).n;
 
 /* ---------- 存檔升級 ---------- */
 function mig5(s){
   if(!s.p.bm){s.p.bm=3;s.p.bd=1}
-  const d={d:0,dn:0,gu:0,evq:null,diary:'',rt:{wd:[],we:[],l:'ko'},om:{},lk:0};for(const k in d)if(s[k]===undefined)s[k]=d[k];
+  const d={d:0,dn:0,gu:0,evq:null,diary:'',rt:{wd:[],we:[],l:'ko'},om:{},od:{},apl:'n',lk:0};for(const k in d)if(s[k]===undefined)s[k]=d[k];
   if(!s.kin){const l=s.flN||LG[s.fl]||LG[s.p.mo];s.kin=[{r:'媽媽',n:'',job:'',ls:l,per:''},{r:'爸爸',n:'',job:'',ls:l,per:''}];
     ['mom','dad'].forEach((w,i)=>{for(const q of['chat','un'])if(s[q][w]){s[q]['k'+i]=s[q][w];delete s[q][w]}s.ord=s.ord.map(x=>x===w?'k'+i:x)})}
   s.kin.forEach(q=>{for(const k of['by','bm','bd','per','n'])if(q[k]===undefined)q[k]=''});if(s.p.bio===undefined)s.p.bio='';if(s.own===undefined){s.own=null;s.alw=0;bioSet()}else regOwn();
@@ -2172,6 +2170,119 @@ const OWL=['你在{b}幫忙摺衣服，摺到第七件時終於整齊了。','{b
 function ownTick(){ /* 開幕日 */
   if(!S.own||!S.own.since||S.own.seen||dNum(S.own.since)!==year()*1e4+mon()*100+dOf().getUTCDate())return 0;S.own.seen=1;log(`${S.own.n} 開幕了`,`家裡的服裝店今天開門。${S.own.ad?'地址是 '+S.own.ad+'。':''}之後到逛街購物就看得到，每個月可以免費挑一件。`,eff({me:5,par:3}));return 1}
 const alwNow=()=>{const a=age();return a<5||a>=19||S.deb?0:Math.round(S.alw*(a<7?.25:a<13?.5:1)*(S.abroad?1.2:1))};
+/* ---------- 第七部：更多每日行動 ---------- */
+const sibs=()=>S.kin.map((q,i)=>i).filter(i=>/姐|姊|妹|哥|弟/.test(S.kin[i].r)&&(kinAge(S.kin[i])===null||kinAge(S.kin[i])>=1));
+const olds=()=>S.kin.map((q,i)=>i).filter(i=>/爺|奶|嬤|公|婆|祖/.test(S.kin[i].r));
+const tagOn=(...k)=>bioTags().some(b=>k.includes(b[0]));
+const petN=()=>tagOn('貓')?'貓':tagOn('狗')?'狗':'小動物';
+const A3=(a,b)=>()=>age()>=a&&age()<(b||99);
+/* 圖示|名稱|說明|分類|條件|效果|文字（{k} 家人、{b} 店名、{p} 寵物）|直接加的錢或粉絲 */
+const MORE={
+bath:['🛁','洗澡玩水','心情、體力','l',A3(0,3),{me:6,st:4},['泡泡堆得比你還高，你拍了一下，全世界都是泡泡。','{k}替你洗頭，你以為那是下雨。','小鴨子沉下去又浮上來，你笑了一整缸。']],
+crawl:['🐾','學爬學走','舞蹈啟蒙','p',A3(0,3),{da:3,st:-3},['你朝著{k}前進了三步，第四步坐了下來。','你發現桌腳可以扶，世界突然變高了。','你爬到走廊盡頭，又得意地爬回來。']],
+babble:['💬','牙牙學語','語言啟蒙','s',A3(0,3),{ll:3,vo:1,me:2},['你對著{k}說了一長串，對方全都說對。','你學會一個新的音，今天說了四十遍。','你跟著電視裡的人一起開口，時間抓得很準。']],
+strol:['🌳','推車散步','心情、魅力','l',A3(0,3),{me:5,ch:.6},['你對每一位路人揮手，收到了七個微笑。','樹葉的影子在你腿上跳來跳去。','{k}停下來和鄰居聊天，你睡著了。']],
+nap2:['😴','睡個午覺','體力','l',A3(0,7),{st:18,me:3},['你醒來時，陽光已經換了一面牆。','你夢到一個很大的舞台，燈是牛奶色的。','你抱著毯子睡得很沉，{k}把窗簾拉了一半。']],
+draw:['🖍️','畫圖塗色','創作','p',A3(3,7),{co:4,me:4},['你把天空塗成橘色，因為今天是橘色的。','你畫了一個有八隻手的歌手，方便拿麥克風。','{k}把你的畫貼在牆上最好的位置。']],
+block:['🧱','堆積木','課業、創作','s',A3(3,7),{stu:4,co:2},['你蓋了一座體育館，觀眾席坐滿了玩偶。','塔倒了三次，第四次比你還高。','你把積木按顏色排好，又全部打亂。']],
+show0:['🪞','對鏡子表演','魅力、演技','p',A3(3,7),{ch:3,ac:3},['你對鏡子鞠躬，鏡子也很有禮貌。','你拿髮梳當麥克風，謝幕謝了五次。','{k}在門縫偷看，忍著沒有拍手。']],
+help0:['🧺','幫忙小家事','家人支持','f',A3(3,7),{par:4,me:2},['你負責把襪子配對，有一隻至今單身。','你擦了桌子，也擦了椅子、地板和{k}的手機。','你把湯匙排成一列，像要出發去遠足。']],
+pals:['🛝','找小朋友玩','人緣','f',A3(3,7),{fr:5,me:4,st:-3},['你們決定輪流當隊長，每個人當了兩分鐘。','你把溜滑梯的位置讓給新來的孩子。','你們約好明天同一時間，雖然都不會看時鐘。']],
+hw:['📚','寫作業','課業','s',()=>age()>=7&&S.sch.st==='in',{stu:5,st:-2},['最後一題想了很久，答案其實寫在題目裡。','你寫完作業時，鉛筆短了一小截。','你把明天要交的東西先放進書包，難得沒有忘。']],
+read:['📖','看課外書','課業、心情','s',A3(7),{stu:3,me:4},['書裡的人做了一個和你一樣的決定。','你在最喜歡的那一頁折了角，又小心地攤平。','你看到第九章，才發現水已經冷了。']],
+diary1:['✍️','寫日記','創作、心情','l',A3(7),{co:2.5,me:5},['你寫了三行，擦掉兩行，剩下的那行很誠實。','你把今天的一句話留給以後的自己。','寫到一半，筆沒水了，你換了一支不同顏色的。']],
+stretch:['🧘','拉筋暖身','舞蹈、體力','p',A3(7),{da:1.6,st:5},['指尖終於碰到了腳趾，再多一公分。','你一邊拉筋一邊數秒，數到二十時多撐了五秒。','肩膀鬆開的那一刻，你才知道原來那麼緊。']],
+run:['🏃','去跑步','舞蹈、心情','p',A3(9),{da:2,me:4,st:-6},['第三圈最難，第四圈反而輕了。','你跟著歌的節拍跑，副歌時跑得最快。','河堤的風從正面吹來，你笑著往前。']],
+watch:['📺','研究舞台影片','舞蹈、魅力','p',A3(8),{da:1.6,ch:1.6,st:-1},['你把同一個走位看了十一遍，看懂了眼神。','你關掉聲音，只看手指的方向。','你在筆記本上畫出隊形，箭頭多得像地圖。']],
+breath:['🌬️','氣息與音階','歌唱','p',A3(7),{vo:2.4,st:-2},['你對著蠟燭練習，火苗只晃了一下。','最高的那個音今天比較願意出來。','你用氣音唱完整首，{k}以為你在說祕密。']],
+photo:['📷','練習拍照','魅力','p',A3(8),{ch:2.6,me:1},['拍了六十張，留下一張，剛好是沒準備好的那張。','你找到自己比較喜歡的角度，其實兩邊都不錯。','光從側面進來，你學會了等。']],
+chore:['🧹','幫忙做家事','家人支持','f',()=>age()>=7&&!S.abroad,{par:4,st:-3},['你把碗洗得很亮，{k}對著光檢查了一下，點頭。','你倒完垃圾回來，順便帶了一包點心。','你折完全家的衣服，每一疊都標了名字。']],
+cook:['🍳','下廚','家人支持、心情','l',A3(9),{par:2,me:5,st:-2},['蛋煎得很完美，只有你自己看到就被吃掉了。','你照著{k}的方法做，味道卻變成你的。','鍋子冒出香味時，廚房門口多了兩個人。']],
+walk:['🚶','出門散步','心情','l',A3(7),{me:6,st:1},['你走到平常不會轉彎的那個路口，轉了彎。','路邊有人在練小號，你站著聽完。','你撿到一片形狀很好的葉子，夾進手機殼。']],
+club:['🎒','社團活動','人緣、魅力','f',()=>isSch(),{fr:4,ch:1.2,st:-2},['你們為了海報的顏色投票，平手了三次。','學姊教你一個小技巧，你當天就用上了。','社團教室的鑰匙輪到你保管，你覺得口袋變重了。']],
+tutor:['🤝','教同學功課','人緣、課業','f',()=>age()>=9&&S.sch.st==='in',{fr:4,stu:2},['你講到第二遍，連自己都更懂了。','同學說你比參考書好懂，你假裝沒有很開心。','你們一起算錯，又一起找到錯在哪裡。']],
+sib:['👫','陪手足玩','家人支持、心情','f',()=>age()>=2&&!S.abroad&&sibs().length>0,{par:3,me:5},['{s}說要當觀眾，看到第二首就上台了。','你教{s}一個舞步，學會的是另一個。','你和{s}搶最後一塊餅乾，最後分成很不公平的兩半。','{s}在你背上貼了貼紙，你一整天都不知道。']],
+call:['☎️','和長輩聊天','家人支持、語言','f',()=>age()>=3&&olds().length>0,{par:3,me:4},['{o}把同一個故事又講了一次，這次多了新的結局。','{o}問你有沒有穿暖，問了三次。','你唱了一小段給{o}聽，電話那頭安靜了一下，然後鼓掌。','{o}教你一句以前的俗語，你記在手心。']],
+pet:['🐾','陪寵物玩','心情','l',()=>age()>=3&&!S.abroad&&tagOn('貓','狗','小動物'),{me:8},['{p}今天特別黏人，你什麼事都沒做成。','你替{p}梳毛，梳下來的可以再做一隻。','{p}看著你跳完整支舞，打了一個呵欠。']],
+inst:['🎹','練樂器','創作、歌唱','p',()=>age()>=5&&tagOn('鋼琴','吉他','樂器'),{co:2.6,vo:1,st:-2},['你把最難的四小節放慢，慢到每個音都站穩。','手指自己記得路，你只要跟著。','你彈了一首歌的開頭，{k}在隔壁接著哼。']],
+shopw:['🏪','到家裡的店幫忙','零用錢、家人支持','w',()=>age()>=6&&!S.abroad&&ownOpen(),{par:3,st:-3},['你替{b}摺了二十件上衣，最後一件最整齊。','客人問尺寸，你回答得比標籤還快。','你在{b}的櫥窗貼上新的價格牌，退後三步看了看。'],{mo:[4000,9000]}],
+busk:['🎙️','街頭表演','粉絲、收入','w',()=>age()>=13&&!S.co_&&!S.deb&&dow()%6===0,{ch:2,vo:1.4,st:-7},['一開始只有一個人停下來，唱完時有一整圈。','有個孩子在前排跟著你跳，搶走了半場掌聲。','下起小雨，沒有人離開。'],{mo:[8000,40000],fan:[4,28]}],
+job:['💼','打工','收入','w',()=>age()>=16&&!S.co_&&!S.deb,{st:-9,me:-1},['你記住了三位常客的習慣，第四位記住了你。','收銀機的抽屜卡住了，你和同事一起拍了三下。','打烊後店裡放起了歌，你拖地拖出了節奏。'],{mo:[28000,52000]}],
+extra1:['🌙','留下來加練','舞蹈、歌唱','p',()=>!!S.co_&&!S.deb,{da:3,vo:2.4,st:-8},['練習室只剩你和冷氣的聲音。','你把動作拆到最小，再一塊一塊拼回來。','保全來關燈，看你還在，又等了五分鐘。']],
+monit:['🎞️','看自己的練習影片','魅力、演技','p',()=>!!S.co_,{ch:2.4,ac:1.6},['你把影片暫停在不喜歡的那一秒，看了很久。','這次的表情終於和歌詞說同一件事。','你和上個月的自己比，差了整整一個人。']],
+letter:['💌','讀粉絲來信','心情、人緣','l',()=>S.fan>=300,{me:7,lk:1},['有一封信只寫了「今天也謝謝你」，你讀了兩次。','信封裡夾著一片壓平的花瓣。','有人寫了自己考試前聽你的歌，後面畫了一個小小的及格。']],
+standb:['🎤','待機室練習','歌唱、舞蹈','p',()=>!!S.deb,{vo:2.4,da:2,st:-4},['你在走廊盡頭開嗓，遇到另一團也在開嗓的人。','鞋子還沒換好，腳已經在踩點了。','耳機裡只放伴奏，你對著牆唱完整首。']],
+cafe:['☕','去咖啡店坐坐','心情','l',A3(14),{me:6},['你點了沒喝過的口味，下次還是會點原本那個。','窗邊的位置剛好空著，像在等你。','隔壁桌在討論旅行，你跟著去了一趟。'],{mo:[-7000,-5000]}]
+};
+const CATN={p:'練習',s:'學習',l:'生活',f:'家人朋友',w:'工作與活動'};
+const CATO={play:'l',lull:'p',rhythm:'p',book:'s',lang:'s',study:'s',gedp:'s',gedt:'s',dance:'p',vocal:'p',street:'p',skip:'p',song:'p',rap:'p',act:'p',cam:'p',hang:'f',home:'f',rest:'l'};
+const catOf=id=>MORE[id]?MORE[id][3]:CATO[id]||'w';
+const moreA=()=>Object.entries(MORE).filter(([,m])=>m[4]()).map(([id,m])=>({id,i:id==='pet'&&petN()==='貓'?'🐈':id==='pet'&&petN()==='狗'?'🐕':m[0],n:id==='shopw'?`到 ${S.own.n} 幫忙`:id==='pet'?`陪${petN()}玩`:m[1],d:(S.od[id]||0)>=lim1(id)?'今天做夠了':m[2],x:(S.od[id]||0)>=lim1(id)}));
+function moreGo(id,free){
+  const m=MORE[id];if(!m||!m[4]())return;if((S.od[id]||0)>=lim1(id))return toast('這件事今天做夠了，換一件吧');S.ap--;S.od[id]=(S.od[id]||0)+1;
+  const up=S.kin.map((q,i)=>i).filter(i=>kinUp(S.kin[i])),k=pick(up.length?up:[0]),s=sibs(),o=olds(),si=s.length?pick(s):0,oi=o.length?pick(o):0;
+  const t=fresh(m[6],'mo'+id).replaceAll('{k}',kinName(k)).replaceAll('{s}',kinName(si)).replaceAll('{o}',kinName(oi)).replaceAll('{b}',S.own?' '+S.own.n+' ':'店裡').replaceAll('{p}',petN());
+  const fx=eff(m[5]);if(m[7]){const q=SC;SC=0;const e={};for(const a in m[7])e[a]=RI(...m[7][a]);fx.push(...eff(e));SC=q}
+  if(id==='call'){const l=(kinL(S.kin[oi])[0]||{}).c;if(l&&l!==S.p.mo){const b=S.lang[l]||0;S.lang[l]=cl(b+4*GF*(1-b/125));fx.push([LG[l],S.lang[l]-b])}if(!QUIET&&Math.random()<.35)push('k'+oi,kinSay(oi))}
+  log(free?`「${free}」`:moreT(id),t,fx);closeD();after();
+}
+const moreT=id=>(moreA().find(x=>x.id===id)||{n:MORE[id][1]}).n;
+/* 自由輸入也能觸發新行動 */
+[[/散步/,'walk'],[/日記/,'diary1'],[/家事|打掃|洗碗|掃地/,'chore'],[/打工|兼職/,'job'],[/街頭表演|busking/i,'busk'],[/拉筋|伸展|瑜伽/,'stretch'],[/下廚|做菜|煮飯|烘焙/,'cook'],[/跑步|慢跑|晨跑/,'run'],[/看書|小說/,'read'],[/畫畫|畫圖/,'draw'],[/寫作業|寫功課/,'hw'],[/社團/,'club'],[/咖啡/,'cafe'],[/顧店|店裡幫忙|幫忙顧/,'shopw'],[/粉絲信|來信/,'letter']].reverse().forEach(x=>FR.unshift(x));
+function actsH(){
+  const L=acts(),done=S.ap<1,cs=Object.keys(CATN).filter(c=>L.some(a=>catOf(a.id)===c)),cur=cs.includes(U.ac)?U.ac:'';
+  const day=`<button class="chip" style="flex:none;margin-left:10px" data-a="go:1">過一天</button>`;
+  const h=`<div class="sec"><h3 style="white-space:nowrap">今天的行動</h3><span class="sm dm" style="margin-left:auto">${S.apl==='x'?'不限次數':`剩 <b style="color:var(--ac)">${S.ap}</b>／${apMax()} 次`}</span>${day}</div>`;
+  const B=a=>`<button class="btn" ${a.x||done&&!FREE.has(a.id)?'disabled':''} data-a="act:${a.id}">${a.i} ${esc(a.n)}<small>${esc(a.d)}</small></button>`;
+  if(done){const f=L.filter(a=>FREE.has(a.id));return h+`<p class="dm sm">今天的行動都用完了，按「過一天」繼續。</p>${f.length?`<div class="g2" style="margin-top:8px">${f.map(B).join('')}</div>`:''}`}
+  const S0=c=>L.filter(a=>catOf(a.id)===c).sort((a,b)=>!!a.x-!!b.x);
+  return h+`<div class="chips w" style="padding:0;margin:0 0 10px"><button class="chip ${cur?'':'on'}" data-a="ac:">全部</button>${cs.map(c=>`<button class="chip ${cur===c?'on':''}" data-a="ac:${c}">${CATN[c]}</button>`).join('')}</div>`+
+   (cur?`<div class="g2">${S0(cur).map(B).join('')}</div>`:['w','p','s','l','f'].filter(c=>cs.includes(c)).map(c=>`<p class="dm sm" style="margin:10px 2px 6px;font-weight:700">${CATN[c]}</p><div class="g2">${S0(c).slice(0,6).map(B).join('')}</div>${S0(c).length>6?`<button class="btn c" style="padding:8px;min-height:44px" data-a="ac:${c}">看全部 ${S0(c).length} 種${CATN[c]}</button>`:''}`).join(''));
+}
+/* 第二批每日行動 */
+Object.assign(MORE,{
+peek:['🙈','玩躲貓貓','心情、家人支持','f',A3(0,6),{me:6,par:2},['{k}躲在窗簾後面，腳露在外面。','你用手遮住眼睛，相信全世界都看不見你。','你被找到三次，每一次都比上一次更驚訝。']],
+tale:['🌙','聽床邊故事','語言、課業','s',A3(0,7),{ll:2,stu:2,me:3},['故事裡的熊還沒回到家，你就先睡了。','你要求再講一次，連停頓的地方都要一樣。','{k}把壞人的聲音演得太好笑，沒有人害怕。']],
+flower:['🌼','認識花和小動物','課業、心情','s',A3(0,7),{stu:2,me:4},['你對一隻蝸牛說了早安，等牠回答。','你聞了每一朵花，鼻子上沾了花粉。','你把葉子舉向太陽，看見裡面有路。']],
+dance0:['🪇','跟著音樂搖擺','舞蹈、心情','p',A3(0,7),{da:3,me:4,st:-3},['你的屁股比腳先找到節拍。','音樂停了，你還多搖了兩拍。','你抓著{k}的手轉圈，兩個人一起跌在地毯上。']],
+sing0:['🎶','唱兒歌','歌唱、心情','p',A3(2,7),{vo:3,me:3},['歌詞忘了一半，你用自己的話補上。','你把同一首歌唱給每一個玩偶聽。','最後一個音你拉得很長，直到沒有氣。']],
+bike0:['🚲','騎三輪車','體力、心情','l',A3(3,8),{me:5,st:-2,da:.6},['你按了十七次鈴，路上其實沒有人。','你繞了院子八圈，宣布自己到了海邊。','{k}在後面跑，你以為是比賽。']],
+fort:['⛺','蓋祕密基地','創作、心情','l',A3(3,12),{co:3,me:5},['兩張椅子和一條被單，變成了一座城。','通關密語改了三次，最後大家都忘了。','你在基地裡放了餅乾，它們沒有撐到晚上。']],
+tidy:['🗂️','整理房間','心情、家人支持','l',A3(7),{me:4,par:1},['你在床底找到一枚三年前的貼紙。','書照高低排好，看起來像一段旋律。','你整理到一半，坐在地上看起了舊照片。']],
+music:['🎧','專心聽一張專輯','創作、心情','l',A3(8),{co:2,me:5},['你第一次注意到第二段後面藏著和聲。','最後一首歌結束後，你沒有馬上拿下耳機。','你把喜歡的轉折倒回去聽了九遍。']],
+lib:['🏛️','去圖書館','課業','s',A3(7),{stu:4,me:1,st:-1},['你坐在最裡面的位置，連翻頁都放輕。','你借了四本，回家的書包重得很踏實。','隔壁的人和你同時嘆氣，又同時笑了。']],
+kdra:['📺','看韓劇學韓文','韓文、演技','s',A3(8),{lk:4,ac:1.2},['你聽懂了一句沒有字幕的台詞。','你跟著主角念台詞，連停頓都一樣。','你記下三個新單字，其中兩個是罵人懶惰的。']],
+edra:['🎬','看英文影集','英文、演技','s',A3(8),{le:4,ac:1},['你笑得比字幕早了一秒。','你把一句很帥的台詞寫在便條紙上。','你關掉字幕看了五分鐘，大概懂了四分鐘。']],
+swap:['🗨️','語言交換','韓文、英文、人緣','s',A3(12),{lk:3,le:2,fr:3},['你們約好一半時間講你的，一半講對方的，最後全混在一起。','對方糾正你的一個發音，你糾正回去一個。','你解釋一個家鄉的詞，花了十分鐘和兩張圖。']],
+choreo:['💃','自己編舞','舞蹈、創作','p',A3(9),{da:2.4,co:1.6,st:-5},['你把轉身改成停頓，整段忽然有了呼吸。','八拍改了十二版，最後用回第二版。','你錄下來重看，發現最好的是跳錯的那一下。']],
+cover1:['🎚️','錄一段清唱','歌唱、創作','p',A3(9),{vo:2.4,co:1,st:-2},['你躲在衣櫃裡錄音，衣服把回音吃掉了。','第十四遍時，窗外的鳥剛好加入。','你聽見自己換氣的聲音，決定把它留下。']],
+face:['🎭','練表情','演技、魅力','p',A3(9),{ac:2.4,ch:1.4},['你把「沒關係」說成了六種意思。','你練習只用眼睛笑，{k}以為你在瞪人。','你對著鏡子哭了一次，三秒後又恢復正常。']],
+rapw:['📝','寫 Rap 歌詞','Rap、創作','p',A3(10),{ra:3,co:1.6},['你為了押一個韻，走了整條街。','你把早餐寫進歌詞，意外地合拍。','第二段終於不像別人寫的了。']],
+swim:['🏊','去游泳','體力、心情','l',A3(6),{me:6,st:2},['水底下很安靜，只剩你的心跳。','你多游了一趟，因為不想上岸。','頭髮還沒乾，你在回家路上買了熱的東西喝。']],
+bike:['🚴','騎腳踏車兜風','心情','l',A3(8),{me:6,st:-1},['下坡的時候，你把煩惱留在坡頂。','你騎到一條沒走過的巷子，盡頭有一棵大樹。','風灌進外套，你像一面旗子。']],
+movie:['🍿','看電影','演技、心情','l',A3(6),{ac:1.6,me:5},['片尾名單跑完，你才站起來。','你記住的不是主角，是只出現兩分鐘的那個人。','{k}在感人的地方睡著了，你笑著掉眼淚。']],
+museum:['🖼️','逛美術館','創作、魅力','l',A3(7),{co:2.4,ch:1,me:3},['你在同一幅畫前站了很久，保全也跟著看了一眼。','你最喜歡的是出口旁邊那張很小的素描。','你把一個顏色記在心裡，想用在以後的舞台。']],
+craft:['🧶','做手作','創作、心情','l',A3(7),{co:2,me:5},['你做了一條手鍊，珠子的順序是一首歌的節奏。','膠水黏住了手指，也黏住了整個下午。','成品有點歪，你說這是限量版。']],
+skin:['🧴','好好保養','魅力、心情','l',A3(12),{ch:1.8,me:3},['你敷著面膜不能笑，偏偏想起一件好笑的事。','睡前多花十分鐘，像是跟自己說辛苦了。','你把瓶瓶罐罐排好，順序終於沒有弄錯。']],
+sunset:['🌇','去看夕陽','心情、創作','l',A3(7),{me:6,co:1},['天空換了七種顏色，沒有人催它。','你想拍下來，後來決定只用看的。','最後一點光沉下去時，路燈剛好亮起。']],
+game1:['🎲','和家人玩桌遊','家人支持、心情','f',()=>age()>=5&&!S.abroad,{par:4,me:5},['{k}說自己不會玩，然後贏了三局。','你們為了一條規則爭論了二十分鐘，說明書就在桌上。','輸的人負責洗碗，你洗得很有風度。']],
+album:['📔','翻家庭相簿','家人支持、心情','f',()=>age()>=5&&!S.abroad,{par:3,me:5},['{k}年輕時的髮型，讓全家笑到停不下來。','你找到一張自己睡在蛋糕旁邊的照片。','照片背面寫著日期，還有一句你沒見過的話。']],
+picnic:['🧃','全家野餐','家人支持、心情','f',()=>age()>=2&&!S.abroad&&(dow()%6===0||vac()),{par:5,me:7,st:-1},['螞蟻比你們更早發現三明治。','你躺在草地上，雲剛好排成一個音符。','{k}忘了帶餐具，大家用餅乾挖沙拉。']],
+gift1:['🎁','替朋友準備小驚喜','人緣','f',A3(8),{fr:6,me:3},['你把紙條塞進朋友的鉛筆盒，假裝什麼都不知道。','朋友打開盒子時沒說話，只是抱了你一下。','你記得朋友隨口說過的那件小事。'],{mo:[-9000,-4000]}],
+study2:['🧑‍🤝‍🧑','和同學讀書會','課業、人緣','f',()=>age()>=10&&S.sch.st==='in',{stu:4,fr:3,st:-1},['前半小時很安靜，後半小時很好笑。','你們互相出題，最難的那題沒有人答對。','有人帶了點心，讀書會的出席率變成百分之百。']],
+volun:['🌱','當志工','人緣、心情','w',A3(12),{fr:3,me:5,ch:1,st:-3},['你教一群孩子跳舞，下課時他們不肯放手。','你整理了二手衣，每一件都折得像新的。','有位奶奶把你的名字記錯了，但笑得很開心。']],
+vis:['🏙️','練習用韓文點餐問路','韓文、心情','s',()=>age()>=8&&S.loc.c==='KR',{lk:4,me:2},['店員聽懂了，你差點在櫃檯前跳起來。','你多學會一句「不要太辣」，但還是很辣。','你替觀光客指了路，對方以為你是本地人。']],
+staff:['🙇','向工作人員道謝','人緣、魅力','f',()=>!!S.co_,{fr:4,ch:1},['你記住了燈光師的名字，對方愣了一下，笑了。','你把多買的飲料放在音控台旁邊。','梳化姐姐說，今天的你眼睛特別亮。']],
+dorm:['🏠','整理宿舍','人緣、心情','f',()=>!!S.co_&&S.abroad,{fr:4,me:2,st:-2},['冰箱裡有一盒寫著「不要動」的布丁，沒有人承認。','你們終於決定了洗澡的順序，維持了兩天。','你把大家的練習鞋排成一排，像一支小隊伍。']],
+finger:['🕺','複習舊歌的舞步','舞蹈、歌唱','p',()=>!!S.deb,{da:2.4,vo:1.4,st:-4},['音樂一響，身體比你先想起來。','你們發現出道曲現在跳起來輕鬆多了。','隊友忘了自己的走位，你用眼神指了路。']],
+msgs:['🫧','構思下次舞台的小心思','魅力、創作','p',()=>!!S.deb,{ch:2,co:1.6},['你想到一個只有前排看得見的小動作。','你把手勢改成粉絲名稱的第一個字。','你在筆記本畫了結尾的定格，圈了三次。']]
+});
+/* 每日行動次數：可在設定調整 */
+const APL={n:['一般','上學日 10 次、假日 16 次',1],h:['很多','上學日 20 次、假日 32 次',2],x:['不限次數','做到體力用完為止',0]};
+const apMax=()=>{const k=(APL[S.apl]||APL.n)[2],b=age()<3?8:age()<7?10:isSch()?10:S.deb?12:16;return k?b*k:999};
+const lim1=id=>{const m=MORE[id][7];return m&&(m.mo&&m.mo[0]>0||m.fan)?1:3};
+function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">次數越多，同一季後面做的練習進步會越小，體力也要顧。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
+function aplSet(k){const used=Math.max(0,apMax()-S.ap);S.apl=k;S.ap=Math.max(0,apMax()-used);closeD();toast('每日行動改為：'+APL[k][0]);after()}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -2193,6 +2304,7 @@ const AC={
   saves:savesD,save(s){const ok=save(s);savesD();toast(ok?'已存到欄位 '+s:'無法儲存，請改用存檔碼')},load(s){load(peek(s))},
   exp(){const v=enc(S);$('#code').value=v;$('#code').select();navigator.clipboard?.writeText(v).then(()=>toast('存檔碼已複製')).catch(()=>toast('請手動複製存檔碼'))||toast('請手動複製存檔碼')},imp(){try{load(dec($('#code').value.trim()))}catch(e){toast('存檔碼不完整，請重新貼上')}},
   k5s(){S.k5=!S.k5;save('auto');setD()},set:setD,app:openApp,soc:M4(soc),reset(){dlg('<h2>要重新投胎嗎？</h2><p style="margin:8px 0">目前的人生會離開畫面。欄位 1～3 的存檔不受影響，自動存檔會在新的人生開始後被覆蓋。</p><button class="btn pri" data-a="reset2">回到開局表單</button><button class="btn c" data-a="close">取消</button>')},reset2(){S=null;U={tab:'s',reg:{},free:'',chat:null};F=blank();FE={};closeD();render()},
+  ac(k){U.ac=k;render()},apld:aplD,apl:aplSet,
   close:closeD,end:endD
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='dlg')closeD();return}if(b.disabled)return;const s=b.dataset.a,i=s.indexOf(':');const f=AC[i<0?s:s.slice(0,i)];f&&f(i<0?undefined:s.slice(i+1))});
