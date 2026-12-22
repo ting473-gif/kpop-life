@@ -1471,7 +1471,7 @@ const payer=()=>S.co_?(cp().tier==='big'?'公司負擔':'公司先付，計入�
 function acts(){
   const a=age(),o=[];const A=(id,i,n,d,x)=>o.push({id,i,n,d,x});
   if(a<3){A('play','🧸','親子遊戲','心理、父母支持');A('lull','🎵','聽音樂','歌唱啟蒙')}
-  else if(a<7){A('play','🧸','到公園玩','體力、心理');A('rhythm','🥁','兒歌律動','舞蹈、歌唱');A('book','📚','繪本時間','課業、當地語言');A('lang','🗣️','外語啟蒙','選一種語言')}
+  else if(a<7){A('play','🧸','到公園玩','體力、心理');A('rhythm','🥁','兒歌律動','舞蹈、歌唱');A('book','📚','繪本時間','課業、當地語言');A('lang','🗣️','外語啟蒙','選一種語言');if(a>=4&&(S.par>=35||S.l13)){A('dance','🕺','舞蹈教室',payer());A('vocal','🎤','歌唱教室',payer())}}
   else{
     if(S.sch.st==='in')A('study','✏️','專心念書','課業');
     if(S.sch.st==='out'){A('gedp','📖','準備檢定考','課業');if(S.edu<3&&!(S.edu===2&&a<15))A('gedt','📝','報考檢定考',S.loc.c==='KR'?([4,8].includes(mon())?'這個月有考試':'每年 4 月、8 月舉行'):'依當地公告',S.once.gedt||S.loc.c==='KR'&&![4,8].includes(mon()))}
@@ -2662,7 +2662,7 @@ function guard(t){
   if(/絕食|催吐|斷食|瀉藥|不吃飯|節食|減肥/.test(t)){log('老師攔住了你','老師說，跳得久的人都是好好吃飯、好好睡覺的人。這個計畫沒有執行。如果你自己也正為飲食或身材感到痛苦，請和信任的大人或醫師聊聊。');after();return 1}
   if(/性愛|做愛|上床|裸|情色|毒品|吸毒|殺人|放火/.test(t)){toast('這個內容不會在遊戲裡發生，換一個吧');return 1}return 0;
 }
-const ITN=[['mad',/閉嘴|滾|煩死|討厭你|白痴|笨蛋|你很煩|吵死|shut up|hate you|annoying|stupid|꺼져|짜증|시끄러|うざい|うるさい|嫌い|ta gueule|tais-toi|je te déteste|stai zitt|ti odio/i],['sorry',/對不起|抱歉|不好意思|我錯了|sorry|my bad|미안|죄송|ごめん|すみません|pardon|désolé|scusa|mi dispiace/i],['thx',/謝謝|感謝|謝啦|3q|thank|thx|고마|감사|ありがと|merci|grazie/i],['miss',/想你|想回家|想家|好久不見|miss you|보고 ?싶|会いたい|寂しい|tu me manques|mi manchi/i],['love',/愛你|喜歡你|最愛|love you|luv|사랑|좋아해|大好き|愛してる|je t['’]aime|bisou|ti amo|ti voglio bene|❤|🥰|😘/i],['sad',/難過|想哭|哭了|好傷心|壓力|崩潰|孤單|害怕|sad|cry|lonely|scared|stress|슬퍼|울|무서|외로|つらい|泣|悲しい|triste|pleure|peur|piang/i],['tired',/好累|累死|想睡|睏|晚安|沒力|tired|sleepy|exhausted|good ?night|피곤|졸려|힘들|잘자|잘 자|つかれ|疲れ|眠い|おやすみ|fatigu|crev|bonne nuit|stanc|buonanotte/i],['laugh',/哈哈|笑死|呵呵|嘻嘻|lol|lmao|haha|ㅋㅋ|ㅎㅎ|www|草|mdr|ptdr|ahah|😂|🤣/i],['food',/吃|餓|飯|晚餐|早餐|午餐|宵夜|好喝|eat|food|hungry|dinner|lunch|밥|배고|먹|ごはん|食べ|おなか|mang|faim|dîner|fame|cena|pranzo/i],['prac',/練習|練舞|練唱|跳舞|彩排|教室|practice|rehears|danc|연습|춤|練習|ダンス|répét|danse|prove|ballo/i],['study',/考試|作業|念書|讀書|成績|功課|exam|test|homework|study|시험|숙제|공부|テスト|宿題|勉強|devoir|contrôle|réviser|compiti|verifica|studi/i],['no',/^(不|沒|別|no\b|nope|nah|아니|싫|いや|無理|やだ|non\b|nan\b)|不要|不行|不想|才不/i],['ok',/^(好|嗯|對|是|可以|收到|知道|ok|okay|yes|yeah|yep|sure|응|네|알았|ㅇㅋ|うん|はい|わかった|oui|ouais|d['’]accord|sì|va bene)|好啦|好喔|知道了|沒問題/i],['q',/[?？]|嗎|呢$|什麼|為什麼|怎麼|哪|誰/],['hi',/嗨|哈囉|你好|欸|在嗎|早安|hi\b|hey|hello|안녕|야\b|こんにちは|おはよう|salut|coucou|bonjour|ciao/i]];
+const ITN=[['mad',/閉嘴|滾|煩死|討厭你|白痴|笨蛋|你很煩|吵死|shut up|hate you|annoying|stupid|꺼져|짜증|시끄러|うざい|うるさい|嫌い|ta gueule|tais-toi|je te déteste|stai zitt|ti odio/i],['sorry',/對不起|抱歉|不好意思|我錯了|sorry|my bad|미안|죄송|ごめん|すみません|pardon|désolé|scusa|mi dispiace/i],['thx',/謝謝|感謝|謝啦|3q|thank|thx|고마|감사|ありがと|merci|grazie/i],['miss',/想你|想回家|想家|好久不見|miss you|보고 ?싶|会いたい|寂しい|tu me manques|mi manchi/i],['love',/愛你|喜歡你|最愛|love you|luv|사랑|좋아해|大好き|愛してる|je t['’]aime|bisou|ti amo|ti voglio bene|❤|🥰|😘/i],['sad',/難過|想哭|哭了|好傷心|壓力|崩潰|孤單|害怕|sad|cry|lonely|scared|stress|슬퍼|울|무서|외로|つらい|泣|悲しい|triste|pleure|peur|piang/i],['tired',/好累|累死|想睡|睏|晚安|沒力|tired|sleepy|exhausted|good ?night|피곤|졸려|힘들|잘자|잘 자|つかれ|疲れ|眠い|おやすみ|fatigu|crev|bonne nuit|stanc|buonanotte/i],['laugh',/哈哈|笑死|呵呵|嘻嘻|lol|lmao|haha|ㅋㅋ|ㅎㅎ|www|草|mdr|ptdr|ahah|😂|🤣/i],['food',/吃|餓|飯|晚餐|早餐|午餐|宵夜|好喝|eat|food|hungry|dinner|lunch|밥|배고|먹|ごはん|食べ|おなか|mang|faim|dîner|fame|cena|pranzo/i],['prac',/練習|練舞|練唱|跳舞|彩排|教室|practice|rehears|danc|연습|춤|練習|ダンス|répét|danse|prove|ballo/i],['study',/考試|作業|念書|讀書|成績|功課|exam|test|homework|study|시험|숙제|공부|テスト|宿題|勉強|devoir|contrôle|réviser|compiti|verifica|studi(?!os?\b)/i],['no',/^(不|沒|別|no\b|nope|nah|아니|싫|いや|無理|やだ|non\b|nan\b)|不要|不行|不想|才不/i],['ok',/^(好|嗯|對|是|可以|收到|知道|ok|okay|yes|yeah|yep|sure|응|네|알았|ㅇㅋ|うん|はい|わかった|oui|ouais|d['’]accord|sì|va bene)|好啦|好喔|知道了|沒問題/i],['q',/[?？]|嗎|呢$|什麼|為什麼|怎麼|哪|誰/],['hi',/嗨|哈囉|你好|欸|在嗎|早安|hi\b|hey|hello|안녕|야\b|こんにちは|おはよう|salut|coucou|bonjour|ciao/i]];
 const itn=t=>(ITN.find(x=>x[1].test(t))||['etc'])[0];
 const R8M={ /* 經紀人 */
 ok:[['ㅇㅋ 믿는다 / 늦지 마','OK 相信你 / 不要遲到'],['대답은 잘해 대답은','回答倒是很快 就只有回答']],no:[['아니는 없어 / 숙소 앞에서 봐','沒有不要這個選項 / 宿舍門口見'],['누구는 하고 싶어서 하냐ㅋㅋ… / 이따 얘기하자','誰是自己想做的啦哈哈… / 等等聊']],tired:[['알아 나도 두 시간 잤어 / 차에서 자','我知道 我也只睡兩小時 / 車上睡'],['오늘 끝나고 고기 사 줄게 / 조금만','今天結束請你吃肉 / 再撐一下']],sad:[['지금 어디야 / 거기 있어 갈게','你現在在哪 / 待在那 我過去'],['스케줄 하나 뺄게 / 말해 줘서 고맙다','我拿掉一個行程 / 謝謝你跟我說']],food:[['차에 김밥 있다고 했잖아 / 두 줄 있어','就說車上有紫菜飯捲 / 有兩條'],['영수증 챙겨 / 제발 이번엔','收據留著 / 拜託這次要留']],mad:[['오 세게 나오네ㅋㅋ / 일단 밥 먹고 다시 말해','喔這麼衝哈哈 / 先吃飯再說'],['…캡처했다 / 농담이야 무슨 일 있어?','…我截圖了 / 開玩笑的 怎麼了？']],laugh:[['웃지 말고 자라고ㅋㅋ','不要笑 去睡啦哈哈'],['ㅋㅋㅋ 아 나도 웃겨서 죽겠다','哈哈哈我也快笑死']],etc:[['ㅇㅇ 확인','嗯嗯 收到'],['그래 알겠고 / 일단 씻고 자','好我知道 / 先洗澡去睡'],['잠깐만 나 운전 중 / 이따 답장할게','等等我在開車 / 晚點回'],['오케이 메모했어 / 진짜야 메모했다니까','OK 我記下來了 / 真的有記啦']]};
@@ -2670,7 +2670,7 @@ const R8T=[['收到 / 明天見 不要遲到|확인 / 내일 보자 늦지 말�
 const R8N=[['好好好 / 知影矣','好好好 / 知道了'],['哈哈哈 / 你足三八','哈哈哈 / 你很三八'],['按怎啦 / 緊講','怎麼啦 / 快說'],['緊去睏啦 / 莫閣滑手機','快去睡啦 / 不要再滑手機'],['蛤 / 閣講一遍 我無看著','蛤 / 再說一次 我沒看到']];
 const NOR=/^(cross|komca)$/;
 function react8(w,t){ /* 對方回什麼 */
-  const k=itn(t),last=[...(S.chat[w]||[])].reverse().find(x=>x.x),l=last?last.x.l:'zh',a=age();
+  const k=itn(t),last=[...(S.chat[w]||[])].reverse().find(x=>x.x),l=lang13(w,t)||(last?last.x.l:'zh'),a=age();{const z=rep13(w,t,l);if(z)return z}
   if(w==='mg'){const e=fresh(R8M[k]||R8M.etc,'rm'+(R8M[k]?k:'e'));return ln('ko',...e)}
   if((w==='teach'||w==='agent')){const i=W6.indexOf(l);if(i>=0){const e=fresh(R8T,'rt');return ln(l,e[i],e[0])}}
   if(l==='nan'){const e=fresh(R8N,'rn');return ln('nan',...e)}
@@ -3218,6 +3218,38 @@ sea:['pos',['{u} 응원봉 물결 실화냐 {w} 단합력','{u} 的燈海是真�
 mel:['pos',['{u} 신곡 {s} 진입 순위 봄?','看到 {u} 新歌《{s}》的進榜名次了嗎'],['{s} 멜론에서 안 내려오네','《{s}》在 MelOn 都不下來'],['{u} {s} 첫날부터 이용자 수 미쳤음','{u}《{s}》第一天的收聽人數太誇張']],
 rvs:['pos',['{s} 역주행 가자 이건 떠야 됨','《{s}》逆襲吧 這首必須紅'],['{u} {s} 왜 이제 알았지','為什麼我現在才知道 {u} 的《{s}》'],['{s} 멜론 순위 올라가는 거 실시간으로 보는 중','正在即時看《{s}》的 MelOn 名次往上爬'],['{u} 안 망해서 다행이다 진짜','{u} 沒有倒真的太好了']],
 gvg:['pos',['{u} 자컨 보다가 입덕함 책임져','看 {u} 團綜看到入坑 負責'],['{n} 저 얼굴로 저러는 거 반칙','{n} 用那張臉做這種事是犯規'],['{u} 자컨 편집자 월급 올려줘라','請幫 {u} 團綜的剪輯師加薪'],['밥 먹을 때 볼 거 찾으면 {u} 자컨','找吃飯配的影片就看 {u} 團綜']]});
+/* ---------- 第十三部：在聊天裡跟家人說想學什麼 ---------- */
+const WT13=/想|要去|要學|可以|可不可以|能不能|幫我|讓我|報名|拜託|want|wanna|can i|could i|let me|sign me|please|싶|해도 ?돼|보내|다닐래|배울래|習いたい|行きたい|やりたい|通いたい|voudrais|veux|envie|peux|aimerais|inscri|voglio|vorrei|posso/i;
+const LN13=/學|学|上課|上课|報名|課程|去.*(教室|學院)|learn|lesson|class|take up|배우|배울|다니|학원|레슨|習|通い|レッスン|apprend|cours|inscri|impar|lezion|studio|academy|école|school/i;
+const DA13=/舞|芭蕾|街舞|danc|ballet|hip.?hop|춤|댄스|발레|ダンス|バレエ|踊|dans|danz|ball(?:o|are)/i,VO13=/唱|聲樂|声乐|歌唱|合唱|vocal|sing|노래|보컬|歌(?!手)|ボーカル|chant|canto|cantare/i,OT13=/鋼琴|吉他|小提琴|鼓|畫|游泳|體操|滑冰|足球|籃球|網球|跆拳|空手道|溜冰|程式|鋼管|piano|guitar|violin|drum|draw|paint|swim|gym|skat|soccer|football|tennis|피아노|기타|수영|그림|ピアノ|ギター|水泳|natation|dessin|nuoto|disegn/i;
+function name13(t){ /* 從一句話裡抓教室名稱 */
+  t=t.replace(/[（(【\[][^）)】\]]*[）)】\]]/g,' ').replace(/[「」『』“”"]/g,'');let m=t.match(/\b(?:at|chez)\s+([^，。,!！?？\n]+?)\s*(?:for |to |pour |per |$|[!！。，,?？])/i)||t.match(/(?:去|到|在|報名|chez|à|au|at|to|alla?|da)\s*([^，。,!！?？~～\n]+?)\s*(?:學|学|上課|上课|上舞|上聲|練|跳|唱|報名|to (?:learn|dance|sing|take)|for |pour |per |에서|で|$|[!！。，,?？~～])/i);
+  let n=m?m[1].trim():'';if(!m){m=t.match(/([^\s，。,!！]+\s?(?:학원|스튜디오|아카데미|スタジオ|スクール))/);n=m?m[1]:''}
+  if(!n){m=t.match(/((?:[A-ZÀ-Ý0-9][\w’'&.À-ÿ-]*)(?:\s+(?:[A-ZÀ-Ý0-9&][\w’'&.À-ÿ-]*|de|du|des|la|le|et))+)/);n=m?m[1]:''}
+  n=n.replace(/^(go|going) to\s+/i,'').replace(/^(那間|那家|這間|一間|the)\s*/i,'').replace(/(那邊|那裡|那間|裡面)$/,'').trim();
+  return n.length<2||/^(學|上|舞蹈|跳舞|唱歌|歌唱|聲樂|街舞|芭蕾)?(教室|學院|補習班|課|班|學校|那裡|哪裡|外面|公園|dance|sing|learn|class(es)?|a studio|studio|school)?$/i.test(n)||/^(學|学)/.test(n)?'':n;
+}
+function ask13(t){const T=t.replace(/[（(【\[][^）)】\]]*[）)】\]]/g,' ');if(/不想|不要去|不要學|才不|don['’]?t want|안 ?(?:배우|갈|다닐)|싫|たくない|veux pas|non voglio/i.test(T)||!WT13.test(T)||!LN13.test(T))return null;const d=DA13.test(T)?'dance':VO13.test(T)?'vocal':'';if(!d&&!OT13.test(T))return null;return{d,n:d?name13(t):''}}
+/* zh ko en ja fr it yue th vi */
+const L13={
+y:[['{s}？\n好啊我去問報名\n先說好 不可以三天就說不要去喔','{s}?\n그래 등록 알아볼게\n대신 사흘 만에 그만둔다 하기 없기','{s}?\nok I’ll look into signing you up\nbut no quitting after three days, deal?','{s}？\nいいよ、申し込み調べてみる\nその代わり三日でやめるのはなしね','{s} ?\nd’accord, je me renseigne pour t’inscrire\nmais tu lâches pas au bout de trois jours hein','{s}?\nva bene, mi informo per iscriverti\nperò non molli dopo tre giorni, eh','{s}？\n好啊我去問報名\n講定先 唔准三日就話唔去','{s} เหรอ?\nได้ เดี๋ยวไปถามเรื่องสมัครให้\nแต่ห้ามเลิกใน 3 วันนะ','{s} hả?\nđược, để đi hỏi đăng ký\nnhưng không được bỏ sau ba ngày nha'],
+['你認真的喔\n那個表情我看得出來\n好 {s} 我幫你報','진심이구나\n그 표정 알지\n알았어 {s} 등록해 줄게','you’re serious huh\nI know that face\nfine, I’ll sign you up at {s}','本気なんだね\nその顔は分かるよ\nよし、{s} 申し込もう','c’est du sérieux là\nje connais cette tête\nallez, je t’inscris à {s}','fai sul serio eh\nconosco quella faccia\ndai, ti iscrivo a {s}','你認真㗎\n個樣我睇得出\n好 {s} 我幫你報','เอาจริงใช่ไหม\nเห็นหน้าก็รู้\nโอเค จะสมัคร {s} ให้','nghiêm túc hả\nnhìn mặt là biết\nđược rồi, đăng ký {s} cho']],
+y0:[['好啊\n你有想去哪一間嗎\n選好跟我說 我去報名','그래\n가고 싶은 데 있어?\n정하면 말해 등록해 줄게','sure\nany place in mind?\npick one and I’ll sign you up','いいよ\n行きたいところある？\n決まったら教えて、申し込むから','d’accord\nt’as un endroit en tête ?\nchoisis et je t’inscris','va bene\nhai già un posto in mente?\nscegli e ti iscrivo','好啊\n你想去邊間\n揀好話我知 我去報名','ได้สิ\nมีที่ไหนอยากไปไหม\nเลือกแล้วบอก จะไปสมัครให้','được chứ\nmuốn học chỗ nào?\nchọn xong nói, đi đăng ký cho']],
+w:[['你還這麼小\n先在家裡跳給我看\n大一點再說好不好','아직 너무 어려\n일단 집에서 보여 줘\n조금 더 크면 얘기하자','you’re still so little\nshow me at home first\nwe’ll talk when you’re a bit bigger','まだ小さいからね\nまずはお家で見せて\nもう少し大きくなったら話そう','c’est encore un peu tôt\nmontre-moi d’abord à la maison\non en reparle dans un an ou deux','è ancora presto\nprima fammi vedere a casa\nne riparliamo tra un anno o due','你仲咁細個\n喺屋企跳俾我睇先\n大啲先講好冇','ยังเล็กอยู่เลย\nทำให้ดูที่บ้านก่อน\nโตอีกนิดค่อยคุยกันนะ','còn nhỏ quá\nở nhà làm cho xem trước đã\nlớn thêm chút rồi tính']],
+n:[['又是這個喔\n我現在沒有要答應\n你先讓我看到你是認真的','또 그 얘기야\n지금은 허락 못 해\n진심인 걸 먼저 보여 줘','this again\nI’m not saying yes right now\nshow me you mean it first','またその話？\n今はいいって言えない\nまず本気だってところを見せて','encore ça\nje dis pas oui pour l’instant\nmontre-moi d’abord que c’est sérieux','ancora con questa storia\nper ora non dico sì\nprima fammi vedere che fai sul serio','又係呢樣\n我而家唔會應承\n你俾我睇到你認真先','เรื่องนี้อีกแล้วเหรอ\nตอนนี้ยังไม่ให้นะ\nทำให้เห็นก่อนว่าจริงจัง','lại chuyện này\ngiờ chưa đồng ý đâu\ncho thấy là nghiêm túc trước đã']],
+s:[['欸我也想去！！\n你先去 然後教我','헐 나도 갈래!!\n먼저 가서 나 가르쳐 줘','wait I wanna go too!!\nyou go first then teach me','え、私も行きたい！！\n先に行って教えて','attends moi aussi je veux !!\nvas-y d’abord et tu m’apprends','aspetta voglio venire anch’io!!\nvai prima tu e poi mi insegni','喂我都想去！！\n你去先 跟住教我','เฮ้ย อยากไปด้วย!!\nไปก่อนแล้วมาสอนด้วย','ê cũng muốn đi!!\nđi trước rồi về dạy nha']],
+o:[['好啊聽起來不錯\n我查一下附近有沒有在教','오 좋은데?\n근처에 가르치는 데 있나 찾아볼게','ooh sounds good\nlet me see if anyone teaches it nearby','お、いいね\n近くで習えるところ探してみる','ah c’est une bonne idée\nje regarde s’il y a des cours dans le coin','bella idea\nguardo se c’è qualcuno che insegna qui vicino','好啊聽落唔錯\n我查下附近有冇得學','ฟังดูดีนะ\nเดี๋ยวดูให้ว่าแถวนี้มีสอนไหม','nghe hay đó\nđể xem gần đây có chỗ dạy không']]};
+function rep13(w,t,l){
+  const q=ask13(t);if(!q||age()<3)return null;const fam=/^k\d$/.test(w),sib=fam&&kd8(+w[1])==='sib';if(!fam&&w!=='friend')return null;
+  let k=!fam||sib?'s':!q.d?'o':age()<4?'w':S.par<35?'n':q.n?'y':'y0';
+  if(fam&&!sib&&q.d&&(k==='y'||k==='y0')){S.l13=1;const nm0=q.d==='dance'?'🕺 舞蹈教室':'🎤 歌唱教室';if(q.n&&!guard(q.n)){S['x'+q.d]=q.n;S['c'+q.d]=S.loc.city;S['k'+q.d]=q.d==='dance'?'s':'a';S.sth=S.sth||[];if(!S.sth.some(e=>e.d===q.d&&e.n===q.n))S.sth.push({d:q.d,n:q.n,k:S['k'+q.d],c:0,a:year()+'.'+mon()});log('報名成功',`${kinName(+w[1])}幫你報了 ${q.n}。到「行程」的「練習」按「${nm0}」就能去上課。`,eff({me:4}))}
+    else log('家人答應了',`${kinName(+w[1])}說可以去上課。到「行程」的「練習」按「${nm0}」，選你想去的地方。`,eff({me:3}))}
+  const e=fresh(L13[k],'l13'+k),i=W9.indexOf(l),L=i>=0?l:'en',v={s:q.n};let o=sub(e[i>=0?i:2],v);if(L==='zh'&&S.loc.c==='CN')o=simp(o);return ln(L,o,sub(e[0],v));
+}
+function lang13(w,t){ /* 開頭標了語言，而且對方會說，就用那個語言回；第一次聊天用對方最常說的語言 */
+  if(!/^k\d$/.test(w))return'';const L=kinL(S.kin[+w[1]]||{ls:''}).map(x=>x.c).filter(Boolean),m=t.match(/^\s*[（(【\[]\s*(法|英|韓|韩|日|中|華|义|義|台|粵|粤)/),c=m&&{法:'fr',英:'en',韓:'ko',韩:'ko',日:'ja',中:'zh',華:'zh',義:'it',义:'it',台:'nan',粵:'yue',粤:'yue'}[m[1]];
+  if(c&&L.includes(c))return c;return(S.chat[w]||[]).some(x=>x.x)?'':L[0]||'';
+}
 
 /* ---------- 事件 ---------- */
 const AC={
