@@ -38,8 +38,8 @@ h1,h2,h3,p{margin:0}h2{font-size:19px;line-height:1.35}h3{font-size:15px}
 .lg{display:grid;grid-template-columns:74px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin-top:4px}.lg .bar{margin:0;height:6px}
 .lgs{display:flex;gap:3px 12px;flex-wrap:wrap;width:100%;margin-top:7px;font-size:12px;color:var(--dm)}.lgs b{color:var(--tx)}
 /* 分頁列 */
-#nav{display:grid;grid-template-columns:repeat(4,1fr);background:#1a1424;border-top:1px solid var(--ln);padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
-#nav button{min-height:52px;text-align:center;font-size:12px;color:var(--dm);border-radius:12px;position:relative;line-height:1.35}
+#nav{display:grid;grid-template-columns:repeat(5,1fr);background:#1a1424;border-top:1px solid var(--ln);padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+#nav button{min-height:52px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;font-size:12px;color:var(--dm);border-radius:12px;position:relative;line-height:1.35}
 #nav i{font-style:normal;font-size:21px;display:block;line-height:1.3;filter:grayscale(.75) opacity(.75)}
 #nav .on{color:var(--ac);font-weight:700;background:var(--s1)}#nav .on i{filter:none}
 .bdg{position:absolute;top:2px;left:calc(50% + 9px);min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 5px;font-weight:700}
@@ -90,6 +90,8 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}td{paddi
 
 body{overflow-wrap:anywhere}textarea.gr{resize:none;overflow:hidden;line-height:1.5;display:block}.sec h3,.pn h2{min-width:0}
 textarea.gr.bigT{min-height:220px}
+.bl{display:table;max-width:100%;background:var(--s3);border-radius:4px 14px 14px 14px;padding:6px 11px;margin-top:5px}.zh{white-space:pre-line}.mine{text-align:right;margin:10px 0}.me8{display:table;margin:4px 0 0 auto;max-width:85%;text-align:left;background:var(--ac);color:var(--on,#1c1626);border-radius:14px 4px 14px 14px;padding:7px 12px}
+.st8{padding:11px 0;border-top:1px solid var(--ln)}.st8:first-child{border-top:0;padding-top:0}.s1{display:flex;align-items:center;gap:8px;margin-bottom:6px}.s1 strong{font-size:17px}.s1 b{white-space:nowrap}.s1 .tagd{margin-right:auto}.spk{width:60px;height:18px;flex:none}.spk polyline{fill:none;stroke:var(--ac);stroke-width:1.5;vector-effect:non-scaling-stroke}.s2{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dm);margin-top:5px}.s2 .up{color:var(--ok)}.s2 .dn{color:var(--no)}.s2 .r{margin-left:auto}.st8 .bar{height:6px}
 </style>
 </head>
 <body>
@@ -896,6 +898,338 @@ tt:[['en','pov: you learned the {u} chorus in ten minutes','情境：你十分�
 dc:[['en','welcome to the {n} server, read the rules first please','歡迎來到 {n} 伺服器，請先讀規則'],['en','streaming party tonight at 9, bring snacks','今晚九點一起刷歌，帶好零食'],['fr','quelqu’un traduit le dernier live ?','有人翻譯最新的直播嗎？'],['es','hago pulseras para el concierto, ¿quién quiere?','我在做演唱會手環，誰想要？'],['de','Voicechat ist offen, wir spielen eine Runde','語音頻道開了，我們來玩一局'],['ja','誕生日広告の投票、今日までです','生日廣告的投票到今天為止'],['id','fanart baru sudah aku upload di channel sebelah','新的粉絲繪圖我傳到隔壁頻道了'],['tl','sino gising pa? kwentuhan tayo','誰還醒著？來聊天吧'],['ko','번역 도와줄 사람 구해요, 자막 봉사팀이에요','徵求翻譯夥伴，我們是字幕志工團隊'],['pt','fiz um bot que toca {u} o dia todo','我做了一個整天播 {u} 的機器人']]
 };
 K.paps=['ko','지금 사진 때문에 기사 나오고 있어. 일단 폰 내려놓고 회의실로 와.','現在因為照片已經有新聞出來了。先放下手機，到會議室來。'];
+/* ================= 第八部：真人聊天語料 ================= */
+/* 每行一則：華|韓|英|日|法|義。「 / 」代表分開傳的下一則短訊 */
+const W6=['zh','ko','en','ja','fr','it'],W9=[...W6,'yue','th','vi'];
+const T8P=`
+m_birth=欸你來了 / 嗚嗚嗚你好小喔 / 我手在抖|왔다 왔어ㅠㅠ / 아가 왜 이렇게 작아 / 나 손 떨려|omg you're here / you're so tiny?? / my hands are literally shaking|うわ生まれた😭 / ちっちゃ！！ / 手が震えてるんだけど|t'es là😭 / t'es minuscule / j'ai les mains qui tremblent|sei arrivato qui, tra noi😭 / ma quanto sei minuscolo / mi tremano le mani
+m_word=等等等等 / 你剛剛說什麼？？ / 再說一次啦我手機還沒開錄影！！|잠깐잠깐 / 방금 뭐라고 했어?? / 한 번만 더ㅠㅠ 녹화 못 했단 말이야|wait wait wait / WHAT did you just say / say it again I wasn't recording!!|待って待って / 今しゃべった！？ / もう一回！録画してなかった！！|attends attends / t'as dit QUOI là ?? / redis-le j'avais pas lancé la vidéo !!|aspetta aspetta / cosa hai detto?? / ridillo che non stavo registrando!!
+m_good=欸我看到成績單了 / 考這麼好是怎樣啦哈哈哈 / 週末去買衣服 我出錢 不准問多少錢|야 성적표 봤다 / 뭐야 왜 이렇게 잘 봤어ㅋㅋㅋ / 주말에 옷 사러 가자 내가 쏜다|ok I saw your grades / WHO is this genius lol / shopping this weekend, on me|成績見たよ / え、すごくない？笑 / 週末服買いに行こ、今回はおごる|j'ai vu ton bulletin / mais c'est quoi ces notes de génie mdr / samedi on va t'acheter des fringues, c'est moi qui paie|ho visto la pagella / ma da chi hai preso ahahah / sabato shopping, pago io
+m_ok=成績看了 / 嗯 還行啦 / 數學那個是怎麼回事 你自己說|성적 봤어 / 음 뭐 나쁘진 않네 / 근데 수학은 뭐야 설명해 봐|saw your grades / not bad / but uh what happened in math|成績見た / まあ悪くはないけど / 数学なにこれ、説明して|j'ai vu tes notes / bon ça va / mais les maths là, tu m'expliques ?|visto i voti / dai, si può fare / però matematica... mi spieghi?
+m_bad=你過來一下 / 這成績是怎樣？？ / 舞先停一個禮拜 不要跟我討價還價|너 이리 와 봐 / 성적 이거 뭐야?? / 춤은 일주일 금지 말대꾸하지 마|come here a sec / what IS this report card / no dance for a week and don't even argue|ちょっと来なさい / この成績なに？？ / ダンス一週間禁止ね、言い訳なし|viens voir là / c'est quoi ce bulletin ?? / pas de danse pendant une semaine, et on discute pas|vieni un attimo qui / ma che voti sono?? / una settimana senza danza e non si discute
+m_att=老師打來了 / 你又沒去上課？？ / 今天晚上你最好給我解釋清楚|선생님한테 전화 왔어 / 너 또 학교 안 갔어?? / 저녁에 얘기 좀 하자|your teacher just called me / you skipped AGAIN?? / we're talking tonight|先生から電話きたんだけど / また休んだの？？ / 夜ちゃんと話聞くからね|le prof vient de m'appeler / t'as ENCORE séché ?? / ce soir on parle, toi et moi|mi ha chiamato la scuola / hai saltato ANCORA?? / stasera ne parliamo
+m_gift=床上有東西 你自己去看 / 不要問多少錢 / 穿了拍給我看|침대 위에 뭐 있다 가서 봐 / 얼마냐고 묻지 마 / 입고 사진 보내|check your bed 👀 / don't ask how much / send me a pic when you put it on|ベッドの上見てみて / 値段は聞かないで / 着たら写真送って|va voir sur ton lit / demande pas le prix / envoie une photo quand tu l'as mis|guarda sul letto / non chiedere quanto è costato / poi mandami la foto
+m_yes=好啦好啦 拿去結帳 / 只有這次喔 / 每次都說只有這次…|알았어 알았어 가져와 / 이번만이다 / 맨날 이번만이래ㅋㅋ|fine fine, get it / last time ok? / I say that every time lol|はいはい、レジ持ってきな / 今回だけだよ / 毎回言ってるけど笑|bon allez, prends-le / c'est la dernière fois hein / je dis ça à chaque fois…|vabbè dai, prendilo / è l'ultima volta eh / lo dico sempre…
+m_no=蛤 多少？？ / 這塊布要這個價錢喔 / 先放回去啦 下次再說|엥 얼마라고?? / 이 천 쪼가리가?? / 일단 내려놔 다음에 보자|sorry it's HOW much?? / for that?? / put it back, we'll see|え、いくら？？ / この布が？？ / とりあえず戻して、また今度ね|attends, combien ?? / pour ce bout de tissu ?? / repose ça, on verra|scusa, quanto?? / per quel pezzo di stoffa?? / rimettilo giù, vediamo
+d_against=又在看練舞影片？ / 你知道紅的有幾個嗎 / 書先念完再跟我講這個|또 춤 영상 봐? / 뜨는 애가 몇이나 되는 줄 알아? / 공부부터 하고 얘기해|dance videos again? / do you know how many people actually make it / homework first, then we talk|またダンス動画？ / 売れる子なんて一握りだよ / 話は勉強終わってから|encore tes vidéos de danse ? / tu sais combien y arrivent vraiment ? / les devoirs d'abord, après on en parle|ancora video di danza? / ma lo sai quanti ce la fanno davvero? / prima i compiti, poi ne parliamo
+d_neutral=你要去我是不會攔啦 / 但你自己想清楚 / 到時候哭不要來找我 …算了還是可以來找我|가겠다면 안 말려 / 근데 진짜 잘 생각해 / 나중에 울면서 오지 마 …아니다 와도 돼|I'm not gonna stop you / just think it through / don't come crying to me… ok you can come crying to me|止めはしないけど / ちゃんと考えなよ / 後で泣いても知らないよ…いや、やっぱ来ていい|je vais pas t'en empêcher / mais réfléchis bien / viens pas pleurer après… bon si, viens quand même|io non ti fermo / però pensaci bene / poi non venire a piangere… vabbè, vieni lo stesso
+d_support=去啦去啦 / 學費我轉給你了 / 不要跟別人說 尤其不要說我說的|가 가 얼른 / 레슨비 보냈어 / 내가 보냈다고 하지 마ㅋㅋ|go go go / just sent you money for class / you didn't get it from me|行っておいで / レッスン代振り込んどいた / 内緒ね、特に家族には|vas-y fonce / je t'ai viré l'argent des cours / dis à personne que c'est moi|vai vai / ti ho mandato i soldi per le lezioni / tu non sai niente, ok?
+m_bday=生日快樂！！！ / 今天你最大 想吃什麼快說 / 又老一歲了哈哈哈哈|생일 축하해!!! / 오늘은 네가 왕이야 뭐 먹을래 / 한 살 더 먹었네ㅋㅋㅋ|HAPPY BIRTHDAY!!! / you're the boss today, what are we eating / one year older lol|誕生日おめでとう！！！ / 今日は何でもわがまま聞くよ、何食べる？ / また一つ歳とったね笑|JOYEUX ANNIV !!! / aujourd'hui c'est toi qui commandes, on mange quoi ? / un an de plus mdr|TANTI AUGURI!!! / oggi comandi tu, che si mangia? / un anno in più ahahah
+m_eat=晚餐吃了沒 / 不要又給我喝飲料當正餐 / 拍照給我看|저녁 먹었어? / 음료수로 때우지 마 / 밥 사진 보내 봐|did you eat dinner / a drink is not dinner / send me a photo, I'm serious|夜ごはん食べた？ / 飲み物はごはんじゃないからね / 写真送って|t'as mangé ce soir ? / une boisson c'est pas un repas / envoie la photo, je rigole pas|hai cenato? / una bibita non è una cena / mandami la foto, dico sul serio
+k_card=哈囉您好 剛剛在路上看到您家小朋友 / 天啊鏡頭感超好 / 想不想來試拍童裝？可以先加我好友聊聊～|안녕하세요~ 방금 길에서 아이 봤는데요 / 와 카메라 진짜 잘 받겠어요 / 아동복 테스트 촬영 한번 해 보실래요?|hi! just saw your kid outside / ok the camera is gonna LOVE them / any interest in a test shoot for kidswear?|こんにちは〜さっきお見かけしたんですけど / お子さん、カメラ映えすごそうで！ / 子ども服のテスト撮影、興味ありませんか？|bonjour ! je viens de croiser votre enfant / franchement, quelle bouille à l'écran / ça vous dit un essai photo pour une marque enfant ?|salve! ho appena visto suo figlio per strada / davanti all'obiettivo spacca / le andrebbe una prova per una marca bimbo?
+k_job=上了上了！！ / 這季型錄 週六早上九點 / 不要遲到喔拜託|됐어요 됐어!! / 이번 시즌 화보 토요일 아침 9시 / 제발 늦지 마세요ㅠㅠ|you GOT it!! / season lookbook, saturday 9am / please please don't be late|決まりました！！ / 今季のカタログ、土曜朝9時です / 遅刻だけは本当にお願いします🙏|c'est bon tu l'as !! / le catalogue de la saison, samedi 9h / et pas de retard je t'en supplie|preso!! / il catalogo della stagione, sabato alle 9 / niente ritardi ti prego
+k_fail=欸 這次沒上 / 品牌臨時改方向 不是你的問題 / 下一個我已經在喬了|아 이번엔 안 됐어요 / 브랜드가 갑자기 콘셉트를 바꿨대요 / 다음 거 벌써 알아보고 있어요|so… not this one / brand switched the concept last minute, not on you / already working on the next one|あー今回ダメでした / 急にコンセプト変わったらしくて / 次もう探してます！|bon… pas cette fois / la marque a changé d'idée au dernier moment / je suis déjà sur la suite|eh, stavolta no / il brand ha cambiato idea all'ultimo / sto già cercando il prossimo
+k_photo=好看我這邊！ / 對對對就是這樣！！ / 天啊這張可以 再來一張|여기 봐 여기! / 어 그거야 그거!! / 와 이거 됐다 한 장만 더|eyes on me! / yes yes THAT / oh that's the one, one more|こっち見て〜！ / そうそうそれ！！ / うわ今のいい、もう一枚！|regarde par ici ! / oui oui voilà comme ça !! / ah celle-là elle est top, encore une|guarda qui! / sì sì così!! / oddio questa è bella, un'altra
+t_talk=後面那個 對就是你 / 睡得很香嘛 / 放學來找我|저 뒤에 그래 너 / 잘 자더라? / 끝나고 교무실로 와|you, in the back. yes, you / good nap? / see me after class|後ろの君、そう君だよ / よく寝てたね？ / 放課後ちょっと来て|toi au fond, oui toi / bien dormi ? / tu viens me voir après|tu là dietro, sì tu / dormito bene? / dopo passa da me
+t_praise=欸你最近吃了什麼 / 進步這麼多 / 繼續保持啊 不要三天就打回原形|너 요즘 뭐 먹었니 / 왜 이렇게 늘었어 / 이대로 가자 작심삼일 하지 말고|what got into you lately / this is a huge jump / keep it up, don't ghost me next week|最近どうしたの / めちゃくちゃ伸びてるじゃん / このままいこう、三日坊主はなしね|qu'est-ce qui t'arrive en ce moment / c'est super ce que tu fais / continue, me lâche pas dans trois jours|ma cosa ti è successo / hai fatto un salto enorme / continua così, non mollarmi tra tre giorni
+t_stage=校慶缺一個跳舞的 / 我第一個想到你 / 別裝沒看到 我知道你在線上|축제에 춤출 애 한 명 비어 / 네가 제일 먼저 생각났어 / 못 본 척하지 마 읽은 거 다 알아|need one more dancer for the school show / you were my first thought / I can see you're online|文化祭、ダンス一人足りないの / 真っ先に君が浮かんだ / 既読ついてるからね？|il manque quelqu'un pour danser à la fête / j'ai pensé à toi direct / fais pas genre t'as pas vu, t'es en ligne|manca una persona per ballare alla festa / ho pensato subito a te / non far finta di niente, sei online
+t_new=好啦安靜一下 / 今天有新同學 / 不要一直盯著人家看 會緊張|자자 조용 / 오늘 새 친구 왔다 / 그렇게 뚫어지게 보지 마 긴장하잖아|ok settle down / we've got someone new / stop staring, you're making it weird|はい静かに〜 / 今日から新しい子が来ます / ジロジロ見ない、緊張しちゃうでしょ|bon, on se calme / y a quelqu'un de nouveau / arrêtez de fixer, vous stressez tout le monde|ok silenzio / oggi c'è una faccia nuova / non fissate così, che mettete ansia
+t_kind=跟您說一下 / 今天自己把玩具分給同學耶 / 我在旁邊差點哭出來|있잖아요 / 오늘 장난감을 친구한테 먼저 나눠 줬어요 / 저 울 뻔했어요ㅠㅠ|just had to tell you / shared toys today without anyone asking / I almost cried ngl|聞いてください / 今日、自分からおもちゃ貸してあげてたんです / 泣きそうになりました😭|il faut que je vous raconte / les jouets ont été partagés sans qu'on demande / j'ai failli pleurer|devo raccontarglielo / oggi ha condiviso i giochi da solo, senza che lo chiedessi / quasi piangevo
+f_hi=欸這裡有人坐嗎 / 沒有的話我坐囉 / 你那個鉛筆盒好好看|여기 자리 있어? / 없으면 나 앉는다 / 야 필통 귀엽다|is anyone sitting here / no? cool / ok your pencil case is so cute|ここ空いてる？ / 座っちゃうね / え、その筆箱かわいい|y a quelqu'un là ? / non ? je me mets là alors / trop stylée ta trousse|è libero qui? / ok mi siedo / bello l'astuccio, dove l'hai preso
+f_snack=放學去便利商店？ / 我請…你請我 / 哈哈哈哈走啦|끝나고 편의점 ㄱ? / 내가 쏠…까 했는데 네가 쏴 / ㅋㅋㅋㅋ가자|store after school? / my treat… jk your treat / lmaooo come on|放課後コンビニ行かん？ / おごる…おごって / 草、行こ|on va au Franprix après ? / je t'invite… nan toi tu m'invites / mdrr allez viens|dopo scuola al bar? / offro io… anzi offri tu / ahahah dai vieni
+f_dance=欸你跳那個是認真的嗎 / 太扯了吧？？ / 教我 我用零食換|야 너 춤 그거 실화냐 / 미쳤는데?? / 나 알려 줘 과자 줄게|bro that dance?? / are you serious rn / teach me I'll pay in snacks|さっきのダンスえぐくない？ / 無理なんだけどうますぎ / 教えて、お菓子あげるから|frr ta danse là / c'est abusé ?? / apprends-moi je paie en bonbons|raga ma come balli?? / assurdo / insegnami, ti pago in merendine
+f_rumor=欸我跟你講你不要生氣 / 有人在限動酸你 / 我已經替你翻白眼了|야 화내지 말고 들어 / 누가 스토리에 네 얘기 돌려 깜 / 내가 대신 째려봐 줬어|ok don't get mad / someone's subtweeting you / I already gave them the look for you|怒らないで聞いてね / ストーリーで匂わせ悪口言ってる人いる / 代わりににらんどいた|t'énerve pas ok / y a quelqu'un qui te clashe en story / t'inquiète je l'ai déjà regardé de travers|non arrabbiarti ok / qualcuno ti sta frecciando nelle storie / ho già fatto la faccia brutta per te
+f_exam=完蛋 / 明天考試我一個字都沒看 / 你也沒看對吧？？拜託說你也沒看|망했다 / 내일 시험인데 한 글자도 안 봄 / 너도 안 했지?? 안 했다고 해 줘ㅠ|I'm cooked / test tmrw and I've read zero (0) words / tell me you didn't study either pls|終わった / 明日テストなのに一文字も見てない / そっちもやってないよね？？ねえ？？|je suis foutu, genre vraiment / contrôle demain et j'ai rien ouvert / dis-moi que toi non plus stp|è finita / domani verifica e non ho aperto libro / dimmi che neanche tu, ti prego
+f_ootd=欸這件哪裡買的 / 連結 給我連結 / 你不給我就自己搜喔|그 옷 어디 거야 / 링크 링크 내놔 / 안 주면 내가 찾는다|wait where is that top from / link. LINK. / fine I'll find it myself|その服どこの？ / リンクちょうだい、今すぐ / くれないなら自力で探す|il vient d'où ce haut / le lien stp LE LIEN / ok je vais chercher tout seul comme un détective|dove l'hai presa quella maglia / link. LINK. / vabbè la cerco da me
+c_hi=哈囉～隨便看喔 / 尺寸找不到叫我就好|어서 오세요~ 편하게 보세요 / 사이즈 필요하시면 불러 주세요!|hey, take your time! / shout if you need a size|いらっしゃいませ〜ごゆっくりどうぞ / サイズなかったら声かけてくださいね|bonjour ! allez-y, regardez tranquillement / dites-moi s'il vous faut une taille|ciao! guarda pure con calma / se ti serve una taglia chiama
+c_pay=好了喔～這個超適合你 / 掰掰 慢走|다 됐어요~ 진짜 잘 어울려요 / 조심히 가세요!|all set! honestly great pick / see ya!|ありがとうございました〜めっちゃお似合いでした / お気をつけて！|et voilà ! très bon choix franchement / à bientôt !|ecco fatto! ti sta proprio bene / ciao, alla prossima!
+i_beat=停停停 / 你在數什麼拍子 / 膝蓋再低 再來|스톱 스톱 / 너 지금 무슨 박자 세니 / 무릎 더 낮춰 다시|stop stop stop / what count are you ON / knees lower, again|ストップストップ / 今どこの拍とってる？ / 膝もっと落として、もう一回|stop stop stop / tu comptes quoi là / plus bas les genoux, on reprend|stop stop stop / ma che tempo stai contando / ginocchia più giù, da capo
+i_good=喔？？ / 剛剛那個可以欸 / 不要得意 再一次|오?? / 방금 그거 좋았어 / 좋아하지 말고 한 번 더|oh?? / ok that was actually good / don't get cocky, again|お？？ / 今のよかったじゃん / 調子乗らない、もう一回|oh ?? / là c'était vraiment bien / prends pas la grosse tête, encore|oh?? / questa era buona davvero / non montarti la testa, ancora
+i_vocal=你在用喉嚨硬撐 / 肚子 肚子用力 / 明天沒聲音我不負責喔|너 지금 목으로 버티잖아 / 배 배에 힘 / 내일 목 나가도 난 몰라|you're singing from your throat / belly. BELLY. / don't blame me when you've got no voice tmrw|喉で頑張ってるでしょ今 / お腹、お腹使って / 明日声出なくても知らないよ|tu forces sur la gorge / le ventre, LE VENTRE / viens pas te plaindre demain sans voix|stai spingendo di gola / pancia, usa la PANCIA / domani senza voce non lamentarti
+i_rest=好了 今天到這 / 你臉都白了 / 回家睡覺 不准偷練|됐어 오늘은 여기까지 / 너 얼굴 하얘 / 집 가서 자 몰래 연습하지 말고|ok we're done / you look like a ghost / go home, sleep, no secret practice|はい今日ここまで / 顔真っ白だよ / 帰って寝る、隠れて練習しない|allez on arrête là / t'as une mine de fantôme / rentre dormir, et pas d'entraînement en douce|basta così per oggi / hai la faccia da fantasma / a casa a dormire, niente prove di nascosto
+y_sorry=欸 / 以前一直唸你不准跳 / 其實我們是怕你受傷啦 / …對不起齁|저기 / 예전에 춤추지 말라고 맨날 뭐라 했잖아 / 사실 너 다칠까 봐 무서웠어 / …미안하다|hey / about all those years telling you no / we were just scared you'd get hurt / …sorry kid|あのさ / 昔ずっと反対してたでしょ / あれ、傷つくのが怖かっただけなの / …ごめんね|dis / toutes ces années à te dire non / en vrai on avait peur qu'on te fasse du mal / …pardon|senti / tutti quegli anni a dirti di no / la verità è che avevamo paura per te / …scusaci
+y_proud=我們坐最高那排 / 你小到跟螞蟻一樣哈哈哈 / 但是我一眼就看到你了|우리 제일 꼭대기에 앉았거든 / 너 개미만 하더라ㅋㅋㅋ / 근데 한눈에 알아봤어|we were in the very last row / you looked like an ant lol / still spotted you in one second|一番上の席だったの / アリくらいの大きさだった笑 / でも一瞬でわかったよ|on était tout en haut / de là-haut t'étais une fourmi mdr / je t'ai repéré direct quand même|eravamo nell'ultima fila in alto / eri grande come una formica ahahah / ti ho visto subito lo stesso
+y_thanks=我在這裡長大的！！ / 謝謝你們等我 / 我真的回來了|저 여기서 자랐어요!! / 기다려 줘서 고마워요 / 진짜 돌아왔어요|I grew up here!! / thank you for waiting for me / I'm actually home|ここで育ちました！！ / 待っててくれてありがとう / ほんとに帰ってきたよ|j'ai grandi ici !! / merci de m'avoir attendu / je suis vraiment de retour|è qui che ho passato l'infanzia!! / grazie per l'attesa / sono a casa, per davvero
+`;
+/* 家人 */
+const T8F={
+/* 寶寶時期：這是家人之間的手機 */
+baby:`寶寶剛剛自己翻身了！！！ / 我叫你你都不回 / 影片傳你了自己看|방금 혼자 뒤집었어!!! / 왜 답이 없어 / 영상 보냈으니까 봐|baby just rolled over BY THEMSELVES / why aren't you answering / sent you the video|今ひとりで寝返りした！！！ / なんで返事ないの / 動画送ったから見て|bébé vient de se retourner !!! / tu réponds pas ou quoi / je t'ai envoyé la vidéo|si è girato da solo, giuro!!! / ma rispondi?? / ti ho mandato il video
+尿布沒了 / 對 又沒了 / 回來的時候買兩包 不是一包 兩包|기저귀 없어 / 어 또 없어 / 올 때 두 팩 한 팩 말고 두 팩|we're out of diapers / yes AGAIN / two packs. not one. two.|おむつない / うん、またない / 帰りに2パックね、1じゃなくて2|y a plus de couches / oui ENCORE / prends-en deux paquets, pas un, DEUX|finiti i pannolini / sì, DI NUOVO / prendine due pacchi. non uno. due.
+終於睡了 / 不要按門鈴 / 拜託你走路小聲一點|드디어 잔다 / 초인종 누르지 마 / 제발 발소리 좀|finally asleep / do NOT ring the doorbell / walk like a ninja I beg you|やっと寝た / チャイム鳴らさないで / 頼むから静かに歩いて|ça dort enfin / sonne PAS / marche doucement je t'en supplie|finalmente dorme / NON suonare il campanello / cammina piano ti prego
+聽到音樂就開始晃 / 笑死 / 以後是要去跳舞是不是|음악만 나오면 흔들흔들해 / 아 웃겨 / 나중에 춤추려고 그러나|hears music, starts wiggling / I'm crying / future dancer or what|音楽かかると揺れるの / 笑った / 将来ダンサーかな|dès qu'il y a de la musique ça gigote / je suis morte de rire / ça va finir sur scène ça|sente la musica e si agita tutto / sto morendo / questo finisce a ballare
+昨天醒了四次 / 我現在看什麼都是兩個 / 咖啡 謝謝|어제 네 번 깼어 / 나 지금 세상이 두 개로 보여 / 커피 좀|up four times last night / I'm seeing double / coffee. please.|昨日4回起きた / 今なに見ても二重 / コーヒーお願い|réveils cette nuit : quatre / je vois double / un café. pitié.|stanotte sveglia quattro volte / vedo doppio / caffè. ti supplico.
+欸你看這張臉 / 根本跟你小時候一樣 / 好啦鼻子像我|이 표정 봐 / 너 어릴 때랑 똑같아 / 코는 나 닮았고|LOOK at this face / that's literally you as a baby / nose is mine tho|この顔見て / 小さい頃のあなたそっくり / 鼻は私ね|regarde-moi cette tête / c'est toi tout craché petit / bon le nez c'est moi|guarda che faccia / sei tu da piccolo, uguale / il naso però è mio`,
+/* 3～6 歲：念給小朋友聽 */
+kid:`鞋子又穿反了齁 / 沒關係啦哈哈哈 / 回來給你剝橘子|신발 또 거꾸로 신었지ㅋㅋ / 괜찮아 / 오면 귤 까 줄게|shoes on the wrong feet again huh / it's fine lol / I'll peel you an orange when you're back|また靴逆だったでしょ笑 / いいよいいよ / 帰ったらみかんむいてあげる|t'as encore mis tes chaussures à l'envers hein / c'est pas grave mdr / je t'épluche une mandarine au retour|scarpe al contrario anche oggi eh / vabbè ahahah / quando torni ti sbuccio un mandarino
+你今天有沒有睡午覺 / 真的有？ / 老師說你在唱歌喔|오늘 낮잠 잤어? / 진짜로? / 선생님이 너 노래했다던데|did you nap today / did you REALLY / your teacher says you were singing|今日お昼寝した？ / ほんとに？ / 先生が歌ってたって言ってたよ|t'as fait la sieste ? / vraiment ? / la maîtresse dit que tu chantais|hai fatto il pisolino? / sicuro sicuro? / la maestra dice che cantavi
+冰箱上那張畫是你畫的？ / 我頭怎麼那麼大啦 / 超像哈哈哈|냉장고 그림 네가 그렸어? / 내 머리 왜 이렇게 커 / 완전 똑같네ㅋㅋㅋ|did you draw the one on the fridge / why is my head that big / it's perfect lmao|冷蔵庫の絵、描いたの？ / 頭でかすぎない？ / でも似てる笑|c'est toi le dessin sur le frigo ? / pourquoi j'ai une tête énorme / c'est trop ressemblant mdr|l'hai fatto tu il disegno sul frigo? / perché ho la testa così grossa / però sono io, uguale ahahah
+蠟筆不要畫牆壁！！ / 畫在紙上 / …好啦那朵花畫得滿好看的|벽에 크레파스 안 돼!! / 종이에 그려 / …근데 저 꽃은 잘 그렸네|NO crayons on the wall!! / paper. we use paper / …ok the flower is kinda good|壁にクレヨンだめ！！ / 紙に描いて / …でもあの花は上手|PAS de crayon sur le mur !! / sur la feuille / …bon la fleur est jolie|NIENTE pastelli sul muro!! / sul foglio / …ok però il fiore è bello
+今天想聽哪一本 / 又是那本？？ / 我都會背了啦|오늘은 무슨 책 읽어 줄까 / 또 그거?? / 나 이제 다 외웠어|which book tonight / that one AGAIN?? / I know it by heart now|今日はどの本にする？ / またそれ？？ / もう暗記したよ|on lit quel livre ce soir ? / ENCORE celui-là ?? / je le connais par cœur|che libro leggiamo stasera / ANCORA quello?? / ormai lo so a memoria`,
+/* 7 歲後，住在家裡 */
+home:`幾點回來 / 飯煮好了 / 湯要涼了喔我不熱第二次|몇 시에 와 / 밥 다 됐어 / 국 식는다 두 번 안 데워 줘|what time are you home / food's ready / I'm not reheating it twice|何時に帰る？ / ごはんできたよ / 温め直しは一回だけね|tu rentres à quelle heure / c'est prêt / je réchauffe pas deux fois|a che ora torni / è pronto / non lo riscaldo due volte
+房間是被炸過嗎 / 襪子為什麼在書架上 / 我不想知道|방에 폭탄 떨어졌니 / 양말이 왜 책장에 있어 / 아니다 알고 싶지 않아|did a bomb go off in your room / why is there a sock on the bookshelf / actually don't tell me|部屋、爆発した？ / なんで靴下が本棚にあるの / いや、聞きたくない|y a eu une explosion dans ta chambre ? / pourquoi y a une chaussette sur l'étagère / en fait je veux pas savoir|è esplosa una bomba in camera tua? / perché c'è un calzino sulla libreria / no guarda, non voglio saperlo
+外面在下雨 / 你有帶傘嗎 / 你沒帶對不對 我看到它在門口|밖에 비 와 / 우산 챙겼어? / 안 챙겼지 현관에 있던데|it's raining / you have your umbrella right / you don't. I'm looking at it.|雨降ってるよ / 傘持った？ / 持ってないよね、玄関にあるもん|il pleut / t'as ton parapluie ? / non. je le vois. il est dans l'entrée.|piove / l'ombrello ce l'hai? / no. lo sto guardando. è all'ingresso.
+你到底有沒有在看訊息 / 已讀是什麼意思 / 哈囉？？？|너 톡 보고 있긴 하니 / 읽씹은 뭐야 / 여보세요???|do you even read my texts / you left me on read / HELLO???|ねえ見てる？ / 既読無視ってどういうこと / もしもし？？？|tu lis mes messages au moins ? / un vu, sérieux ? / ALLÔ ???|ma li leggi i messaggi? / visualizzato e basta?? / PRONTO???
+幾點了還在滑手機 / 我看到你在線上 / 關燈|지금 몇 신데 아직도 폰이야 / 접속 중 다 보여 / 불 꺼|do you know what time it is / I can see you online / lights off.|何時だと思ってるの / オンラインなの見えてるよ / 電気消しなさい|t'as vu l'heure ? / je te vois en ligne / éteins|ma hai visto che ore sono / ti vedo online / luce spenta. ora.
+回來順便買蔥 / 還有蛋 / 還有…算了我列給你|올 때 파 좀 사 와 / 계란도 / 그리고… 아니다 적어 줄게|grab eggs on your way / and milk / and… you know what I'll send a list|帰りにネギ買ってきて / あと卵 / あと…リスト送るわ|prends du pain en rentrant / et des œufs / et… attends je te fais une liste|passa a prendere il pane / e le uova / e… vabbè ti mando la lista
+作業寫了嗎 / 「等一下」是幾點 / 給我一個數字|숙제 했어? / "이따가"가 몇 시야 / 숫자로 말해|homework done? / what time is "later" / I need a number|宿題やった？ / 「あとで」って何時？ / 数字で言って|tes devoirs ? / « après » c'est quelle heure ? / donne-moi un chiffre|compiti fatti? / "dopo" a che ora sarebbe / voglio un numero
+欸那個搖控器你拿去哪了 / 找了二十分鐘 / …在冰箱 誰放的|리모컨 어디다 뒀어 / 이십 분째 찾는 중 / …냉장고에 있네 누구야|where did you put the remote / been looking for 20 min / …it's in the fridge. who.|リモコンどこやった？ / 20分探してる / …冷蔵庫にあった。誰。|t'as mis où la télécommande / je cherche depuis 20 min / …elle est dans le frigo. qui.|dove hai messo il telecomando / lo cerco da 20 minuti / …era in frigo. chi è stato.`,
+/* 不在家 */
+away:`吃飯了沒 / 吃什麼 / 又是飯糰？？|밥 먹었어? / 뭐 먹었는데 / 또 삼각김밥??|have you eaten / eaten what / a convenience store sandwich AGAIN??|ごはん食べた？ / 何食べたの / またおにぎり？？|t'as mangé ? / t'as mangé quoi / ENCORE un sandwich ??|hai mangiato? / cosa / ANCORA un panino??
+你那邊幾度 / 外套有沒有穿 / 自拍一張來 我要看外套|거기 몇 도야 / 겉옷 입었어? / 셀카 보내 겉옷 보이게|how cold is it there / are you wearing a coat / selfie. I want to see the coat.|そっち何度？ / 上着着てる？ / 自撮り送って、上着見せて|il fait combien chez toi / t'as mis ton manteau ? / envoie un selfie, je veux voir le manteau|quanti gradi ci sono lì / il giubbotto ce l'hai? / mandami un selfie, voglio vedere il giubbotto
+剛剛經過你房間 / 有夠安靜 / 很不習慣欸|방금 네 방 앞 지나왔는데 / 너무 조용해 / 적응 안 돼|just walked past your room / it's so quiet / I hate it lol|さっき部屋の前通った / 静かすぎる / なんか慣れない|je viens de passer devant ta chambre / c'est trop calme / je m'y fais pas|sono passata davanti alla tua camera / c'è un silenzio… / non mi abituo
+寄了一箱吃的過去 / 有寫不要折 他一定會折 / 分給室友啦|먹을 거 한 박스 보냈어 / "던지지 마세요" 썼는데 던지겠지 / 애들이랑 나눠 먹어|sent you a box of food / wrote FRAGILE, they'll throw it anyway / share it with your roommates|食べ物ひと箱送った / 「割れ物注意」って書いたけど絶対投げられる / みんなで食べて|je t'ai envoyé un colis / j'ai écrit FRAGILE, ils vont le jeter quand même / partage avec les autres|ti ho spedito un pacco / ho scritto FRAGILE, tanto lo lanciano / dividi con gli altri
+隔壁阿姨又問你什麼時候回來 / 我說很忙 / 她說電視上看起來沒有很忙哈哈哈哈|옆집 아줌마가 너 언제 오냐고 또 물어봐 / 바쁘다고 했더니 / TV에선 안 바빠 보인대ㅋㅋㅋㅋ|the neighbor asked when you're coming back AGAIN / I said you're busy / she said you didn't look busy on tv lmaooo|お隣さんがまた「いつ帰るの」って / 忙しいのよって言ったら / テレビでは暇そうだったって笑笑|la voisine demande encore quand tu rentres / j'ai dit que t'as du boulot / elle dit qu'à la télé ça se voit pas mdrr|la vicina chiede ancora quando torni / le ho detto che lavori tanto / dice che in tv non sembrava ahahah
+錢夠不夠 / 夠就好 / 我剛剛還是轉了|돈 안 부족해? / 괜찮다고? / 그래도 방금 보냈어|you good for money? / ok good / I sent some anyway|お金足りてる？ / ならいいけど / もう振り込んじゃった|ça va niveau argent ? / ok tant mieux / je t'en ai viré quand même|soldi ne hai? / ok bene / te li ho mandati lo stesso
+你昨天幾點睡 / 你騙人 / 你三點還按我讚|어제 몇 시에 잤어 / 거짓말 / 새벽 3시에 내 사진 좋아요 눌렀던데|what time did you sleep / liar / you liked my photo at 3am|昨日何時に寝た？ / うそ / 3時にいいね押してたじゃん|t'as dormi à quelle heure hier / menteries / t'as liké ma photo à 3h|a che ora hai dormito / bugia / alle 3 mi hai messo like
+沒事啦 / 就想看一下你還活著嗎哈哈 / 回一個貼圖也好|별일은 아니고 / 살아 있나 해서ㅋㅋ / 이모티콘이라도 하나 보내|nothing urgent / just checking you're alive lol / a sticker is fine too|用事はないんだけど / 生きてるかなと思って笑 / スタンプでいいから返して|rien de grave / je vérifie juste que t'es en vie mdr / même un emoji ça me va|niente di che / volevo solo sapere se eri vivo e vegeto ahah / basta anche uno sticker
+我學會用你那個 App 了 / 為什麼有人在我照片底下放一堆火🔥 / 這樣是好的嗎|나 네가 쓰는 앱 깔았다 / 왜 내 사진에 불🔥을 달아 놔 / 이거 좋은 거야?|I got that app you use / why are people putting fire 🔥 under my photo / is that good or bad|あなたの使ってるアプリ入れたよ / 写真に炎🔥つけられたんだけど / これっていい意味？|j'ai installé ton appli / pourquoi les gens mettent du feu 🔥 sous ma photo / c'est bien ou pas ?|ho scaricato la tua app / perché mettono il fuoco 🔥 sotto la mia foto / è una cosa bella?`,
+/* 反對 */
+against:`又去練？ / 腳不痛嗎 / 我講的你都當耳邊風|또 연습 갔어? / 다리 안 아파? / 내 말은 귓등으로도 안 듣지|practice AGAIN? / don't your legs hurt / I might as well talk to the wall|また練習？ / 足痛くないの / 言っても聞かないもんね|ENCORE la répète ? / t'as pas mal aux jambes ? / je parle à un mur en fait|ANCORA prove? / le gambe non ti fanno male? / tanto parlo al muro
+跳那個能當飯吃嗎 / 我問真的 / 三十歲以後呢|그거 해서 밥 먹고 살 수 있어? / 진심으로 묻는 거야 / 서른 넘으면?|does dancing pay rent / I'm genuinely asking / what about after 30|それで食べていけるの？ / 真面目に聞いてる / 30過ぎたら？|et tu vas en vivre comment ? / je pose vraiment la question / et après trente ans ?|ma ci si campa con quello? / chiedo seriamente / e dopo i trent'anni?
+你表哥考上了 / 我沒有要比較 / 我只是跟你說一聲|사촌은 붙었대 / 비교하는 거 아니야 / 그냥 그렇다고|your cousin got into that school / I'm not comparing / I'm just saying|いとこ受かったって / 比べてるわけじゃないよ / 一応言っただけ|ton cousin a été pris / je compare pas hein / je dis ça je dis rien|tuo cugino l'hanno preso / non faccio paragoni / dico solo
+海選又落選了喔 / 早就跟你說了吧 / …晚餐想吃什麼|오디션 또 떨어졌어? / 내가 뭐랬어 / …저녁 뭐 먹을래|didn't get it again huh / I told you / …what do you want for dinner|また落ちたの？ / だから言ったのに / …夜何食べたい？|encore raté ? / je te l'avais dit / …tu veux manger quoi ce soir|non è andata neanche stavolta? / te l'avevo detto / …cosa vuoi per cena
+這個月舞蹈教室的錢 / 拿去補習可以補兩科 / 你自己算|이번 달 댄스 학원비면 / 과외 두 과목이야 / 계산해 봐|this month's dance fees / that's two tutors right there / do the math|今月のダンス代で / 塾2教科行けるんだけど / 計算してみて|le prix de la danse ce mois-ci / ça fait deux cours particuliers / fais le calcul|quello che spendiamo di danza / sono due ripetizioni / fatti due conti`,
+/* 支持 */
+support:`轉你一點錢 / 不要跟你爸說 / 他也叫我不要跟你說他有轉|용돈 보냈다 / 아빠한테 말하지 마 / 아빠도 보냈는데 말하지 말래ㅋㅋㅋ|sent you a little something / don't tell your dad / he sent you some too and told me not to tell you lol|ちょっと振り込んだ / パパには内緒ね / パパも内緒で振り込んだらしい笑|je t'ai viré un petit truc / dis rien à ton père / lui aussi il t'en a viré et il veut pas que je le dise mdr|ti ho mandato qualcosina / non dirlo a papà / te li ha mandati anche lui e non voleva che lo dicessi ahahah
+你的新聞我轉到家族群組了 / 也轉到同事群組 / 還有瑜珈班|네 기사 가족 단톡에 올렸다 / 회사 단톡에도 / 요가 단톡에도ㅋㅋ|sent your article to the family chat / and the work chat / and my yoga group|あなたの記事、親戚LINEに貼った / 会社のにも / ヨガのグループにも|j'ai mis ton article dans le groupe famille / et celui du boulot / et celui du yoga aussi|ho girato il tuo articolo nel gruppo famiglia / e in quello del lavoro / e pure in quello di yoga
+那個底下留言誰啊 / 講話有夠難聽 / 我用小帳回他了|밑에 댓글 단 애 누구야 / 말을 왜 그렇게 해 / 내가 부계로 답글 달았어|who is this person in your comments / so rude / I replied from my other account|あのコメントの人だれ？ / 感じ悪い / サブ垢で言い返しといた|c'est qui celui qui commente là / quel malpoli / j'ai répondu avec mon deuxième compte|chi è quello nei commenti / che maleducato / gli ho risposto col profilo finto
+我在超市聽到你的聲音 / 差點跟店員說那是我家的 / 好啦我說了|마트에서 네 목소리 나왔어 / 직원한테 우리 애라고 할 뻔 / 아니 사실 했어|heard your voice in the supermarket / almost told the cashier that's MY kid / ok I did tell her|スーパーであなたの声流れてた / 店員さんに「うちの子です」って言いそうになった / 言った。|j'ai entendu ta voix au supermarché / j'ai failli dire à la caissière que c'est mon enfant / bon ok je l'ai dit|ho sentito la tua voce al supermercato / stavo per dire alla cassiera che sei roba mia / ok, gliel'ho detto
+練到幾點 / 我去接你 / 車上有鹹酥雞|몇 시에 끝나 / 데리러 갈게 / 차에 치킨 있다|what time do you finish / I'm picking you up / there are fries in the car|何時に終わる？ / 迎えに行くよ / 車に唐揚げある|tu finis à quelle heure / je viens te chercher / y a des frites dans la voiture|a che ora finisci / ti vengo a prendere / in macchina c'è la pizza`,
+/* 祖父母 */
+old:`乖孫 / 這個字怎麼這麼小 / 我按到什麼了|아이고 우리 강아지 / 글씨가 왜 이리 작냐 / 뭘 눌렀는지 모르겠네|hello sweetheart its me / why are the letters so small / what did I press|もしもし、じゃなくて / 字が小さくて見えないよ / なんか押しちゃった|coucou c'est moi / c'est écrit trop petit / j'ai appuyé sur quoi là|tesoro sono io / ma scrivono piccolissimo / cos'ho premuto
+有沒有吃飽 / 瘦了 我看照片就知道 / 下次回來煮一桌給你|밥은 먹었냐 / 살 빠졌네 사진 보니까 알겠다 / 오면 한 상 차려 줄게|are you eating / you look thin in that photo / I'm cooking the whole menu when you come|ちゃんと食べてるの / 痩せたね、写真でわかるよ / 帰ってきたらごちそう作るからね|tu manges bien au moins ? / t'as maigri, je le vois sur la photo / viens, je te fais tout ce que t'aimes|ma mangi? / sei sciupatello, si vede dalla foto / quando vieni ti preparo di tutto
+我跟樓下的說你會跳舞 / 他說他孫子也會 / 哼 哪有你會跳|경로당에 네 자랑했다 / 옆집 손주도 춤춘대 / 흥 너만큼은 못 추지|told everyone at the bakery you dance / Pierre says his grandkid dances too / not like mine|ご近所さんにあなたのこと自慢したの / あちらのお孫さんも踊るんですって / ふん、うちの子ほどじゃないわ|j'ai dit à la boulangère que tu danses / elle dit que sa petite-fille aussi / pff, pas comme toi|ho detto a tutto il bar che balli / uno dice che balla anche suo nipote / seh, come te nessuno
+天氣冷 / 衛生衣穿了沒 / 不要跟我說不好看|날 춥다 / 내복 입었냐 / 모양 빠진다 소리 하지 말고|it's cold out / are you wearing your thermals / don't tell me they're ugly|寒いからね / ババシャツ着た？ / かわいくないとか言わないの|il fait froid / t'as mis ton maillot de corps ? / et me dis pas que c'est moche|fa freddo / la maglietta della salute ce l'hai? / e non dirmi che è brutta
+給你的紅包放抽屜 / 第二層 / 不要跟你媽說|용돈 서랍에 넣어 놨다 / 두 번째 칸 / 엄마한텐 비밀이다|left you something in the drawer / second one down / not a word to your mother|おこづかい、引き出しに入れといたよ / 2段目ね / お母さんには内緒|je t'ai laissé un billet dans le tiroir / le deuxième / pas un mot à ta mère|ti ho lasciato qualcosa nel cassetto / il secondo / tua madre non deve saperlo
+👍👍👍 / 🌹 / 早安|👍👍👍 / 🌹🌹 / 좋은 아침|👍👍👍 / 🌹 / good morning darling|👍👍👍 / 🌹 / おはよう|👍👍👍 / 🌹 / bonjour mon trésor|👍👍👍 / 🌹 / buongiorno ☕
+剛剛那個影片我看了十遍 / 不會關 / 所以又看了十遍|아까 그 영상 열 번 봤다 / 끄는 법을 몰라서 / 열 번 더 봤다|watched your video ten times / couldn't turn it off / so I watched it ten more|さっきの動画10回見たよ / 止め方がわからなくて / もう10回見た|j'ai regardé ta vidéo dix fois / je savais pas l'arrêter / alors je l'ai regardée dix fois de plus|ho visto il tuo video dieci volte / non sapevo spegnerlo / quindi altre dieci`,
+/* 兄弟姊妹 */
+sib:`欸 / 我的充電線是不是在你那 / 不是在問你 我知道在你那|야 / 내 충전기 네가 가져갔지 / 묻는 거 아님 네가 가져간 거 앎|yo / do you have my charger / that wasn't a question|ねえ / 私の充電器持ってってない？ / 質問じゃなくて確認ね|eh / c'est toi qu'as mon chargeur ? / c'était pas une question|oh / ce l'hai tu il mio caricatore? / non era una domanda
+媽在找你 / 她連名帶姓叫你了 / 祝你好運|엄마가 너 찾아 / 성까지 붙여서 불렀어 / 행운을 빈다|mom's looking for you / she used your FULL name / good luck soldier|ママが探してる / フルネームで呼んでた / 健闘を祈る|maman te cherche / elle a dit ton nom EN ENTIER / bon courage|mamma ti cerca / ha usato nome E cognome / in bocca al lupo
+那件外套借我 / 我已經穿了 / 只是通知你|그 재킷 좀 빌려줘 / 이미 입음 / 통보임|borrowing your jacket / already wearing it / this is just a notice|あの上着借りるね / もう着てる / 事後報告|je t'emprunte ta veste / je l'ai déjà sur moi / c'est juste pour info|ti prendo la giacca / ce l'ho già addosso / era per informarti
+冰箱最後一個布丁是誰的 / 沒寫名字喔 / 那我當作沒人的|냉장고 마지막 푸딩 누구 거야 / 이름 없네 / 그럼 내 거다|whose is the last pudding / no name on it / ok it's mine then|冷蔵庫の最後のプリン誰の？ / 名前書いてないね / じゃあ私のってことで|le dernier flan il est à qui / y a pas de nom dessus / bah il est à moi alors|di chi è l'ultimo budino / non c'è scritto il nome / allora è mio
+我同學說你很紅 / 我說蛤 他在家都躺著 / 哈哈哈哈對不起|내 친구가 너 유명하대 / 내가 집에선 맨날 누워 있다고 함 / 미안ㅋㅋㅋㅋ|my friend says you're famous / I said they're horizontal 90% of the time / sorry lmaooo|友達があなたのこと有名って言ってた / 家ではずっと寝てるよって言っといた / ごめんて笑笑|mon pote dit que t'es une star / j'ai dit qu'à la maison tu fais que dormir / désolé mdrrr|un mio amico dice che sei famoso / gli ho detto che a casa stai sempre sul divano / scusa ahahahah
+幫我寫作業 / 我幫你洗碗 / 一個禮拜 不能再多了|내 숙제 좀 해 줘 / 설거지 대신 할게 / 일주일 더는 안 돼|do my homework / I'll do your dishes / one week, final offer|宿題やって / 皿洗い代わるから / 一週間、これ以上は無理|fais mes devoirs / je fais ta vaisselle / une semaine, dernière offre|fammi i compiti / io ti lavo i piatti / una settimana, ultima offerta
+你什麼時候回來 / 沒有想你 / 是遊戲缺一個人|언제 와 / 보고 싶은 거 아니고 / 게임에 한 명 부족해서|when are you home / not bc I miss you / we need a player 2|いつ帰ってくる？ / 会いたいとかじゃなくて / ゲーム一人足りないだけ|tu rentres quand / c'est pas que tu me manques / il manque un joueur c'est tout|quando torni / non è che mi manchi / ci manca uno per giocare`
+};
+/* 台語家人 [台文, 華語] */
+const T8N=[['食飽未 / 毋通閣食麵矣 / 冰箱有菜','吃飽沒 / 不要又吃麵了 / 冰箱有菜'],['你是走去佗 / 電話攏無接 / 閣無接我欲報警矣','你跑去哪了 / 電話都不接 / 再不接我要報警了'],['天氣遐爾寒 / 衫敢有穿 / 莫佮我講袂寒','天氣這麼冷 / 衣服有沒有穿 / 不要跟我說不冷'],['欸你瘦矣 / 相片一看就知 / 轉來食飯啦','欸你瘦了 / 照片一看就知道 / 回來吃飯啦'],['幾點矣猶未睏 / 目睭會歹去 / 手機仔囥咧','幾點了還沒睡 / 眼睛會壞掉 / 手機放下'],['我共你講 / 隔壁彼个阿姨看著你的影片 / 講有夠水 我歡喜甲','我跟你說 / 隔壁那個阿姨看到你的影片 / 說超好看 我高興死了'],['錢有夠無 / 無夠愛講 / 莫予恁爸知影我有寄','錢夠不夠 / 不夠要說 / 不要讓你爸知道我有寄'],['笑死 / 我傳毋著群組矣 / 彼張莫看','笑死 / 我傳錯群組了 / 那張不要看'],['暗頓欲食啥 / 緊講 / 我佇菜市仔矣','晚餐要吃什麼 / 快說 / 我在菜市場了'],['你的房間是予人搶過是無 / 亂甲按呢 / 我袂閣替你款矣喔','你的房間是被搶過嗎 / 亂成這樣 / 我不會再幫你收了喔']];
+
+/* 朋友、隊友、粉絲：華|韓|英|日|法|義|粵|泰|越 */
+const T8S={
+friend:`欸數學第幾頁 / 不要跟我說你也沒抄 / 完蛋|야 수학 몇 쪽이야 / 너도 안 적었다고 하지 마 / 망했네|yo what page for math / don't tell me you didn't write it down either / we're cooked|ねえ数学何ページ？ / そっちも書いてないとか言わないで / 終わった|eh c'est quelle page en maths / me dis pas que t'as pas noté non plus / on est morts|oh che pagina è di mate / non dirmi che non l'hai segnata neanche tu / siamo finiti|喂數學第幾頁 / 唔好同我講你都冇抄 / 死火|แก เลขหน้าไหนวะ / อย่าบอกนะว่าไม่ได้จดเหมือนกัน / จบเห่|ê toán trang mấy / đừng nói mày cũng không ghi nha / toang rồi
+你出門了沒 / 我在你家樓下 / 你剛剛還在睡對不對|나왔어? / 나 너네 집 앞인데 / 너 방금 일어났지|did you leave yet / I'm outside your place / you JUST woke up didn't you|もう家出た？ / 下にいるんだけど / 今起きたでしょ絶対|t'es en route ? / j'suis en bas de chez toi / tu viens de te réveiller avoue|sei in giro? / sono sotto casa tua / dormivi fino a un secondo fa, ammettilo|出咗門未 / 我喺你樓下 / 你啱啱先醒係咪|ออกมายัง / อยู่หน้าบ้านแกแล้วเนี่ย / เพิ่งตื่นใช่ปะ|ra khỏi nhà chưa / tao đang dưới nhà mày nè / mới dậy đúng không
+剛剛老師的表情你有看到嗎 / 笑死 / 我忍到肚子痛|아까 쌤 표정 봤어? / 아 개웃겨ㅋㅋㅋㅋ / 참느라 배 아파 죽는 줄|did you SEE the teacher's face / I'm deceased / I was biting my sleeve lmao|さっきの先生の顔見た？ / 草 / 笑うの我慢しすぎて腹痛い|t'as vu la tête du prof ? / j'étais mort mdrrr / j'ai mal au ventre à force de me retenir|hai visto la faccia del prof?? / sto malissimo ahahah / mi fa male la pancia|見唔見到頭先阿sir個樣 / 笑死 / 我忍到肚痛|เห็นหน้าครูเมื่อกี้ปะ / โคตรฮา555 / กลั้นขำจนปวดท้อง|thấy mặt thầy lúc nãy không / cười xỉu / nhịn cười đau cả bụng
+你的影片傳到我們班群組了 / 有人說那是我朋友 / 對 就是我說的|네 영상 우리 반 단톡에 떴어 / 누가 내 친구라고 자랑함 / 어 그거 나야|your video is in our class chat / someone's bragging that they know you / yeah it's me|動画、クラスのグルに流れてきた / 「友達なんだけど」って自慢してる人いた / うん、私|ta vidéo tourne dans le groupe de la classe / y en a qui se vante de te connaître / oui c'est moi|il tuo video gira nel gruppo classe / c'è chi si vanta di conoscerti / sì, io|你條片傳到我哋班group / 有人話識你好威 / 係 就係我|คลิปแกอยู่ในกลุ่มห้องแล้ว / มีคนอวดว่ารู้จักแก / เออ เราเอง|clip mày lên group lớp rồi / có đứa khoe là bạn mày / ừ tao đó
+昨天在路上看到一隻貓 / 臉跟你一模一樣 / 照片傳你 不准生氣|어제 길에서 고양이 봤는데 / 얼굴이 너랑 똑같아 / 사진 보낸다 화내지 마|saw a cat yesterday / it had your exact face / sending pic, don't be mad|昨日見た猫が / 顔そっくりすぎて / 写真送るね、怒んないで|j'ai vu un chat hier / c'était ta tête, copié collé / j'envoie la photo, t'énerve pas|ieri ho visto un gatto / con la tua STESSA faccia / ti mando la foto, non offenderti|尋日見到隻貓 / 個樣同你一模一樣 / send相俾你 唔准嬲|เมื่อวานเจอแมว / หน้าเหมือนแกเป๊ะ / ส่งรูปให้ อย่าโกรธนะ|hôm qua thấy con mèo / mặt y chang mày / gửi hình nè cấm giận
+欸你最近是不是很累 / 眼睛都沒神 / 要不要我買奶茶過去|너 요즘 피곤해? / 눈이 풀렸어 / 버블티 사 갈까|you good? / you look tired lately / want me to bring boba|最近疲れてない？ / 目が死んでるよ / タピオカ持ってこうか|ça va toi en ce moment ? / t'as une tête de zombie / je te ramène un truc à boire ?|tutto ok in questi giorni? / hai due occhiaie… / ti porto qualcosa da bere?|你最近係咪好攰 / 對眼冇晒神 / 使唔使我買奶茶過嚟|ช่วงนี้เหนื่อยเหรอ / ตาลอยเชียว / ซื้อชานมไปให้มั้ย|dạo này mệt hả / mắt lờ đờ luôn / tao mua trà sữa qua nha
+週末來我家 / 我媽做很多 / 你不來我要吃三天剩菜|주말에 우리 집 와 / 엄마가 음식 엄청 해 / 너 안 오면 나 사흘 동안 그거 먹어야 돼|come over this weekend / my mom's cooking for an army / if you don't come I'm eating leftovers for 3 days|週末うち来て / お母さんが作りすぎるの / 来ないと3日間同じおかず|viens chez moi ce week-end / ma mère cuisine pour vingt / si tu viens pas je mange des restes trois jours|vieni da me nel weekend / mia madre cucina per venti / se non vieni mangio avanzi per tre giorni|週末嚟我屋企 / 我阿媽煮好多 / 你唔嚟我要食三日餸尾|เสาร์อาทิตย์มาบ้านเรา / แม่ทำกับข้าวเยอะมาก / ไม่มาเราต้องกินของเหลือสามวัน|cuối tuần qua nhà tao / mẹ tao nấu cả núi / mày không qua tao ăn đồ thừa 3 ngày
+你有沒有我那支筆 / 藍色的 / 就是你上禮拜「借一下」的那支|내 펜 못 봤어? / 파란 거 / 네가 지난주에 "잠깐만" 한 거|have you seen my pen / the blue one / the one you "borrowed for a sec" last week|私のペン知らない？ / 青いやつ / 先週「ちょっと貸して」って言ったやつ|t'as pas vu mon stylo ? / le bleu / celui que t'as « emprunté deux secondes » la semaine dernière|hai visto la mia penna? / quella blu / quella che hai "preso un attimo" una settimana fa|見唔見到我支筆 / 藍色嗰支 / 即係你上星期「借一陣」嗰支|เห็นปากกาเราปะ / สีฟ้า / อันที่แก "ยืมแป๊บ" อาทิตย์ก่อน|thấy cây viết tao không / màu xanh á / cây mày "mượn xíu" tuần trước đó
+換位子了 / 我坐垃圾桶旁邊 / 你坐哪 救我|자리 바꿨는데 / 나 쓰레기통 옆이야 / 너 어디야 살려 줘|new seats / I'm next to the trash can / where are you, save me|席替えした / ゴミ箱の隣なんだけど / そっちどこ、助けて|on a changé de place / j'suis à côté de la poubelle / t'es où, sauve-moi|cambio posti / sono accanto al cestino / tu dove sei, salvami|調咗位 / 我坐垃圾桶隔籬 / 你坐邊 救我|เปลี่ยนที่นั่งแล้ว / ได้นั่งข้างถังขยะ / แกนั่งไหน ช่วยด้วย|đổi chỗ rồi / tao ngồi cạnh thùng rác / mày ngồi đâu cứu tao
+我跟你說一件事 / 你先坐好 / …算了明天再講|나 할 말 있어 / 일단 앉아 봐 / …아냐 내일 말할게|ok I have to tell you something / are you sitting down / …actually tomorrow|話があるんだけど / まず座って / …やっぱ明日言う|faut que je te dise un truc / assieds-toi d'abord / …nan en fait demain|ti devo dire una cosa / siediti prima / …no vabbè, domani|有嘢同你講 / 你坐低先 / …算啦聽日先講|มีเรื่องจะเล่า / นั่งก่อน / …เอาไว้พรุ่งนี้ละกัน|có chuyện muốn kể / ngồi xuống đi đã / …thôi mai nói
+學校旁邊開新的店 / 排隊排到馬路上 / 我們明天去當笨蛋一起排|학교 옆에 새 가게 생겼는데 / 줄이 도로까지 있어 / 내일 우리도 바보처럼 서 보자|new place opened next to school / the line goes around the block / let's be idiots and queue tomorrow|学校の横に新しい店できた / 行列が道路まで伸びてる / 明日一緒に並ぼ、あほみたいに|y a un nouveau truc à côté du bahut / la queue va jusqu'à la route / demain on y va comme des pigeons|hanno aperto un posto vicino a scuola / fila fino in strada / domani ci mettiamo in coda come due scemi|學校隔籬開咗間新舖 / 條隊排到出馬路 / 聽日我哋一齊做傻仔排隊|มีร้านใหม่ข้างโรงเรียน / แถวยาวถึงถนน / พรุ่งนี้ไปเป็นบ้าต่อแถวกัน|cạnh trường mở quán mới / xếp hàng ra tới đường / mai đi xếp hàng như hai đứa khùng nha
+你已讀我 / 兩個小時了 / 我要哭了 好啦沒有|읽씹? / 두 시간째야 / 나 운다… 뻥이야|you left me on read / for TWO hours / I'm crying (I'm not)|既読無視？ / 2時間経ってる / 泣く。うそ。|tu m'as mis un vu / ça fait deux heures / je pleure (nan)|mi hai visualizzato / due ore fa / piango (non è vero)|已讀唔回 / 兩個鐘喇 / 我喊啦 講笑咋|อ่านแล้วไม่ตอบ / สองชั่วโมงแล้วนะ / จะร้องไห้แล้ว ล้อเล่น|xem mà không rep / hai tiếng rồi đó / tao khóc giờ, giỡn á`,
+mate:`經紀人是不是忘記我們有膝蓋 / 今天第四遍了 / 我的腿在發抖|매니저 형 우리도 무릎 있는 거 까먹었나 봐 / 오늘 네 번째야 / 다리 후들거려ㅋㅋ|does manager know we have knees / that was run number FOUR / my legs are jelly|マネさん、うちらに膝があるの忘れてない？ / 今日4回目 / 足ガクガク|le manager sait qu'on a des genoux ? / c'est la quatrième fois aujourd'hui / j'ai les jambes en coton|ma il manager lo sa che abbiamo le ginocchia? / quarta volta oggi / ho le gambe di gelatina|經理人係咪唔記得我哋有膝頭 / 今日第四次 / 我對腳震晒|พี่เมเนเจอร์ลืมปะว่าเรามีเข่า / วันนี้รอบที่สี่แล้ว / ขาสั่นไปหมด|anh quản lý quên tụi mình có đầu gối hả / hôm nay lần thứ tư rồi / chân run luôn
+睡了沒 / 我餓 / 便利商店 五分鐘 樓下見|자? / 나 배고파 / 편의점 ㄱㄱ 5분 뒤 1층|you up / I'm starving / convenience store, 5 min, downstairs|寝た？ / おなかすいた / コンビニ行こ、5分後に下ね|tu dors ? / j'ai trop faim / on descend, cinq minutes|dormi? / ho una fame assurda / giù tra cinque minuti, minimarket|瞓咗未 / 我肚餓 / 便利店 五分鐘後樓下等|หลับยัง / หิวอะ / เซเว่น อีกห้านาทีเจอข้างล่าง|ngủ chưa / đói quá / cửa hàng tiện lợi, 5 phút nữa dưới nhà
+[照片] / 好看嗎 / 不要說還行 我會難過|[사진] / 나 어때 / "괜찮네" 하면 삐진다|[photo] / rate it / if you say "it's fine" I'm blocking you|[写真] / どう？ / 「まあまあ」は禁止ね|[photo] / alors ? / si tu dis « ça va » je te bloque|[foto] / allora? / se dici "carina" ti blocco|[相] / 好唔好睇 / 唔准話OK啦|[รูป] / ดูดีปะ / ห้ามตอบว่า "ก็โอเค"|[ảnh] / được không / cấm nói "cũng được"
+誰吃掉我的布丁 / 我有寫名字 / 很大的字|내 푸딩 먹은 사람 자수해 / 이름 써 놨거든? / 엄청 크게|who ate my pudding / my NAME was on it / in capital letters|私のプリン食べたの誰 / 名前書いてあったよね / でっかく|qui a mangé mon flan / y avait MON NOM dessus / en énorme|chi ha mangiato il mio budino / c'era scritto IL MIO NOME / enorme|邊個食咗我個布甸 / 我有寫名 / 寫到好大隻字|ใครกินพุดดิ้งเรา / เขียนชื่อไว้นะ / ตัวใหญ่มากด้วย|ai ăn bánh flan của tao / có ghi tên mà / ghi to đùng luôn
+你剛剛副歌走錯邊 / 我也走錯邊 / 所以看起來是對的哈哈哈哈|너 아까 후렴에서 반대로 갔지 / 나도 반대로 감 / 그래서 맞아 보였음ㅋㅋㅋㅋ|you went the wrong way in the chorus / so did I / so it looked right LMAO|さっきサビで逆行ったでしょ / 私も逆行った / だから合ってるように見えた、草|t'as pris le mauvais côté au refrain / moi aussi / du coup ça avait l'air juste mdrr|al ritornello hai preso il lato sbagliato / pure io / quindi sembrava giusto ahahah|頭先副歌你行錯邊 / 我都行錯 / 所以睇落係啱嘅哈哈哈|เมื่อกี้ท่อนฮุกแกเดินผิดข้าง / เราก็ผิด / เลยดูเหมือนถูก5555|nãy điệp khúc mày đi sai bên / tao cũng sai / nên nhìn lại thành đúng haha
+洗手間誰在裡面 / 已經四十分鐘了 / 是在裡面報稅嗎|화장실 누구야 / 사십 분 됐거든 / 안에서 세금 신고하냐|who's in the bathroom / it's been FORTY minutes / are you doing your taxes in there|お風呂誰入ってる？ / もう40分なんだけど / 中で確定申告してる？|c'est qui dans la salle de bain / ça fait quarante minutes / tu fais ta déclaration d'impôts ?|chi c'è in bagno / sono quaranta minuti / stai facendo la dichiarazione dei redditi?|邊個喺廁所 / 四十分鐘喇 / 喺入面報稅呀？|ใครอยู่ในห้องน้ำ / สี่สิบนาทีแล้วนะ / ยื่นภาษีอยู่เหรอ|ai trong nhà tắm vậy / 40 phút rồi / khai thuế trong đó hả
+明天四點妝髮 / 四點 / 那是昨天還是明天|내일 숍 새벽 네 시래 / 네 시 / 그게 오늘이야 내일이야|makeup call is 4am / FOUR / is that today or tomorrow at this point|明日メイク4時だって / 4時 / それって今日？明日？|maquillage à quatre heures demain / QUATRE / c'est encore aujourd'hui à cette heure-là non ?|domani trucco alle quattro / QUATTRO / ma è ancora oggi a quell'ora|聽日四點化妝 / 四點呀 / 咁係今日定聽日|พรุ่งนี้แต่งหน้าตีสี่ / ตีสี่ / นั่นมันวันนี้หรือพรุ่งนี้|mai trang điểm 4 giờ sáng / 4 GIỜ / vậy là hôm nay hay ngày mai
+欸你今天高音 / 我雞皮疙瘩 / 只說這一次 不要截圖|야 오늘 네 고음 / 소름 돋았어 / 한 번만 말한다 캡처 금지|ok your high note today / goosebumps / saying this once, no screenshots|今日の高音さ / 鳥肌立った / 一回しか言わないからスクショ禁止|ta note haute aujourd'hui / j'ai eu des frissons / je le dis une fois, pas de screen|la tua nota alta oggi / brividi / lo dico una volta sola, niente screenshot|你今日個高音 / 我起晒雞皮 / 淨係講一次 唔准cap圖|เสียงสูงแกวันนี้ / ขนลุก / พูดครั้งเดียว ห้ามแคป|nốt cao hôm nay của mày / nổi da gà / nói một lần thôi cấm chụp màn hình
+我想家 / 沒事 就突然 / 你可以過來坐一下嗎 不用講話|집 가고 싶다 / 아니 그냥 갑자기 / 잠깐 와서 앉아 있어 줄래 말 안 해도 돼|kinda homesick / it's fine, just hit me out of nowhere / can you come sit here. no talking needed|なんかホームシック / いや急にきただけ / ちょっと隣座っててくれない？しゃべんなくていいから|j'ai le mal du pays / c'est rien, ça m'est tombé dessus / tu peux venir t'asseoir ? même sans parler|mi manca casa / niente, mi è presa così / vieni a sederti qui? anche zitti|我掛住屋企 / 冇事 突然啫 / 你過嚟坐陣得唔得 唔使講嘢|คิดถึงบ้านอะ / ไม่มีไร แค่จู่ๆ ก็คิดถึง / มานั่งข้างๆ หน่อยได้ปะ ไม่ต้องพูดก็ได้|nhớ nhà quá / không sao, tự nhiên thôi / qua ngồi xíu được không, khỏi nói gì cũng được
+你又打呼 / 我有錄 / 你再偷吃我的洋芋片我就放出來|너 또 코 골더라 / 녹음했다 / 내 과자 또 먹으면 푼다|you were snoring again / I have audio / touch my chips again and I release it|またいびきかいてたよ / 録音した / 次ポテチ食べたら流すから|t'as encore ronflé / j'ai enregistré / touche encore à mes chips et je balance|hai russato di nuovo / ho l'audio / tocca ancora le mie patatine e lo pubblico|你又扯鼻鼾 / 我有錄低 / 再偷食我薯片就公開|แกกรนอีกแล้ว / อัดไว้แล้วด้วย / กินขนมเราอีกรอบปล่อยคลิปแน่|mày ngáy nữa rồi / tao có ghi âm / ăn vụng snack của tao nữa là tao tung
+經紀人叫我們不要熬夜 / 然後凌晨一點傳班表 / 邏輯呢|매니저가 밤새우지 말래 놓고 / 새벽 한 시에 스케줄표 보냄 / 논리 어디 감|manager: "get some sleep" / also manager: sends schedule at 1am / make it make sense|マネさん「夜更かししないで」 / 深夜1時にスケジュール送信 / 矛盾がすごい|le manager : « couchez-vous tôt » / aussi lui : planning envoyé à 1h du mat / logique où|il manager: "andate a letto presto" / sempre lui: programma all'una di notte / la logica dov'è|經理人叫我哋唔好捱夜 / 跟住半夜一點send更表 / 邏輯呢|พี่เมเนเจอร์บอกอย่านอนดึก / แล้วส่งตารางมาตีหนึ่ง / ตรรกะอยู่ไหน|quản lý kêu ngủ sớm / rồi 1 giờ sáng gửi lịch / logic đâu
+我寫了一段歌詞 / 看完不准笑 / …你在笑對不對|가사 좀 써 봤는데 / 웃지 마 / …너 웃고 있지|wrote some lyrics / no laughing / …you're laughing aren't you|歌詞書いた / 笑わないでね / …笑ってるでしょ|j'ai écrit un texte / interdit de rire / …t'es en train de rire là|ho scritto un pezzo / vietato ridere / …stai ridendo vero|我寫咗段詞 / 睇完唔准笑 / …你笑緊係咪|แต่งเนื้อมาท่อนนึง / ห้ามขำ / …ขำอยู่ใช่ปะ|tao viết một đoạn lời / cấm cười / …đang cười đúng không`,
+jeal:`喔你又有行程喔 / 沒有啦 恭喜|아 너 또 스케줄 있어? / 아냐 축하해|oh you've got another solo thing / no no congrats|あ、また個人の仕事？ / ううん、おめでと|ah t'as encore un truc solo / nan nan, bravo|ah, hai un altro impegno da solo / no niente, complimenti|哦你又有嘢做呀 / 冇 恭喜你|อ๋อ มีงานเดี่ยวอีกแล้วเหรอ / เปล่า ยินดีด้วย|ờ lại có lịch riêng hả / không có gì, chúc mừng
+嗯|ㅇㅇ|k|うん|ok|ok|嗯|อืม|ừ
+你先走吧 / 我們練我們的|먼저 가 / 우리끼리 할게|you go ahead / we'll just practice without you|先行ってて / こっちはこっちでやるから|vas-y toi / on répète entre nous|vai pure / noi proviamo da soli|你行先啦 / 我哋自己練|ไปก่อนเลย / เดี๋ยวพวกเราซ้อมกันเอง|đi trước đi / tụi tao tự tập
+上次五個人一起吃飯是什麼時候 / 算了當我沒問|우리 다 같이 밥 먹은 게 언제더라 / 아냐 됐어|when did we last all eat together / never mind|最後にみんなでごはん食べたのいつだっけ / やっぱいいや|c'était quand la dernière fois qu'on a mangé tous ensemble / laisse tomber|quand'è l'ultima volta che abbiamo mangiato tutti insieme / lascia stare|上次齊人食飯係幾時 / 算啦當我冇問|ครั้งสุดท้ายที่กินข้าวพร้อมกันคือเมื่อไหร่นะ / ช่างเถอะ|lần cuối cả đám ăn chung là khi nào nhỉ / thôi bỏ đi`,
+fan:`啊啊啊啊啊啊啊 / 剛剛那個笑 / 我手機掉到臉上|아아아악 / 방금 웃은 거 뭐야 / 폰 얼굴에 떨어뜨림ㅠㅠㅠㅠ|AAAAAAAA / THAT SMILE / I dropped my phone on my face|ぎゃあああああ / 今の笑顔なに / スマホ顔に落とした|AAAAAAH / CE SOURIRE / j'ai fait tomber mon tel sur ma tête|AAAAAAAA / QUEL SORRISO / mi è caduto il telefono in faccia|呀呀呀呀呀 / 頭先嗰個笑 / 部電話跌咗落塊面度|กรี๊ดดดดดด / เมื่อกี้ยิ้มอะไรคะ / โทรศัพท์หล่นใส่หน้า|AAAAAA / nụ cười đó là sao / rớt điện thoại vô mặt luôn
+我不是在哭 / 是眼睛在流汗 / 你今天的舞台到底是怎樣|나 우는 거 아님 / 눈에서 땀 나는 거임 / 오늘 무대 진짜 미쳤다|I'm not crying / my eyes are sweating / what WAS that performance|泣いてない / 目から汗が出てるだけ / 今日のステージなんなの|je pleure pas / c'est mes yeux qui transpirent / c'était QUOI cette perf|non sto piangendo / mi sudano gli occhi / ma cos'era quell'esibizione|我冇喊 / 係對眼出汗 / 今日個台係咩事|ไม่ได้ร้องไห้ / แค่เหงื่อออกตา / เวทีวันนี้คืออะไรอะ|không có khóc / mắt đổ mồ hôi thôi / sân khấu hôm nay là sao vậy trời
+老師 我可以一輩子聽這段高音嗎 / 我可以 / 我正在|이 고음 평생 들어도 돼요? / 네 / 이미 듣는 중|can I listen to that note forever / yes / I already am|この高音、一生聴いてていいですか / はい / もう聴いてます|je peux écouter cette note toute ma vie ? / oui / c'est déjà en cours|posso ascoltare quella nota per sempre? / sì / già lo sto facendo|可唔可以一世聽住呢段高音 / 可以 / 我已經聽緊|ฟังโน้ตนี้ไปทั้งชีวิตได้มั้ย / ได้ / กำลังฟังอยู่|nghe nốt này cả đời được không / được / đang nghe rồi
+今天超爛的 / 然後你更新了 / 好了我活過來了|오늘 최악이었는데 / 네가 올려 줘서 / 살았다ㅠㅠ|today was trash / then you posted / ok I'm alive again|今日最悪だったのに / 更新きた瞬間 / 生き返った|journée pourrie / et là tu postes / ok ça va mieux d'un coup|giornata orribile / poi hai postato / ok sono rinata|今日好廢 / 跟住你更新咗 / 好 我翻生喇|วันนี้แย่มาก / แล้วเธอก็อัปเดต / โอเค ฟื้นแล้ว|hôm nay tệ kinh khủng / xong bạn đăng bài / ok sống lại rồi
+報告 / 我昨天看了四十七次 / 我媽問我是不是壞掉了|보고합니다 / 어제 직캠 47번 봤어요 / 엄마가 괜찮냐고 물어봄|status report / watched it 47 times / my mom asked if I'm ok|ご報告 / 昨日47回見ました / 母に心配されました|petit rapport / je l'ai vue 47 fois / ma mère m'a demandé si ça allait|rapporto / l'ho visto 47 volte / mia madre ha chiesto se sto bene|報告 / 尋日睇咗四十七次 / 阿媽問我係咪壞咗|รายงานตัว / เมื่อวานดูไป 47 รอบ / แม่ถามว่าโอเคมั้ย|báo cáo / hôm qua xem 47 lần / mẹ hỏi có ổn không
+拜託你吃飯 / 拜託你睡覺 / 不然我殺去公司門口靜坐喔（沒有啦）|밥 좀 먹고 / 잠 좀 자요 / 안 그러면 회사 앞에서 도시락 시위함 (농담)|please eat / please sleep / or I'm writing a very strongly worded letter to your company|お願いだから食べて / お願いだから寝て / じゃないと会社に長文お手紙書くよ|mange stp / dors stp / sinon j'envoie un mail très énervé à ta boîte|mangia ti prego / dormi ti prego / sennò scrivo una mail molto arrabbiata alla tua agenzia|求下你食飯 / 求下你瞓覺 / 唔係我寫信鬧你公司|กินข้าวด้วยนะขอร้อง / นอนด้วย / ไม่งั้นจะเขียนจดหมายยาวไปหาบริษัท|làm ơn ăn uống đi / làm ơn ngủ đi / không là viết thư dài mắng công ty đó
+等等 / 你剛剛回我了？？？ / 是我？？？？？|잠깐 / 지금 나한테 답한 거?? / 나??????|WAIT / did you just reply to ME / ME??????|待って / 今の私への返信？？ / 私！？！？|ATTENDS / t'as répondu À MOI là ?? / MOI ????|ASPETTA / hai risposto A ME?? / A ME??????|等陣 / 你頭先覆我？？ / 我？？？？？|เดี๋ยว / เมื่อกี้ตอบเราเหรอ?? / เราเหรอ??????|khoan / bạn vừa rep MÌNH hả?? / MÌNH??????
+沒搶到票 / 我在公司廁所哭 / 但是你要好好表演我會看直播|티켓팅 망함 / 회사 화장실에서 우는 중 / 그래도 공연 잘해요 스트리밍으로 볼게|didn't get tickets / crying in the office bathroom / but you better slay, I'll be on the stream|チケット外れた / 会社のトイレで泣いてる / でも配信で見るから頑張って|j'ai pas eu de places / je pleure dans les toilettes du boulot / mais déchire tout, je regarde le live|niente biglietti / piango nel bagno dell'ufficio / però spacca tutto, guardo la diretta|搶唔到飛 / 喺公司廁所喊緊 / 但你要好好表演 我會睇直播|กดบัตรไม่ทัน / ร้องไห้อยู่ในห้องน้ำที่ทำงาน / แต่ตั้งใจแสดงนะ จะดูไลฟ์|không giành được vé / đang khóc trong toilet công ty / nhưng diễn tốt nha, mình xem live
+期末考加油 / 不是你 是我 / 幫我加油一下|시험 파이팅 / 아니 나 말이야 / 나 좀 응원해 줘ㅠㅠ|good luck on finals / not you. me. / say something nice to me pls|期末がんばれ / あ、私のことね / 応援してください|bonne chance pour les exams / pas toi, moi / encourage-moi stp|in bocca al lupo per gli esami / non tu, io / dimmi qualcosa di bello|期末考加油 / 唔係你 係我 / 幫我打下氣|สู้ๆ กับสอบนะ / ไม่ใช่เธอ เรานี่แหละ / ให้กำลังใจหน่อย|thi cuối kỳ cố lên / không phải bạn, là mình / cổ vũ mình với
+我奶奶也喜歡你 / 她叫你「那個很會跳的」 / 她要我問你有沒有吃飽|우리 할머니도 팬이에요 / "그 춤 잘 추는 애"라고 부르심 / 밥 먹었냐고 물어보래요|my grandma likes you too / she calls you "the one who dances good" / she wants to know if you ate|うちのおばあちゃんもファンです / 「あの踊り上手な子」って呼んでます / ごはん食べたか聞いてって|ma mamie t'adore aussi / elle t'appelle « celui-là qui danse bien » / elle demande si t'as mangé|anche mia nonna ti adora / ti chiama "quella persona che balla bene" / vuole sapere se hai mangiato|我嫲嫲都鍾意你 / 佢叫你「嗰個好識跳嘅」 / 佢叫我問你食咗飯未|ยายเราก็ชอบเธอนะ / เรียกว่า "คนที่เต้นเก่งๆ" / ฝากถามว่ากินข้าวยัง|bà mình cũng thích bạn / bà gọi là "đứa nhảy giỏi đó" / bà hỏi ăn cơm chưa
+這套造型 / 誰搭的 / 請給他加薪 立刻|이 착장 / 스타일리스트 누구예요 / 월급 올려 주세요 당장|this outfit / who styled this / give them a raise. now.|この衣装 / スタイリスト誰 / 今すぐ昇給させて|cette tenue / c'est qui le styliste / augmentez-le. maintenant.|questo outfit / chi è lo stylist / dategli un aumento. subito.|呢套衫 / 邊個襯㗎 / 即刻加佢人工|ชุดนี้ / ใครสไตลิ่ง / ขึ้นเงินเดือนให้เดี๋ยวนี้|bộ đồ này / ai phối vậy / tăng lương cho người ta ngay
+我只是路過 / 真的只是路過 / 好的我已經看完全部影片了|그냥 지나가던 사람인데요 / 진짜로 / 네 영상 다 봤습니다|I'm just passing by / a casual / ok I've watched every video you've ever posted|通りすがりです / ほんとに / はい、動画全部見ました|je passe juste comme ça / vraiment / bon ok j'ai vu toutes tes vidéos|passavo di qui per caso / giuro / ok ho visto tutti i tuoi video|我路過咋 / 真係路過 / 好啦我睇晒所有片喇|แค่ผ่านมาเฉยๆ / จริงๆ นะ / โอเค ดูครบทุกคลิปแล้ว|mình chỉ đi ngang thôi / thật á / ok coi hết video rồi`,
+/* 開頭與收尾：和任何內容都接得起來 */
+fo:`欸|야|hey|ねえ|dis|senti|喂|นี่|ê
+在忙嗎|바빠?|busy?|今平気？|tu fais quoi ?|hai un minuto?|得唔得閒|ว่างปะ|rảnh không
+我問你喔|물어볼 거 있는데|ok question|ちょっと聞いて|question|domanda|問你呀|ถามหน่อย|hỏi cái này
+哈囉？|여보세요?|hello?|おーい|allô ?|pronto?|哈囉？|ฮัลโหล?|alo?`,
+fc:`記得回|답장해|text me back|返事してね|réponds hein|rispondi eh|記得覆|ตอบด้วยนะ|rep đó nha
+好啦沒事了|암튼 그렇다고|ok that's it|以上です|voilà c'est tout|ok basta così|係咁多|แค่นี้แหละ|thôi vậy đó
+愛你啦|사랑한다|love you|大好きだよ|bisous|un bacio|錫晒你|รักนะ|thương nha
+我去忙了|나 이제 일하러 간다|ok gotta go|じゃ、また|bon j'y retourne|ok devo andare|我做嘢先|ไปทำงานก่อนนะ|thôi đi làm đây
+不要已讀我|읽씹 금지|don't leave me on read|既読無視しないでよ|et pas de vu hein|non lasciarmi in visualizzato|唔好已讀唔回|อย่าอ่านแล้วเงียบนะ|đừng có xem rồi im nha`,
+po:`欸欸欸|야야야|YO|ねえねえねえ|eh eh eh|oh oh oh|喂喂喂|แกๆๆ|ê ê ê
+笑死|아 진짜ㅋㅋㅋ|I can't lol|まって無理笑|mdrrr|sto morendo ahah|笑死|ตลกอะ555|cười xỉu
+救命|살려 줘|HELP|助けて|au secours|aiuto|救命|ช่วยด้วย|cứu với
+真的假的|헐 진짜?|no way|えっマジ？|nan mais sérieux|ma seriamente|真定假|จริงดิ|thiệt hả trời
+我跟你說|있잖아|ok so listen|聞いて|faut que je te raconte|devo raccontarti|我同你講|มีเรื่องเล่า|kể nghe nè`,
+pc:`哈哈哈哈哈|ㅋㅋㅋㅋㅋㅋ|LMAOOO|wwwww|mdrrrr|ahahahah|哈哈哈哈哈|55555|hahahaha
+快回我|빨리 답장|answer meee|はよ返事|réponds viteee|rispondi dai|快啲覆我|ตอบเร็ว|rep lẹ
+先這樣 掰|그럼 20000|k bye|んじゃまた|allez ciao|ok ciao|係咁先 拜|ไปละ บาย|thôi bye
+真的啦|진짜라니까|I'm serious btw|ガチで|je rigole pas|giuro|真㗎|จริงๆ นะ|thiệt đó
+好累喔|아 피곤해|I'm so tired|つかれた|j'suis KO|sono a pezzi|好攰呀|เหนื่อยอะ|mệt ghê`,
+no:`嗚嗚嗚嗚|ㅠㅠㅠㅠㅠ|I'm not ok|むりむりむり|je suis pas bien là|non sto bene|嗚嗚嗚嗚|ไม่ไหวแล้ววว|không ổn rồiii
+第一次傳訊息 手在抖|처음 보내 봐요 손 떨려|first time messaging omg|初めて送ります、緊張|premier message, je tremble|primo messaggio, tremo|第一次send 手震|ทักครั้งแรก มือสั่น|lần đầu nhắn run tay quá
+報到！|출석!|present!!|出席！|je suis là !!|presente!!|報到！|มาแล้วจ้า|điểm danh!!`,
+nc:`就這樣 我去尖叫了|저 이제 소리 지르러 갑니다|ok going to scream into a pillow|では枕に叫んできます|bon je vais hurler dans un coussin|ok vado a urlare in un cuscino|係咁 我去尖叫先|ไปกรี๊ดใส่หมอนก่อน|thôi đi hét vô gối đây
+明天也會來|내일도 올게요|same time tomorrow|明日も来ます|je reviens demain|domani torno|聽日再嚟|พรุ่งนี้มาใหม่|mai lại tới
+❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️|❤️❤️❤️
+你是最棒的 不接受反駁|최고임 반박 안 받음|you're the best, not up for debate|最高です。異論は認めません|t'es au top, c'est pas discutable|sei il top, non si discute|你最勁 唔接受反駁|เก่งที่สุด ห้ามเถียง|đỉnh nhất, miễn cãi`
+};
+/* 你回訊息之後，對方的反應。f=家人 p=朋友與隊友 */
+const T8R={
+hi:['在在在 / 怎麼了|어 있어 / 왜|hey you / what\'s up|いるよー / どうした|coucou toi / qu\'est-ce qu\'il y a|eccomi / che c\'è|喺度 / 做咩|อยู่ๆ / ว่าไง|đây đây / sao á','喔終於 / 還以為你手機丟了|오 드디어 / 폰 잃어버린 줄|oh it lives / thought you lost your phone|お、生きてた / スマホなくしたかと|ah enfin / je croyais que t\'avais perdu ton tel|oh finalmente / pensavo avessi perso il telefono|喂終於 / 以為你唔見咗部電話|โอ้ในที่สุด / นึกว่าทำโทรศัพท์หาย|ủa cuối cùng / tưởng mất điện thoại'],
+love:['突然怎麼了 / 是不是要錢 / …我也愛你啦|갑자기 왜 이래 / 돈 필요해? / …나도|what do you want / money? / …love you too|急にどうした / お金？ / …私もだよ|qu\'est-ce que tu veux toi / des sous ? / …moi aussi je t\'aime|cosa vuoi / soldi? / …anch\'io|做咩突然間 / 要錢呀 / …我都係|เป็นไรเนี่ย / จะเอาตังค์เหรอ / …เหมือนกัน|tự nhiên vậy / cần tiền hả / …thương lại','好噁心喔哈哈哈 / 截圖了|아 오글거려ㅋㅋㅋ / 캡처함|ew gross lol / screenshotted|きも笑 / スクショした|beurk mdr / j\'ai fait un screen|che schifo ahahah / screenshottato|好核突呀哈哈 / cap咗圖|อี๋555 / แคปแล้ว|ghê quá haha / chụp màn hình rồi'],
+thx:['謝什麼啦|뭘 고마워해|don\'t mention it|いいって|t\'inquiète|ma figurati|謝咩呀|ไม่เป็นไรร|có gì đâu','三八喔 / 不用謝|에이 됐어|pff it\'s nothing|水くさいな|oh ça va hein|dai smettila|傻啦 / 唔使|บ้า / ไม่ต้องขอบคุณ|khùng / khỏi cảm ơn'],
+tired:['那就去躺著 / 現在 / 手機放下|그럼 누워 / 지금 / 폰 내려놔|then go lie down / now / phone away|じゃあ横になりな / 今すぐ / スマホ置いて|bah va t\'allonger / maintenant / pose le tel|allora vai a stenderti / adesso / metti giù il telefono|咁去瞓低啦 / 即刻 / 放低電話|งั้นไปนอน / เดี๋ยวนี้ / วางมือถือ|vậy đi nằm / ngay / bỏ điện thoại xuống','辛苦了啦 / 明天我請你喝東西|고생했다 / 내일 음료수 쏜다|you did good today / drinks on me tmrw|おつかれ / 明日なんかおごる|t\'as assuré / demain je t\'offre un verre de jus|hai spaccato / domani ti offro qualcosa|辛苦晒 / 聽日請你飲嘢|เหนื่อยหน่อยนะ / พรุ่งนี้เลี้ยงน้ำ|vất vả rồi / mai bao nước'],
+sad:['怎麼了 / 誰弄你 / 講 我在|왜 그래 / 누가 그랬어 / 말해 봐 나 여기 있어|what happened / who did it / talk to me, I\'m here|どうしたの / 誰かに何かされた？ / 話して、ここにいるから|qu\'est-ce qui se passe / c\'est qui / raconte, je suis là|che è successo / chi è stato / dimmi, ci sono|做咩事 / 邊個搞你 / 講啦 我喺度|เป็นอะไร / ใครทำ / เล่ามา อยู่ตรงนี้|sao vậy / ai làm gì / kể đi, đây nè','等我五分鐘 / 我打給你|5분만 / 전화할게|give me 5 min / I\'m calling you|5分待って / 電話する|cinq minutes / je t\'appelle|cinque minuti / ti chiamo|等我五分鐘 / 我打俾你|ขอห้านาที / เดี๋ยวโทรหา|5 phút nữa / gọi liền'],
+food:['我也餓了 / 都你害的|나도 배고파졌잖아 / 네 탓이야|great now I\'m hungry / your fault|こっちまでおなかすいた / どうしてくれんの|maintenant j\'ai faim / merci hein|ora ho fame anch\'io / grazie eh|搞到我都餓 / 你啦|หิวตามเลย / ความผิดแก|giờ đói theo / tại đó','拍照來看 / 不要騙我|사진 보내 / 뻥치지 말고|pics or it didn\'t happen|写真送って / うそついてもわかるよ|photo sinon j\'y crois pas|foto o non ci credo|影相嚟睇 / 唔好呃我|ส่งรูปมา / อย่ามาหลอก|chụp hình coi / đừng xạo'],
+ok:['好 / 說到要做到喔|그래 / 말만 하지 말고|ok / holding you to that|よし / 言ったからね|ok / je te prends au mot|ok / ci conto|好 / 講得出做得到|โอเค / พูดแล้วทำด้วย|ok / nói phải làm nha','收到👌|ㅇㅋ|bet|りょ|ça marche|perfetto|收到|โอเคจ้า|oki'],
+no:['蛤 / 為什麼不要|엥 / 왜 싫은데|huh / why not|え / なんで|hein / pourquoi non|eh / perché no|吓 / 點解唔要|อ้าว / ทำไมอะ|ủa / sao không','好啦隨便你 / 到時候不要後悔|그래 맘대로 해 / 후회하지 마|fine suit yourself / don\'t regret it|はいはい好きにして / 後悔しても知らないよ|ok fais comme tu veux / viens pas regretter|vabbè fai come vuoi / poi non pentirti|隨得你 / 到時唔好後悔|ตามใจ / อย่ามาเสียใจทีหลังละกัน|kệ đó / mốt đừng hối hận'],
+laugh:['哈哈哈哈哈哈哈|ㅋㅋㅋㅋㅋㅋㅋㅋ|LMAOOOO|wwwwww|mdrrrrr|ahahahahah|哈哈哈哈哈哈|5555555|hahahahaha','笑什麼啦 / 我是認真的欸|왜 웃어 / 나 진지한데|why are you laughing / I\'m being serious|笑うとこ？ / 真面目なんだけど|pourquoi tu ris / j\'suis sérieux là|che ridi / dico sul serio|笑咩呀 / 我認真㗎|ขำไร / จริงจังนะเนี่ย|cười gì / nói thiệt mà'],
+sorry:['好啦原諒你|알았어 봐준다|ok ok you\'re forgiven|しょうがないな、許す|allez c\'est bon|dai ti perdono|好啦原諒你|โอเค ให้อภัย|thôi tha cho','知道就好 / 下次早點說|알면 됐어 / 다음엔 빨리 말해|as long as you know / say it sooner next time|わかればよし / 次はもっと早く言って|tant que tu le sais / la prochaine fois dis-le plus tôt|basta che lo sai / la prossima volta dillo prima|知就得 / 下次早啲講|รู้ก็ดี / คราวหน้าบอกเร็วๆ|biết là được / lần sau nói sớm'],
+mad:['喂 / 你再說一次？|야 / 다시 말해 봐?|excuse me?? / say that again|は？ / もう一回言ってみ？|pardon ?? / répète un peu|scusa?? / ripeti un po\'|喂 / 你再講多次？|เฮ้ย / พูดใหม่ซิ?|ê / nói lại coi?','好 我先不回你 / 等你冷靜|그래 나 답장 안 해 / 좀 식히고 와|ok I\'m muting you / come back when you\'ve calmed down|わかった、今は返さない / 頭冷やしてきて|ok je réponds plus / reviens quand ça va mieux|ok non rispondo più / torna quando ti calmi|好 我唔覆你住 / 冷靜咗先|โอเค ไม่ตอบละ / ใจเย็นแล้วค่อยมา|ok không rep nữa / bình tĩnh rồi nói'],
+q:['嗯…好問題 / 我想一下|음… 좋은 질문이네 / 생각 좀 해 볼게|hmm good question / lemme think|うーん、いい質問 / ちょっと考える|hmm bonne question / je réfléchis|mmm bella domanda / ci penso|嗯…好問題 / 我諗諗|อืม คำถามดี / ขอคิดแป๊บ|ừm hỏi hay / để nghĩ','你問我我問誰|나한테 물으면 난 누구한테 물어봐|asking the wrong person lol|私に聞かれても笑|alors là tu demandes à la mauvaise personne|lo chiedi alla persona sbagliata ahah|你問我我問邊個|ถามเรา แล้วเราถามใคร|hỏi tao tao hỏi ai'],
+prac:['又在練喔 / 膝蓋給我貼好|또 연습이야? / 무릎 테이핑 해|practicing again? / tape your knees|また練習？ / 膝テーピングしな|ENCORE la répète ? / protège tes genoux|ancora prove? / fascia le ginocchia|又練緊呀 / 膝頭貼好佢|ซ้อมอีกแล้วเหรอ / พันเข่าด้วย|lại tập hả / dán gối vô','錄一段來看 / 現在|찍어서 보내 봐 / 지금|send a clip / now|動画送って / 今すぐ|envoie une vidéo / là maintenant|mandami un video / subito|錄段嚟睇 / 即刻|อัดมาดูหน่อย / เดี๋ยวนี้|quay gửi coi / liền'],
+study:['有念就好 / 沒念也不要跟我說|했으면 됐어 / 안 했으면 말하지 마|if you studied, great / if not, I don\'t wanna know|やったならよし / やってないなら言わないで|si t\'as bossé tant mieux / sinon je veux pas savoir|se hai studiato bene / se no non dirmelo|有溫就好 / 冇溫唔好話我知|อ่านแล้วก็ดี / ถ้ายังไม่ต้องบอก|học rồi thì tốt / chưa thì đừng nói','完蛋 我也還沒|망했다 나도 아직|we\'re so cooked, same|終わった、こっちもまだ|on est foutus, moi non plus|siamo spacciati, neanch\'io|死火 我都未|จบเห่ เราก็ยัง|toang, tao cũng chưa'],
+miss:['你少來 / …什麼時候回來|웃기고 있네 / …언제 와|yeah yeah / …when are you coming home|またまた / …いつ帰ってくるの|mais oui c\'est ça / …tu rentres quand|seh seh / …quando torni|少嚟啦 / …幾時返嚟|เว่อร์ / …กลับเมื่อไหร่|xạo quá / …chừng nào về','我也是啦 但我不會承認|나도 그래 근데 인정은 안 함|same but I\'ll deny it|私もだけど認めない|moi aussi mais je l\'avouerai jamais|anche tu a me, ma non lo ammetterò mai|我都係 但我唔會認|เหมือนกันแต่ไม่ยอมรับหรอก|cũng vậy mà không thừa nhận đâu'],
+etc:['喔是喔 / 然後呢|아 그래? / 그래서?|oh really / and then?|へえそうなんだ / それで？|ah ouais ? / et après ?|ah sì? / e poi?|係咩 / 跟住呢|อ๋อเหรอ / แล้วไงต่อ|vậy hả / rồi sao','你今天話很多欸 / 不錯 繼續|오늘 말 많네? / 좋아 계속해|chatty today huh / I like it, go on|今日よくしゃべるじゃん / いいよ続けて|t\'as la tchatche aujourd\'hui / continue|oggi hai la parlantina / vai avanti|今日好多嘢講喎 / 幾好 繼續|วันนี้พูดเยอะนะ / ดี ต่อเลย|nay nói nhiều ghê / hay, tiếp đi','等等我看一下 / 喔喔喔懂了|잠깐만 / 아아아 이해했다|wait lemme reread / OHHH ok got it|ちょっと待って / あー！なるほどね|attends je relis / AH ok j\'ai compris|aspetta rileggo / AH ok capito|等我睇睇 / 哦哦哦明喇|เดี๋ยวอ่านก่อน / อ๋ออออเข้าใจละ|khoan đọc lại / à à à hiểu rồi','真的假的啦|헐 진짜?|no way fr?|えっマジ？|nan ?? sérieux ?|ma dai, davvero?|真㗎？|จริงดิ|thiệt hả trời'],
+baby:['你又拿我手機喔😂|또 내 폰 만졌구나ㅋㅋㅋ|did the baby get my phone again 😂|またスマホいじったでしょ😂|c\'est encore bébé qu\'a mon tel 😂|ha preso di nuovo il mio telefono 😂|你又攞我部電話呀😂|เอามือถือไปเล่นอีกแล้ว😂|lại nghịch điện thoại rồi 😂','等等這是誰打的 / 截圖了 這是人生第一則訊息|잠깐 이거 누가 친 거야 / 캡처했다 인생 첫 문자|wait who typed this / screenshotting, first text EVER|待って誰が打ったの / 人生初LINE、スクショした|attends c\'est qui qui a tapé ça / je screene, premier message de sa vie|aspetta chi l\'ha scritto / screenshot, primo messaggio della vita|等陣邊個打㗎 / cap低 人生第一個訊息|เดี๋ยว ใครพิมพ์เนี่ย / แคปไว้ ข้อความแรกในชีวิต|khoan ai gõ vậy / chụp lại, tin nhắn đầu đời']
+};
+/* 常出現的場合：多幾種說法，避免每年都一樣 */
+const T8V=`
+m_gift=路過看到這件 / 腦袋裡就是你的臉 / 然後手就自己刷卡了|지나가다 봤는데 / 딱 네 얼굴이 떠올라서 / 손이 알아서 카드 긁음|walked past this / saw your face in it / my card swiped itself|通りかかったら / あなたの顔が浮かんで / 気づいたら買ってた|je passais devant / j'ai vu ta tête dedans / ma carte est partie toute seule|ci sono passata davanti / ho pensato subito a te / la carta ha fatto tutto da sola
+m_gift=有包裹 / 不是我的 / 是你的 快拆 我要看你表情|택배 왔다 / 내 거 아님 / 네 거야 빨리 뜯어 표정 좀 보게|package came / not mine / it's yours, open it, I want to see your face|荷物届いた / 私のじゃない / あなたの。早く開けて、顔見たい|y a un colis / c'est pas pour moi / c'est le tien, ouvre, je veux voir ta tête|è arrivato un pacco / non è mio / è tuo, aprilo, voglio vedere la faccia
+m_gift=這件打折 / 打完折還是很貴 / 但我已經剪標了 不能退|이거 세일했거든 / 세일해도 비쌌는데 / 택 이미 잘랐어 환불 불가|this was on sale / still expensive / already cut the tag so no returns|これセールだったの / それでも高かったけど / タグ切ったから返品不可ね|c'était en solde / c'était quand même cher / j'ai coupé l'étiquette, trop tard|era in saldo / era caro lo stesso / ho già tolto l'etichetta, niente resi
+m_gift=你衣櫃第二格 / 對 就是那個不認識的袋子 / 不用謝|옷장 두 번째 칸 / 어 그 처음 보는 쇼핑백 / 고맙단 말은 됐고|second shelf in your closet / yes the bag you don't recognize / you're welcome|クローゼットの2段目 / 見覚えない袋あるでしょ / お礼はいいよ|deuxième étagère de ton armoire / oui, le sac que tu connais pas / de rien|secondo ripiano dell'armadio / sì, il sacchetto che non riconosci / prego eh
+m_gift=尺寸我用猜的 / 太大就捲起來 / 太小就…不要長大|사이즈는 찍었어 / 크면 접어 입고 / 작으면… 크지 마|guessed your size / too big, roll it up / too small… stop growing|サイズは勘 / 大きかったら折って / 小さかったら…もう育たないで|j'ai deviné la taille / trop grand, tu retrousses / trop petit… arrête de grandir|la taglia l'ho indovinata / se è grande fai il risvolto / se è piccola… smettila di crescere
+m_bday=等等 今天幾號 / 啊！！！ / 騙你的啦蛋糕早就訂了 生日快樂|잠깐 오늘 며칠이지 / 헉!!! / 뻥이고 케이크 벌써 주문했지 생일 축하해|wait what's the date / OH NO / kidding, cake's been ordered for a week. happy birthday|待って今日何日？ / あっ！！！ / うそうそ、ケーキ予約済み。おめでとう|attends on est le combien / OH NON / je rigole, le gâteau est commandé. joyeux anniv|aspetta che giorno è / OH NO / scherzo, la torta è già ordinata. auguri
+m_bday=你出生那天下大雨 / 我每年都講一次 / 你就再聽一次啦 生日快樂|너 태어난 날 비 엄청 왔거든 / 매년 하는 얘기지만 / 또 들어 생일 축하한다|it was pouring the day you were born / I tell this every year / you'll hear it again. happy birthday|生まれた日は大雨だったの / 毎年言ってるけど / 今年も聞いて。おめでとう|il pleuvait des cordes le jour de ta naissance / je le raconte chaque année / tu vas l'entendre encore. joyeux anniv|il giorno della tua nascita diluviava / lo racconto ogni anno / lo senti anche stavolta. auguri
+m_bday=🎂🎂🎂🎂 / 蠟燭快插不下了 / 許願不要許我不要唸你 不會實現|🎂🎂🎂🎂 / 초 꽂을 자리가 없다 / 잔소리 그만하게 해 달라는 소원은 안 이뤄져|🎂🎂🎂🎂 / running out of room for candles / don't wish for me to stop nagging, won't happen|🎂🎂🎂🎂 / ろうそく刺すとこなくなってきた / 小言なくなりますようには叶わないよ|🎂🎂🎂🎂 / y a plus de place pour les bougies / souhaite pas que j'arrête de râler, ça marchera pas|🎂🎂🎂🎂 / non c'è più posto per le candeline / non desiderare che smetta di brontolare, tanto non funziona
+m_bday=壽星起床 / 早餐是蛋糕 / 只有今天可以|생일자 기상 / 아침은 케이크다 / 오늘만이야|birthday kid, wake up / cake for breakfast / today ONLY|主役、起きて / 朝ごはんはケーキ / 今日だけね|debout la star du jour / gâteau au petit déj / aujourd'hui SEULEMENT|sveglia, è il tuo giorno / torta a colazione / SOLO oggi
+m_bday=剛剛翻到你小時候的照片 / 怎麼一轉眼 / …沒事 洋蔥 生日快樂|방금 너 어릴 때 사진 봤는데 / 언제 이렇게 / …아냐 양파 썰어서 그래 생일 축하해|just found your baby photos / when did you get this big / …I'm fine it's onions. happy birthday|さっき小さい頃の写真出てきて / いつの間にこんなに / …玉ねぎのせい。おめでとう|je viens de retrouver tes photos bébé / ça a filé à une vitesse / …c'est les oignons. joyeux anniv|ho ritrovato le tue foto da bebè / ma quando è successo / …sono le cipolle. auguri
+m_bday=欸壽星 / 今天碗不用洗 / 明天要洗兩倍|야 생일자 / 오늘 설거지 면제 / 내일 두 배로 해|hey birthday kid / no dishes today / double tomorrow|誕生日の人 / 今日は皿洗い免除 / 明日は倍ね|eh la star / pas de vaisselle aujourd'hui / demain c'est double|ehi, chi compie gli anni / oggi niente piatti / domani doppi
+m_good=我把成績單貼冰箱了 / 旁邊那張繳費單先不要看 / 很棒啦|성적표 냉장고에 붙였다 / 옆에 고지서는 보지 말고 / 잘했어|your report card is on the fridge / ignore the bill next to it / proud of you|成績表、冷蔵庫に貼った / 隣の請求書は見ないで / えらい|ton bulletin est sur le frigo / regarde pas la facture à côté / bravo|la pagella è sul frigo / ignora la bolletta accanto / grande
+m_good=等一下 / 這是你的嗎 名字有沒有寫錯 / 哈哈哈哈好啦厲害|잠깐만 / 이거 네 거 맞아? 이름 잘못 쓴 거 아니고? / ㅋㅋㅋ 그래 대단하다|hold on / is this yours? did they mix up the names / lmao ok I'm impressed|ちょっと待って / これ本当にあなたの？名前間違ってない？ / 笑、すごいじゃん|attends / c'est bien le tien ? ils se sont pas trompés de nom ? / mdr ok chapeau|aspetta / è tua? non hanno sbagliato nome? / ahahah ok complimenti
+m_good=我剛剛「不小心」跟全部親戚說了 / 他們說要包紅包 / 你先不用謝我|방금 '실수로' 친척들한테 다 말함 / 용돈 준대 / 고맙단 말은 나중에|I "accidentally" told the whole family / they're sending money / you can thank me later|「うっかり」親戚全員に言っちゃった / お小遣いくれるって / お礼は後でいいよ|j'ai « sans faire exprès » prévenu toute la famille / ils vont t'envoyer un billet / me remercie pas|l'ho "per sbaglio" detto a tutti i parenti / ti mandano qualcosa / mi ringrazi dopo
+m_ok=普普通通 / 跟我以前差不多 / …好啦我比較差 不要跟別人說|그냥저냥이네 / 나 때랑 비슷해 / …솔직히 내가 더 못했어 비밀이다|pretty average / same as me at your age / …ok I was worse, don't tell anyone|ふつうだね / 私の頃と同じくらい / …ほんとは私のほうが悪かった、内緒|moyen quoi / comme moi à ton âge / …bon moi c'était pire, garde ça pour toi|nella media / come me alla tua età / …vabbè io peggio, non dirlo a nessuno
+m_ok=有進步 / 有一科沒進步 / 你知道是哪一科 我也知道|올랐네 / 하나 빼고 / 뭔지 너도 알고 나도 알지|you improved / except in one / you know which. I know which.|上がってる / 一つ以外は / どれかわかってるよね|ça progresse / sauf dans une matière / tu sais laquelle. je sais laquelle.|meglio di prima / tranne in una materia / lo sai qual è, lo so anch'io
+m_ok=可以啦 / 晚餐照常有肉 / 下次再好一點就有甜點|괜찮아 / 저녁 고기는 그대로 / 다음에 더 잘하면 디저트 추가|it's fine / dinner is still on / do better next time and there's dessert|まあいいでしょう / 夕飯の肉はそのまま / 次もっと良ければデザートつける|ça passe / ce soir y a quand même des frites / la prochaine fois, dessert en plus|va bene dai / la cena resta confermata / la prossima volta aggiungo il dolce
+m_bad=我先去倒杯水 / 我冷靜一下 / …不行我還是要問 這個是怎麼考的|물 좀 마시고 올게 / 진정 좀 하고 / …아니 이건 어떻게 하면 나오는 점수야|gonna get some water / calming down / …no I have to ask, HOW|ちょっと水飲んでくる / 落ち着くから / …いややっぱ聞く、どうしたらこうなるの|je vais boire un verre d'eau / je me calme / …non mais quand même, COMMENT t'as fait|vado a bere un bicchier d'acqua / mi calmo / …no scusa, ma COME hai fatto
+m_bad=手機 / 交出來 / 不要裝沒看到 你剛剛已讀了|폰 / 내놔 / 못 본 척하지 마 방금 읽었잖아|phone / hand it over / don't pretend you didn't see this, it says read|スマホ / 出しなさい / 見てないふりしない、既読ついたよ|le téléphone / tu me le donnes / fais pas semblant, y a marqué « vu »|il telefono / qua / non fare finta, c'è scritto visualizzato
+m_bad=好 我們來談談 / 我沒有生氣 / 我這個不是生氣的語氣 這個才是|자 얘기 좀 하자 / 화난 거 아니야 / 이게 화난 말투가 아니고 이제부터가 화난 말투야|ok let's talk / I'm not mad / this isn't my mad voice. THIS is.|はい、話そうか / 怒ってないよ / これは怒ってる声じゃない、ここからが怒ってる声|bon, on va parler / je suis pas en colère / ça c'est pas ma voix en colère. ÇA oui.|ok, parliamone / non mi arrabbio / questo non è il tono arrabbiato. QUESTO lo è.
+`;
+T8N.push(['蛤 / 你講啥 / 我耳空重聽 閣講一遍','蛤 / 你說什麼 / 我耳朵不好 再說一次'],['路裡細膩 / 莫佇咧耍手機仔 / 有咧聽無','路上小心 / 不要邊走邊滑手機 / 有沒有在聽'],['我煮一鼎滷肉 / 芳甲 / 你無轉來我就食了矣','我煮了一鍋滷肉 / 超香 / 你不回來我就吃光囉'],['這禮拜敢會轉來 / 我先問 / 較好買菜','這禮拜會回來嗎 / 我先問 / 比較好買菜'],['早 / 食早頓未 / 莫空腹啉咖啡','早 / 吃早餐沒 / 不要空腹喝咖啡'],['透早就落雨 / 衫攏無法度曝 / 氣死','一大早就下雨 / 衣服都不能曬 / 氣死'],['你彼領衫 / 是破去矣是無 / 流行？按呢喔','你那件衣服 / 是破掉了是不是 / 流行？這樣喔'],['手機仔按怎用 / 頂擺你有教 / 我袂記得矣 閣教一擺','手機怎麼用 / 上次你有教 / 我忘記了 再教一次']);
+/* ================= 第九部：韓國業界、論壇、全球社群的真人語氣 ================= */
+Object.assign(K,{
+scout:['ko','저기요 잠깐만요! / 저 이상한 사람 아니고요 / 엔터 캐스팅 쪽이에요 명함 드릴게요 부모님이랑 같이 연락 주세요','那個 不好意思等一下！ / 我不是奇怪的人喔 / 我是娛樂公司選角的 名片給你 跟爸媽一起聯絡我'],
+j_pass:['ko','오… / 눈빛 좋네요 / 다음 거 하죠 보호자분께 연락드릴게요','喔… / 眼神不錯欸 / 往下一關吧 我們會聯絡你家長'],
+j_fail:['ko','음… / 끼는 있는데 기본기가 아직이에요 / 연습하고 다시 와요 진짜로','嗯… / 有那個料 但基本功還不行 / 練好再來 我說真的'],
+mg_night:['ko','자니 / 자면 안 되는데 / 내일 5시 숍 7시 촬영 얼른 자','睡了嗎 / 其實應該要睡了 / 明天五點妝髮七點拍攝 快去睡'],
+mg_eval:['ko','이번 주 금요일 월평인 거 알지? / 춤 하나 노래 하나 / 준비 안 한 거 다 티 난다','這禮拜五月評知道齁？ / 一支舞一首歌 / 沒準備我看得出來'],
+mg_good:['ko','야야 너 이번에 상위권 / 대표님이 웃으셨어 / 그 양반 웃는 거 3년 만에 봄','欸欸你這次排很前面 / 代表笑了 / 我三年沒看過他笑'],
+mg_bad:['ko','이번 건 좀 그랬다 / 너도 알지 / 다음 달에 보자 밥은 먹고','這次有點不行 / 你自己也知道吧 / 下個月再看 飯還是要吃'],
+mg_school:['ko','너 오늘 학교 안 갔지 / 담임쌤한테 전화 왔다 / 출석 빵꾸 나면 내가 혼나','你今天沒去學校吧 / 導師打給我了 / 你缺課被罵的是我'],
+mg_song:['ko','네 데모 들었는데 / 후렴 뭐냐 미쳤네 / 저작권협회 등록하러 가자','你的 demo 我聽了 / 副歌是怎樣 太扯了吧 / 走 去登記著作權'],
+tm1:['ja','ねえ2番のとこさ / 一人だとこわいから / 一緒にやって🙏','欸第二段那邊 / 我一個人會怕 / 陪我練啦🙏'],
+tm2:['th','ซื้อนมมาเผื่อ / อยู่ในตู้เย็น / เขียนชื่อไว้แล้ว ใครกินเราฟ้อง555','幫你多買了牛奶 / 在冰箱 / 有寫名字 誰偷喝我就告狀哈哈'],
+tm3:['ko','떡볶이 먹을 사람 / 손 / 안 들면 나 혼자 2인분 먹음','要吃辣炒年糕的 / 舉手 / 沒人舉我就自己吃兩人份'],
+tm4:['en','homesick again lol / can we just put on a playlist / no talking','又想家了哈哈 / 可以放個歌單就好嗎 / 不要講話'],
+sb1:['ko','후배님!! / 이번 챌린지 같이 찍어요 / 안무 쉬워요 (거짓말)','後輩！！ / 這次挑戰一起拍啦 / 編舞很簡單（騙你的）'],
+sb2:['ko','아니 영상 조회수 봤어요?? / 덕분에 터졌다ㅋㅋㅋ / 다음에 밥 살게요','欸你有看到觀看數嗎？？ / 託你的福爆了哈哈哈 / 下次請你吃飯'],
+hb1:['ko','선배님 안녕하세요!! / 저 이번에 새로 들어왔어요 / 화장실 어디예요…?','前輩好！！ / 我是新來的 / 請問廁所在哪…？'],
+sh_open:['ko','자, 여기서부터는 전부 투표입니다 / 여러분 운명 / 시청자 손에 달렸어요','好 從這裡開始全部看投票 / 各位的命運 / 在觀眾手上'],
+sh_a:['ko','와 / 저 메모하다가 펜 놓쳤어요 / 오늘 제일 눈에 띄었어요','哇 / 我寫評語寫到筆掉了 / 今天最亮眼的就是你'],
+sh_b:['ko','잘해요 잘하는데 / 뭐랄까 기억에 안 남아 / 본인 색깔이 뭐예요?','很好 是很好啦 / 但怎麼說 記不住 / 你自己的顏色是什麼？'],
+sh_c:['ko','가사 까먹었죠 / 표정에 다 나와요 / 가서 다시 외워 와요','忘詞了齁 / 臉上都寫著 / 回去重背'],
+sh_win:['ko','마지막 한 자리 / 60초 후에… 아 이번엔 바로 할게요 / 축하합니다!!','最後一個位子 / 六十秒後…啊這次直接公布 / 恭喜！！'],
+sh_out:['ko','…여기까지네요 / 고생 진짜 많았어요 / 우리 또 봐요 꼭','…就到這裡了 / 真的辛苦了 / 一定要再見面'],
+sh_fight:['ko','솔직히 말할게 / 센터 나 하고 싶어 / 너도 하고 싶잖아','我老實說 / C 位我想站 / 你也想吧'],
+dm:['ko','안녕하세요 영상 보고 연락드려요 / 사칭 아니고 진짜 회사예요ㅎㅎ / 비공개 오디션 한번 보실래요?','你好 看到影片來聯絡你 / 不是詐騙 真的是公司啦哈哈 / 要不要來試鏡一次？'],
+deb:['ko','앉아 봐 / …데뷔조 확정됐다 / 울지 말고 아니 울어도 돼','你先坐下 / …出道組確定了 / 不要哭 算了可以哭'],
+set0:['ko','정산서 보냈는데 / 열어 보고 놀라지 마 / 이번엔 0원이야…','結算單寄給你了 / 打開不要嚇到 / 這次是零…'],
+set1:['ko','야 통장 봐 봐 / 드디어 들어갔다 / 고생했다 맛있는 거 사 먹어','欸去看戶頭 / 終於入帳了 / 辛苦了 去買好吃的'],
+arc:['ko','외국인등록증이요? / 여권 주시고 재학증명서 / 아 사진 이건 좀… 다시 찍어 오실래요','外國人登錄證嗎？ / 護照給我 還有在學證明 / 啊這張照片有點…要不要重拍'],
+cls:['ko','다음 주 조별 발표다 / 조장 누구 / 눈 피하지 마 다 보여','下禮拜分組報告 / 組長誰當 / 不要閃我眼神 我都看到了'],
+rent:['ko','학생 이거 봐 / 플라스틱은 목요일이라니까 / 라벨도 떼야 돼 라벨','同學你看這個 / 就說塑膠是禮拜四 / 標籤也要撕 標籤'],
+fire:['ko','너 지금 라이브에서 뭐라 했어 / 기사 떴어 / 폰 내려놓고 회의실로 와 빨리','你剛剛直播講了什麼 / 新聞出來了 / 手機放下 來會議室 快'],
+won:['ko','1위!!!! / 야 울지 말고 / 앙코르 해야지 마이크 들어!!','第一名！！！！ / 欸不要哭 / 要唱安可啊 麥克風拿起來！！'],
+senior:['ko','첫방이죠? 손 떨리는 거 보여요ㅋㅋ / 나도 그랬어 / 카메라 빨간 불만 봐요 그럼 돼','第一次上節目吧？看到你手在抖哈哈 / 我以前也是 / 看鏡頭紅燈就好 就這樣'],
+poach:['ko','방송 다 봤어요 / 솔직히 거기서 그렇게 쓸 애가 아닌데 / 저희랑 얘기 한번 하시죠','節目我都看了 / 說真的你不該被那樣用 / 跟我們聊聊吧'],
+memb:['ko','싸운 건 싸운 거고 / 밥은 먹어야지 / 라면 물 올렸다 나와','吵架歸吵架 / 飯還是要吃 / 泡麵水煮了 出來'],
+paps:['ko','야 너 사진 찍혔어 / 기사 지금 올라오는 중 / 일단 폰 끄고 회의실로 와','欸你被拍了 / 新聞正在上 / 手機先關 來會議室']
+});
+/* 經紀人班表 */
+MG.t=[['새벽 2시','凌晨兩點'],['새벽 3시 반','凌晨三點半'],['새벽 4시 10분','凌晨四點十分'],['새벽 5시','凌晨五點'],['아침 6시 20분','早上六點二十'],['아침 7시','早上七點'],['밤 11시','晚上十一點']];
+MG.p=[['숍 앞','妝髮店門口'],['회사 지하주차장','公司地下停車場'],['숙소 앞','宿舍門口'],['방송국 뒷문','電視台後門'],['3층 연습실','三樓練習室']];
+MG.k=[['사녹이야','是事前預錄'],['광고 찍는다 (비밀)','拍廣告（保密）'],['화보야 붓지 말고 와','拍畫報 不要水腫來'],['라디오야 말 좀 많이 해','上廣播 話多一點'],['자컨 찍어 재밌을 거야 아마','拍自製綜藝 應該會好玩 吧'],['안무 또 바뀌었대ㅋㅋ…','編舞又改了哈哈…'],['팬싸 리허설','簽售彩排'],['인터뷰야 대답 "네"만 하지 말고','訪問 不要只回「是」']];
+MG.tk=[['월평 리허설이야','月評彩排'],['보컬 하나 더 추가됐다 미안','歌唱課又多一堂 抱歉'],['프사 찍는다 머리 감고 와','拍形象照 頭髮洗一洗'],['안무쌤 오셔 오늘 기분 안 좋으심','編舞老師會來 今天心情不好'],['영어 수업 있어 도망가지 마','有英文課 不要逃'],['체력 훈련… 응 그거','體能訓練…對 就那個'],['카메라 테스트야','鏡頭測試']];
+MG.c=[['쌩얼로 와도 돼','素顏來就好'],['마스크 써 제발','口罩戴好 拜託'],['짐 하나만!! 하나!!','行李一件！！一件！！'],['다 같이 내려와 한 명씩 말고','一起下來 不要一個一個來'],['늦으면 두고 간다','遲到我就先走'],['김밥 차에 있어','紫菜飯捲在車上'],['얼른 자 인스타 그만 보고','快睡 IG 不要再滑了'],['알람 세 개 맞춰','鬧鐘設三個'],['답장해 읽은 거 알아','回我 我知道你看了']];
+/* 論壇留言：Theqoo／Pann */
+CM.pos=[['아니 잘하네?? 뭐야','欸很強欸？？怎樣'],['ㄹㅇ 눈빛 돌았음','真的 眼神殺瘋了'],['직캠 세 번 돌려 봄… 나 왜 이래','直拍看三遍…我怎麼了'],['헐 레전드 갱신','天啊又刷新傳說'],['팬 아닌데 왜 저장하고 있지','不是粉絲 但我怎麼在存圖'],['연습 얼마나 한 거야 독하다 독해','到底練多久 太狠了'],['오늘 본 거 중에 제일 도파민','今天看到最爽的'],['이 글 핫게 가자','這篇頂上熱門'],['얘 뜬다 나 분명 말했다','這孩子會紅 我先講了'],['표정 연기 뭐임 배우 해도 되겠는데','表情是怎樣 去演戲都可以'],['아 입덕 부정기 끝남','好了我入坑否認期結束'],['미쳤다 진짜 개좋아','瘋了 真的超讚'],['실력으로 패네','直接用實力輾過去'],['존버는 승리한다','撐到最後的贏']];
+CM.neg=[['난 잘 모르겠는데','我是看不太出來啦'],['언플 냄새 나는데','有業配新聞的味道'],['또야? 지겹다','又來？膩了'],['팬들만 모여 있네 여기','這裡全是粉絲吧'],['기대했는데 그냥 그럼','本來有期待 結果還好'],['이게 핫게 갈 일임?','這有必要上熱門？'],['회사가 일을 못함 얘 잘못은 아님','公司不會做事 不是他的錯'],['라이브 더 보고 판단할게','現場多看幾次我再說'],['띄워 주기 그만 좀','不要再硬捧了'],['응 안 봐','喔 不看'],['코디 월급 반납해','造型師薪水還回來'],['솔직히 직전 게 나았음','老實說上次比較好']];
+CM.neu=[['팝콘 가져옴🍿','我帶爆米花來了🍿'],['중립 기어 박는다','我先打空檔'],['출처는?','來源勒？'],['3줄 요약 좀','三行懶人包 謝謝'],['댓글이 본문보다 재밌네ㅋㅋㅋㅋ','留言比內文好笑哈哈哈'],['나만 이제 알았어?','只有我現在才知道？'],['다들 할 일 없냐 나도 없음','大家都沒事做嗎 我也沒有'],['캡처만 보고 화내지 말고 풀영상 봐','不要看截圖就氣 去看完整版'],['그래서 결론이 뭔데','所以結論是什麼'],['어 나 이거 꿈에서 봄','欸這我夢過'],['일단 저장','先存再說'],['내 최애나 컴백시켜 줘','拜託讓我本命先回歸']];
+CM.grd=[['선 넘는 댓글 신고 누름','越線的留言我檢舉了'],['본인이 볼 수도 있어 적당히 해','本人可能會看到 適可而止'],['카더라로 사람 잡지 마','不要拿謠言搞人'],['궁예질 그만','不要再通靈了'],['근거 없으면 글 내려','沒證據就刪文'],['pdf 땄다 수고','我存 PDF 了 辛苦囉'],['편집 티 나는데 다 속네','剪成這樣大家也信喔'],['얘한테 왜 그래 진짜','幹嘛這樣對人家 真的'],['화나면 산책하고 와','氣的話出去散個步再來']];
+CM.tail=[['',''],['',''],['',''],[' ㅋㅋㅋㅋ','，哈哈哈哈'],[' ㄹㅇ','，真的'],[' ㅠㅠㅠ','，嗚嗚嗚'],[' ㅇㅈ?','，同意嗎？'],[' 아님 말고','，不是就算了'],[' ㄷㄷ','，抖']];
+const TTN={
+road:['pos',['{n} {s} 출근길 봄? 사복 미쳤는데','看到 {n}《{s}》上班路了嗎？私服殺瘋'],['오늘 {s} 출근길 {n}만 보임 나만 그래?','今天《{s}》上班路我只看得到 {n}，只有我嗎？'],['{n} 저 옷 어디 거임 급함','{n} 那件哪裡的 急'],['{n} 출근길 = 내 추구미','{n} 上班路＝我的理想型穿搭']],
+road1:['pos',['{n} 사복 센스 뭐임 스타일리스트 짤려도 되겠어','{n} 私服品味是怎樣 造型師可以下班了'],['{n} 옷 정보 아는 사람 제발ㅠㅠ','知道 {n} 衣服資訊的人拜託嗚嗚'],['{n} 따라 입었다가 엄마가 어디 가냐고 물어봄','照 {n} 穿結果我媽問我要去哪'],['신발 하나로 저 분위기 난다고? {n}이니까 되는 거야','靠一雙鞋有那個氛圍？因為是 {n} 才行']],
+road1b:['neg',['{n} 오늘 코디 나만 별로야?','{n} 今天穿搭只有我覺得不行嗎？'],['{n} 코디 불 끄고 입은 거 아님?ㅋㅋㅋ','{n} 是關燈換衣服嗎哈哈哈'],['{n} 옷 지금 의견 갈리는 중 투표 ㄱ','{n} 的衣服現在兩派吵起來 來投票']],
+roadb:['neg',['{n} {s} 출근길 코디 누구 작품이냐','{n}《{s}》上班路那套是誰的傑作'],['{n} 오늘 늦잠 잔 거 티 난다ㅋㅋㅋ','看得出來 {n} 今天睡過頭哈哈哈'],['{n} 저번이 레전드라 비교됨','{n} 上次太神 被比下去了']],
+chal:['pos',['{n}×{g} 챌린지 떴다 달려','{n}×{g} 挑戰出了 衝'],['아니 {n}이랑 {g} 이 조합 누가 생각했냐 상 줘','{n} 跟 {g} 這個組合誰想的 頒獎給他'],['{n} {g} 챌린지 무한 재생 중 살려 줘','{n} {g} 挑戰無限重播中 救我'],['이 챌린지 {n} 표정이 다 했다 ㄹㅇ','這支全靠 {n} 的表情 真的']],
+encg:['pos',['{n} 앙코르 들어 봐 이게 라이브라고??','去聽 {n} 的安可 這叫現場？？'],['{u} 반주만 깔고 부름 미친 거 아냐','{u} 只放伴奏唱 是不是瘋了'],['{n} 울면서도 음정이 안 흔들리네 사람이냐','{n} 邊哭音準還不晃 是人嗎']],
+encb:['neg',['{u} 앙코르… 다들 말 아끼는 중','{u} 的安可…大家都不太敢講'],['{n} 오늘 목 나갔나? 걱정 반 의심 반','{n} 今天喉嚨怎麼了？一半擔心一半懷疑'],['앙코르는 숨차니까 봐주자 vs 그래도 이건 좀','安可會喘放過他 vs 但這也太那個']],
+award:['pos',['{u} {s} 무대 편곡 누구야 절 받아','{u}《{s}》編曲是誰 受我一拜'],['{s} 레카 {n} 실화냐','《{s}》紅毯的 {n} 是真的嗎'],['올해 연말 무대 원탑 {u} 반박 안 받음','今年年末舞台第一就 {u} 不接受反駁']],
+isac:['pos',['아육대 {n} 짤 하나로 일주일 버틴다ㅋㅋㅋ','偶運會 {n} 一張圖夠我笑一禮拜'],['{n} {w} 자세 왜 진심이냐 국대인 줄','{n} {w}姿勢幹嘛這麼認真 以為國手'],['아육대 보다가 {n} 입덕한 사람 손','看偶運會入坑 {n} 的舉手']],
+ball:['pos',['{n} 시구 봤냐 연습 몇 번 한 거야ㅋㅋ','看了 {n} 開球沒 到底練幾次哈哈'],['시구 한 번으로 실검 간 {n}','開個球就上熱搜的 {n}'],['야구 보러 갔다가 {n} 보고 옴 이득','去看球結果看到 {n} 賺到']],
+sas:['grd',['{n} 숙소 앞 가지 마 제발 상식적으로','不要去 {n} 宿舍門口 拜託有點常識'],['공항에서 {u} 밀지 마 다친다고','機場不要推 {u} 會受傷欸'],['사생은 팬 아님 그냥 범죄임','私生不是粉絲 就是犯罪']],
+disp:['neu',['D사 {n} 한강 사진 봄? 그냥 걷던데','看到 D 社拍 {n} 漢江沒？就只是在走路'],['{n} 편의점 간 게 기사냐ㅋㅋㅋ 나도 어제 감','{n} 去便利商店也能上新聞哈哈 我昨天也去'],['{n} 소속사 입장문 떴다 3줄 요약 부탁','{n} 公司聲明出來了 求三行懶人包']],
+lux:['pos',['{n} {b} 앰버서더?? 올 게 왔다','{n} 當 {b} 大使？？該來的來了'],['{b} 쇼장 앞 {n} 걸어 나오는 거 봐 영화야','{b} 秀場外 {n} 走出來那段 是電影吧'],['{b} 일 잘하네 {n} 데려간 거 보면','{b} 很會欸 知道要找 {n}']],
+ad:['pos',['{u} {b} 광고 떴다 지갑 어디 뒀지','{u} 的 {b} 廣告出了 我錢包放哪'],['{b} 매장 {n} 등신대랑 사진 찍고 옴 나만 이래?','去跟 {b} 店裡 {n} 立牌合照 只有我嗎']],
+old:['pos',['{n} 어릴 때 키즈모델이었어?? 볼살 봐ㅠㅠ','{n} 小時候是童模？？那個臉頰肉嗚嗚'],['{n} 과거 화보랑 지금이랑 웃는 거 똑같음 소름','{n} 以前型錄跟現在笑起來一樣 起雞皮'],['우리 집에 {n} 나온 카탈로그 있다 가보다','我家有 {n} 的型錄 傳家寶']],
+bday:['pos',['{n} 생카에 본인 왔다 갔대 나 5분 차이로 놓침','聽說 {n} 本人有去生咖 我差五分鐘'],['성수 {n} 생카 줄 실화냐 컵홀더는 받았다','聖水 {n} 生咖的隊伍是真的嗎 杯套有拿到'],['{n} 생카 디저트 맛집이네 덕질하러 갔다가 먹방함','{n} 生咖甜點超好吃 去追星變吃播']],
+rev:['pos',['{u} 역조공 구성 봐 나보다 잘 먹네','看 {u} 逆應援的內容 我都沒吃這麼好'],['{n} 손편지 받은 사람 자랑 좀 해 봐','有收到 {n} 手寫信的出來炫耀一下'],['{u} 커피차 메뉴 12개 실화?','{u} 咖啡車十二種品項 真的假的']],
+rift:['neg',['{u} 요즘 좀 어색하지 않아? 나만 느껴?','{u} 最近是不是有點尷尬 只有我嗎？'],['{u} 직캠 조회수 차이 보면 말 나올 만함','看 {u} 直拍觀看數差距 會被講也正常']],
+rum:['neg',['{n} 카더라 도는 거 뭐임 아는 사람','{n} 那個傳聞是什麼 有人知道嗎'],['{n} 얘기 단톡에서 들었는데 출처가 친구의 친구래ㅋㅋ','群組在傳 {n} 的事 來源是朋友的朋友哈哈'],['이번 센터 {n} 회사픽 맞지?','這次 C 位 {n} 是公司硬推的吧？']],
+def:['grd',['{n} 루머 글쓴이 삭튀함 역시나','造 {n} 謠的刪文跑了 果然'],['나 {n}이랑 같은 학교였는데 그런 일 없었음 끝','我跟 {n} 同校 沒那種事 結案'],['{n} 고소 공지 떴다 pdf 총공 ㄱㄱ','{n} 提告公告出了 截圖全交出去 衝']],
+home:['pos',['{n} 고향 콘 다녀옴 눈 부어서 눈 안 떠짐','去了 {n} 家鄉場 眼睛腫到張不開'],['{c} 콘 {n} 부모님 우시는 거 보고 나도 움','{c} 場看到 {n} 爸媽在哭 我也跟著哭']],
+tour:['pos',['{u} 투어 셋리 이거 실화? 수록곡을 다 준다고?','{u} 巡演歌單是真的嗎 收錄曲都給？'],['{c} 콘 3층 시야 공유 (점처럼 보임 주의)','{c} 場三樓視野分享（注意：看起來是一個點）']],
+wall:['neu',['{g} 입덕하려는데 뭐부터 봐야 돼 영업 좀','想入坑 {g} 要從哪開始 來推坑我'],['{g} 콘 티켓팅 성공한 사람? 나는 이선좌 6번','{g} 演唱會有搶到的嗎 我被「座位已選」六次'],['학원에서 {g} 안무 배우다가 무릎이랑 이별함','在教室學 {g} 編舞 跟膝蓋分手了'],['{c} 여행 가는데 꼭 먹어야 되는 거 하나만','要去 {c} 玩 只說一樣必吃的'],['{b} 신상 실물 본 사람 솔직 후기 좀','看過 {b} 新品實物的 求真心話'],['비 오는데 노래 추천 좀 우울한 거 말고','下雨了推歌 不要太憂鬱的'],['지하철에서 최애 노래 나와서 혼자 웃음 옆 사람 미안','捷運上放到本命的歌自己笑出來 旁邊的抱歉'],['편의점 신상 디저트 먹어 봄? 사지 마 내가 다 살 거야','超商新甜點吃了沒 不要買 我要全買'],['{c}에서 {b} 가방 샀다 통장은 안녕','在 {c} 買了 {b} 包 存款再見'],['챌린지 중에 제일 어려운 거 투표하자 난 목 꺾는 거','最難的挑戰來投票 我選折脖子那個'],['시험기간에 덕질하는 사람 여기 붙어라','考試週還在追星的這邊集合'],['나 오늘 회사에서 최애 얘기하다 부장님이 같은 팬인 거 앎ㅋㅋㅋ','今天在公司聊本命 結果發現部長也是粉絲哈哈哈']]
+};
+Object.assign(TT,TTN);
+FORUM_ME.train=['Pann','{c} 연습생 {n} 데뷔조 들어가냐 마냐','{c} 練習生 {n} 到底進不進出道組',[['춤은 이미 됐어 회사 뭐 해','舞早就夠了 公司在幹嘛'],['보컬 조금만 더 하면 될 듯 존버한다','歌唱再一點就行 我等'],['언플 시작됐네ㅋㅋ','媒體操作開始了哈哈'],['조용히 응원 중 (조용히)','默默應援中（默默）']]];
+FORUM_ME.lux=['Pann','{n} 명품 입은 거 말 나오네','{n} 穿精品被講話了',[['가족이 사 줬다잖아 부럽다 끝','就說家人買的 羨慕 結束'],['연습생이면 좀… 아니다 내 옷이나 사자','練習生就…算了我先買自己的衣服'],['남의 옷에 관심 많네 심심해?','對別人衣服這麼有興趣 很閒？']]];
+Object.assign(FORUM2,{
+show:['Theqoo','{n} 직캠 조회수 봤냐 미쳤다 지금','看到 {n} 直拍觀看數沒 現在瘋了',[['표정 뭐임 나 홀림','表情怎樣 我被迷走'],['제작진아 분량 좀 줘 제발','製作組拜託給鏡頭'],['해외표 몰리는 소리 들린다','我聽到海外票湧進來的聲音']]],
+devil:['Pann','{n} 어제 방송 태도 어떻게 봄?','{n} 昨天節目那個態度你們怎麼看？',[['편집점 보이는데 다들 낚이네','剪接點那麼明顯 大家都上鉤'],['말투가 원래 저런가 보지','可能講話本來就這樣'],['미방분 까 줘 지금 당장','把未播片段放出來 立刻']]],
+royal:['Pann','{n} 분량 뭐냐 프로그램 제목 바꿔라','{n} 鏡頭也太多 節目改名吧',[['피디가 팬인가ㅋㅋㅋ','導播是粉絲吧哈哈哈'],['잘하니까 나오지','強才會有鏡頭啊'],['우리 애 3초 나옴 울고 싶다','我家的三秒 想哭']]],
+out:['Theqoo','{n} 탈락 실화냐 나 안 받아들임','{n} 被淘汰是真的嗎 我不接受',[['원석 놓쳤다 후회해라','放走璞玉 後悔吧'],['다른 데서 데뷔해 줘 제발','拜託去別的地方出道'],['나 오늘 저녁 안 넘어가','我今天晚餐吃不下']]],
+deb:['Theqoo','신인 {g} 데뷔 무대 봤어? 뭐야 얘네','看了新人 {g} 出道舞台沒 他們是怎樣',[['라이브 되네?? 신인 맞음?','現場可以欸？？是新人嗎'],['두 번 들으니까 좋다 세 번 들으니까 미쳤다','聽兩次不錯 聽三次瘋了'],['{n} 누구야 나 지금 검색 중','{n} 是誰 我正在查']]],
+cb:['Theqoo','{g} 타이틀 vs 수록곡 싸우자','{g} 主打 vs 收錄曲 來吵架',[['후렴 하루 종일 머리에서 안 나감','副歌一整天在腦子裡出不去'],['3번 트랙이 진짜임 믿어 봐','第三首才是真的 信我'],['회사가 타이틀 고르는 거 금지시켜','禁止公司選主打']]],
+air:['Theqoo','{n} 오늘 공항 뭐임 화보인 줄','{n} 今天機場是怎樣 以為在拍畫報',[['꾸안꾸 교과서','隨興穿搭教科書'],['나 비행기 탈 때 = 난민','我搭飛機＝逃難'],['캐리어 정보도 부탁','行李箱資訊也麻煩']]],
+airb:['Pann','{n} 공항 코디 이거 본인 옷이지?','{n} 機場這套是自己的衣服吧？',[['색깔이 회의를 안 한 듯','顏色之間好像沒開過會'],['본인 옷이면 귀엽지 냅둬','自己的衣服就很可愛 隨他啦'],['공항에서 뭘 바래ㅋㅋ','機場是要求什麼啦哈哈']]],
+fire:['Pann','{n} 라이브에서 한 말 이거 괜찮은 거임?','{n} 直播講的那句 這樣OK嗎？',[['몰라서 그런 듯 한 번은 봐주자','應該是不懂 放過一次'],['회사 교육 안 하고 뭐 했냐','公司都沒教喔 在幹嘛'],['팝콘 각','爆米花準備'],['사과하면 끝 오케이?','道歉就結束 OK？']]],
+calm:['Theqoo','{n} 대처 깔끔하네 인정','{n} 處理得很乾淨 認證',[['바로 인정한 거 좋다 어른들보다 낫네','馬上承認很好 比大人還強'],['한국어 는 거 봐ㅠㅠ 기특해','韓文進步成這樣嗚嗚 好乖'],['자 다음 떡밥','好 下一題']]]
+});
+/* 穿搭與舞蹈留言 */
+Object.assign(FAN,{
+style:[['ko','아 코디 뭐야 나 지금 옷장 다 버림','這穿搭是怎樣 我現在把衣櫃全丟了'],['en','the SHOES?? drop the link rn 😭','那雙鞋？？連結現在給我😭'],['ja','え、待って、全身かわいい、無理','欸等等 全身都好看 我不行了'],['zh','這套我截圖截到手機沒電','這套我截圖截到手機沒電'],['fr','mais le FIT ?? j\'ai plus de mots','這套穿搭？？我沒話說了'],['ko','색 조합 미쳤네 ㄹㅇ 교과서','配色瘋了 真的是教科書'],['en','ok I need this entire closet','好 我需要這整個衣櫃'],['th','แม่ ชุดนี้คือปังมาก ขอพิกัด','媽呀這套太讚 求座標'],['it','raga ma il LOOK?? io piango','大家看這造型？？我哭了']],
+dance:[['ko','박자 쪼개는 거 봐 미쳤나 봐ㅋㅋㅋ','看他切拍 瘋了吧哈哈哈'],['en','those last 8 counts did something to my brain chemistry','最後那八拍改變了我的大腦'],['ja','キレえぐい、15回見た（控えめに言って）','俐落到可怕 看了15遍（保守估計）'],['th','เต้นคมจนบาดจอ555','舞俐落到割破螢幕哈哈'],['zh','不是 這是真人跳的嗎','不是 這是真人跳的嗎'],['fr','ses genoux vont bien ?? les miens non','他膝蓋還好嗎？？我的不好'],['ko','무릎 보험 들어 줘라 회사야','公司快幫他膝蓋保險'],['en','bro has no bones fr','真的沒有骨頭欸']],
+meh:[['ko','음… 바지랑 신발이 싸우고 있는데','嗯…褲子跟鞋子在吵架'],['en','I love you but who let you leave the house like that lol','我愛你 但誰讓你這樣出門的啦'],['ja','靴だけ別の人の選んだ？笑','只有鞋子是別人選的嗎？笑'],['zh','我是粉絲所以我要說實話 今天不行','我是粉絲所以我要說實話 今天不行'],['fr','j\'t\'adore mais là non mdr','我超愛你 但這套不行哈哈'],['ko','팬이라서 말하는 건데 오늘은 좀…','因為是粉絲才說 今天有點…']]
+});
+/* 全球社群 */
+Object.assign(SP,{
+x:[['en','WHO gave {n} permission to look like that. I just want to talk','是誰允許 {n} 長那樣的 我只是想聊聊'],['en','{n} said two words and I forgot my own name','{n} 講兩個字 我忘記自己叫什麼'],['es','no puedo con {n} JAJAJA necesito agua','我受不了 {n} 了哈哈哈 我需要水'],['pt','brasil às 4 da manhã vendo {u} e trabalhando às 7 kkkkk socorro','巴西凌晨四點看 {u} 七點上班哈哈哈救命'],['ja','{n}のビジュが天才すぎて会社早退した（してない）','{n} 顏值太天才 我早退了（沒有）'],['id','{u} KAPAN KE JAKARTA woyyy udah nabung nih wkwk','{u} 什麼時候來雅加達啦！！錢都存好了哈哈'],['th','{n} วันนี้คือจะฆ่ากันใช่มั้ย กรี๊ดดด','{n} 今天是想要我的命嗎 啊啊啊'],['fr','{n} a respiré et j\'ai crié dans le métro désolée','{n} 呼吸了一下 我在地鐵尖叫 抱歉'],['ko','{n} 실트 떴다 다들 일 접고 달려','{n} 上即時趨勢了 大家工作放下 衝'],['tl','GISING may post si {n} huhu ang ganda','快起來 {n} 發文了嗚嗚 好美'],['de','hab {u} meiner Oma gezeigt. sie hat jetzt einen Bias','我給我奶奶看 {u} 她現在有本命了'],['it','{n} mi ha rovinato la giornata (in senso buono) aiuto','{n} 毀了我的一天（好的那種）救命'],['ar','{n} وش هالصوت؟؟ ههههه خلاص انتهيت','{n} 這是什麼聲音？？哈哈我完了'],['ru','зашла на минутку из-за {n}. прошло шесть часов','因為 {n} 進來看一分鐘 過了六小時']],
+pv:[['ko','{n} 프리뷰 두 장 (손 떨려서 흔들림 주의) 재업 금지','{n} 預覽兩張（手抖注意）禁止轉傳'],['ko','오늘 {n} 프리뷰… 고화질은 주말에 나 좀 자고','今天 {n} 預覽…高畫質週末給 先讓我睡'],['ko','비 맞고 건진 {n} 한 장 카메라야 미안','淋雨換來的 {n} 一張 相機對不起'],['ko','{n} 공항 프리뷰 / 거리 지켰어요 여러분도 제발','{n} 機場預覽 / 有保持距離 大家也拜託'],['ko','{n} 앙코르 웃는 거 봐 줘 나 혼자 보기 아까움','{n} 安可這個笑 我一個人看太可惜']],
+th:[['zh','所以 {n} 現在是怎樣 帥成這樣不用報備嗎','所以 {n} 現在是怎樣 好看成這樣不用報備嗎'],['zh','我同事問我為什麼一直笑 我說沒事 其實是 {u} 的直拍','我同事問我為什麼一直笑 我說沒事 其實是 {u} 的直拍'],['zh','{n} 那件 {i} 我找到了 然後我看到價格 然後我關掉了','{n} 那件 {i} 我找到了 然後我看到價格 然後我關掉了'],['zh','我媽：你又在看那個誰喔 / 我媽五分鐘後：欸這個誰 叫什麼名字','我媽：你又在看那個誰喔 / 我媽五分鐘後：欸這個誰 叫什麼名字'],['zh','搶 {u} 的票 我前面還有三萬人 我不如現在開始走路過去','搶 {u} 的票 我前面還有三萬人 我不如現在開始走路過去'],['zh','不是粉絲 但 {n} 那段我看了十七次 這樣算嗎','不是粉絲 但 {n} 那段我看了十七次 這樣算嗎'],['zh','笑死 {n} 直播念錯字自己笑了三分鐘 我也笑了三分鐘','笑死 {n} 直播念錯字自己笑了三分鐘 我也笑了三分鐘']],
+xhs:[['zh','家人们扒到了!! {n}同款{i} 平替在P3','家人們扒到了！！{n} 同款 {i} 平價替代在第三張'],['zh','按{n}这套穿去上班 同事问我是不是要辞职','照 {n} 這套穿去上班 同事問我是不是要離職'],['zh','谁懂啊 {n}这个配色我衣柜里居然全有','誰懂啊 {n} 這個配色我衣櫃裡居然全有'],['zh','{b}专柜姐姐：又是来找{n}那件的吧 我：……对','{b} 專櫃姐姐：又是來找 {n} 那件的吧 我：……對'],['zh','{n}这套 看第一眼：还行 看第十眼：下单了','{n} 這套 看第一眼：還行 看第十眼：下單了'],['zh','在首尔打卡{u}应援咖啡厅 差点走断腿 路线放这了','在首爾打卡 {u} 應援咖啡廳 差點走斷腿 路線放這了']],
+wb:[['zh','#{n}直拍# 救命 这个眼神是可以免费看的吗','#{n}直拍# 救命 這個眼神是可以免費看的嗎'],['zh','#{u}新歌# 脑子：副歌副歌副歌副歌 我：在开会','#{u}新歌# 腦子：副歌副歌副歌副歌 我：在開會'],['zh','#{n}上班路# 蹲一个{i}链接 在线等 挺急的','#{n}上班路# 蹲一個 {i} 連結 線上等 滿急的'],['zh','姐妹们超话签到了没 没签的自觉点','姊妹們超話簽到了沒 沒簽的自覺點'],['zh','纯路人 {n}这场是真的可以 我说完了','純路人 {n} 這場是真的可以 我說完了'],['zh','{n}今天营业了吗 没有 好的 我继续躺着','{n} 今天營業了嗎 沒有 好的 我繼續躺著']],
+tt:[['en','pov: you said "just one try" at the {u} chorus. it\'s 3am','情境：你說「試一次就好」{u} 的副歌 現在凌晨三點'],['es','intenté el paso de {n} y me lesioné la dignidad jajaja','試了 {n} 的動作 傷到的是尊嚴哈哈'],['id','satu kelas joget {u} terus gurunya ikutan wkwkwk','全班跳 {u} 結果老師也加入哈哈哈'],['ja','{n}の振り、30秒で息切れした部活勢です','跳 {n} 的舞 三十秒就喘的社團仔'],['ko','{u} 챌린지 할머니가 나보다 잘함ㅋㅋㅋㅋ','{u} 挑戰 奶奶跳得比我好哈哈哈'],['vi','nhảy theo {n} mà con mèo nó phán xét mình luôn','跟著 {n} 跳 被貓用眼神審判'],['pt','minha vó pediu {u} de novo. DE NOVO. kkkkk','我奶奶又要放 {u} 又要 哈哈哈'],['fr','moi après 4 secondes de la choré de {n} : allongée par terre mdr','跳 {n} 的舞四秒後的我：躺在地上']],
+dc:[['en','new ppl pls read the rules / yes all of them / yes I can tell','新來的請看規則 / 對 全部 / 對 我看得出來'],['en','streaming party at 9 / bring snacks / bring tissues','九點一起刷 / 帶零食 / 帶衛生紙'],['fr','qqn a traduit le live ? / je comprends 1 mot sur 10 mdr','有人翻直播嗎 / 十個字我懂一個哈哈'],['es','hago pulseras para el concierto / quién quiere / ya hice 40 ayuda','我在做演唱會手環 / 誰要 / 已經做了40條救命'],['de','voice ist offen / wir spielen / schlecht / aber wir spielen','語音開了 / 在玩遊戲 / 玩很爛 / 但有在玩'],['ja','誕生日広告の投票今日まで！！ / 寝る前に！！','生日廣告投票到今天！！ / 睡前投！！'],['id','fanart baru udah aku upload / jangan diketawain ya wkwk','新同人圖上傳了 / 不准笑喔哈哈'],['tl','sino gising pa / di ako makatulog kakaisip kay {n}','誰還醒著 / 一直想 {n} 睡不著'],['ko','자막팀 사람 구함 / 월급: 뿌듯함','徵字幕組 / 薪水：成就感'],['it','ma solo io ho pianto alla fine del live? / ditemi di no','直播最後只有我哭嗎 / 跟我說不是']]
+});
+/* 其他語言自動加上的笑聲與語氣 */
+const LOL={es:'jajaja',pt:'kkkkk',de:'haha',ru:'ахахах',id:'wkwkwk',ms:'hahaha',ar:'ههههه',hi:'हाहाहा',tl:'hahaha',nl:'haha',tr:'hahaha',pl:'hahaha',uk:'ахаха',sv:'haha',el:'χαχαχα',fa:'خخخخ',ur:'ہاہاہا',bn:'হাহাহা',ta:'ஹாஹா',my:'ဟားဟား',mn:'хаха',nan:'哈哈哈',hak:'哈哈哈',yue:'哈哈哈',th:'555',vi:'haha',zh:'哈哈哈',ko:'ㅋㅋㅋ',en:'lol',ja:'笑',fr:'mdr',it:'ahah'};
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)],cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -931,9 +1265,9 @@ function mask(z,p,seed){ /* 回傳 [{t:文字,m:是否遮罩}] */
   return w;
 }
 const maskHTML=(z,p,seed)=>mask(z,p,seed).map(x=>x.m?'<span class="mk">□□</span>':esc(x.t)).join('');
-function ln(l,o,z){const x={id:S.nid++,l,o,z};if(FK!=null){x.k=FK;FK=null}return x}
+function ln(l,o,z){const x={id:S.nid++,l,o:brk(o),z:brk(z)};if(FK!=null){x.k=FK;FK=null}return x}
 function sub(s,v){return s.replace(/\{(\w)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m)}
-function say(key,l,v){ /* 台詞庫 → 該 NPC 的母語 */
+function sayOld(key,l,v){ /* 台詞庫 → 該 NPC 的母語 */
   if(K[key]){const k=K[key];return ln(k[0],sub(k[1],v),sub(k[2],v))}
   if(L4M[l])return miniLine(l,[miniZ[key]??5]);const a=P[key];let o=tx(a,l);if(!o){l='en';o=tx(a,'en')}if(l==='zh'&&S.loc.c==='CN')o=simp(o);return ln(l,o,a[0]);
 }
@@ -943,19 +1277,19 @@ function lineH(x){
   else if(p>=85)t=`<div class="zh"><em>${LG[x.l]} ${Math.floor(p)}，自動雙語</em>${esc(x.z)}</div>`;
   else if(x.r)t=`<div class="zh"><em>${LG[x.l]}熟練度 ${Math.floor(p)}，${p<=25?'只聽懂零星幾個字':p<=65?'大致聽得懂':'完整翻譯'}</em>${maskHTML(x.z,p,x.id)}</div>`;
   else t=`<button class="tr" data-a="tr:${x.id}">🌐 翻譯（${LG[x.l]}）</button>`;
-  return`<div class="ln" id="l${x.id}"><div class="o" dir="auto" lang="${x.l==='zh'?'zh-Hant':x.l==='yue'?'zh-HK':x.l}">${esc(x.o)}</div>${t}</div>`;
+  return`<div class="ln" id="l${x.id}"><div class="o" dir="auto" lang="${x.l==='zh'?'zh-Hant':x.l==='yue'?'zh-HK':x.l}">${x.o.includes('\n')?x.o.split('\n').map(q=>`<span class="bl">${esc(q)}</span>`).join(''):esc(x.o)}</div>${t}</div>`;
 }
 const bub=(who,x)=>`<div class="say"><div class="nm">${esc(x.k!=null&&S.kin[x.k]?kinName(x.k):who)}</div>${lineH(x)}</div>`;
 
 /* ---------- 數值 ---------- */
-const EN={st:'體力',me:'心理',ch:'魅力',da:'舞蹈',vo:'歌唱',ac:'演技',ra:'Rap',stu:'課業',co:'創作',fr:'人緣',par:'父母支持',fan:'粉絲',mo:'資金',lk:'韓文',le:'英文',lj:'日文',ll:'當地語言',abs:'缺席'};
+const EN={st:'體力',me:'心理',ch:'魅力',da:'舞蹈',vo:'歌唱',ac:'演技',ex:'表情管理',ra:'Rap',stu:'課業',co:'創作',fr:'人緣',par:'父母支持',fan:'粉絲',mo:'資金',lk:'韓文',le:'英文',lj:'日文',ll:'當地語言',abs:'缺席'};
 function eff(e){
   const out=[];
-  for(const k in e){let v=e[k];if(k==='ag'){S.kidAg=1;continue}if(SC)v=scV(k,v);if(v>0){const q=k==='stu'?perk('stu'):'da vo ra ac co'.split(' ').includes(k)?Math.max(perk('art'),k==='da'?perk('da'):0):k[0]==='l'&&k.length===2?perk('lang'):0;if(q)v*=q}else if(k==='me'&&perk('cool'))v*=.9;
+  for(const k in e){let v=e[k];if(k==='ag'){S.kidAg=1;continue}if(SC)v=scV(k,v);if(v>0){const q=k==='stu'?perk('stu'):'da vo ra ac co ex'.split(' ').includes(k)?Math.max(perk('art'),k==='da'?perk('da'):0):k[0]==='l'&&k.length===2?perk('lang'):0;if(q)v*=q}else if(k==='me'&&perk('cool'))v*=.9;
     if(k[0]==='l'&&k.length===2){const L={k:'ko',e:'en',j:'ja',l:C().l}[k[1]];if(L===S.p.mo)continue;if(has('lang')&&v>0)v*=1.5;const b=S.lang[L]||0;S.lang[L]=cl(b+v*(1-b/125));out.push([LG[L],S.lang[L]-b]);continue}
     if(k==='abs'){if(S.sch.st==='in'){S.sch.abs=cl(S.sch.abs+v);out.push(['出勤率',-v])}continue}
     if(k==='mo'||k==='fan'){if(k==='fan'&&v>0&&S.fan>2e4)v/=1+S.fan/2.5e5;if(k==='mo'&&v>0&&age()<1)v=v;const b=S[k];S[k]=Math.max(0,Math.round(b+v));if(S[k]!==b)out.push([EN[k],S[k]-b,k]);continue}
-    if(v>0){if(k==='da'&&has('rhythm')||k==='vo'&&has('voice')||k==='stu'&&has('brain'))v*=1.4;if(k==='co'&&has('ear'))v*=1.6;if('da vo ac co ch ra'.split(' ').includes(k))v*=Math.pow(Math.max(0,1-S[k]/110),1.45)}
+    if(v>0){if(k==='da'&&has('rhythm')||k==='vo'&&has('voice')||k==='stu'&&has('brain'))v*=1.4;if(k==='co'&&has('ear'))v*=1.6;if('da vo ac co ch ra ex'.split(' ').includes(k))v*=Math.pow(Math.max(0,1-S[k]/110),1.45)}
     if(k==='me'&&v<0&&has('calm'))v*=.5;
     const b=S[k];S[k]=cl(b+v);if(Math.abs(S[k]-b)>=.004)out.push([EN[k],S[k]-b]);
   }if(AGG)for(const[a,v,k]of out){const q=AGG[a]=AGG[a]||{v:0,k};q.v+=v}return out;
@@ -965,7 +1299,7 @@ function log(ttl,txt,fx,who,l){if(QUIET)return;S.log.unshift({t:S.t,d:S.d,ttl,tx
 
 /* ---------- 訊息 ---------- */
 const CO={mom:['媽媽','👩'],dad:['爸爸','👨'],agent:['童模經紀人','📸'],teach:['導師','👩‍🏫'],friend:['朋友','🎒'],mg:['韓國經紀人','🗂️'],mate:['練習生隊友','🩰'],sun:['前輩偶像','🌟'],hoo:['練習生後輩','🌱']};
-function msg(w,key,v){
+function msgOld(w,key,v){
   let l=w==='mom'||w==='dad'?famL():C().l,x;
   if(w==='mom'||w==='dad')x=mix(key,l,v,isHome());
   else if(w==='mg'&&K[key]){for(let n=0;n<8;n++){const c=fresh(MG.c,'mc');x=ln('ko',sub(K[key][1],v)+' '+c[0],sub(K[key][2],v)+c[1]);if(!S.said.includes(hsh(x.o)))break}}
@@ -1027,7 +1361,7 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);
   dress();startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
@@ -1145,7 +1479,7 @@ function acts(){
     A('dance','🕺','舞蹈教室',payer());A('vocal','🎤','歌唱教室',payer());A('street','🪩','自主練習','免費，進步較慢');A('lang','🗣️','學外語','選一種語言');
     if(isSch())A('skip','🚪','請假去練習','進步多，出勤下降');
     if(a>=12)A('song','🎹','作詞作曲編曲',S.kom?'KOMCA 已登記':'創作');
-    if(a>=10)A('rap','🎧','Rap 與 Hip-hop','Rap、律動');A('act','🎭','表演練習','演技、魅力');if(a>=11)A('cam','🎥','鏡頭訓練','魅力、演技');A('hang','🍜','和朋友出去','心理、人緣');
+    if(a>=10)A('rap','🎧','Rap 與 Hip-hop','Rap、律動');A('act','🎭','表演練習','演技、魅力');if(a>=11)A('cam','🎥','鏡頭訓練','表情管理、魅力');A('hang','🍜','和朋友出去','心理、人緣');
     if(a>=11&&!S.co_)A('aud','🏢','公司徵選','HYBE、SM、JYP、YG 與中小型');
     if(S.vis&&!S.vis.arc)A('arc','🪪','辦外國人登錄證','入境 90 天內要辦');
     if(S.co_&&!S.deb&&a>=15&&S.showN<2)A('pitch','📺','爭取選秀出演','向公司毛遂自薦',S.once.pitch);
@@ -1185,7 +1519,7 @@ function act0(id,arg,free){
   case'skip':e={da:f(4.2),vo:f(2.5),st:-10,abs:11,par:-3};ttl='請假去練習';txt='教室裡空著一個座位，練習室裡多了一個人。';break;
   case'song0':e={co:f(4.6),st:-5};ttl='寫歌編曲';txt='你刪掉了整段主歌，只留下四個音。';
     if(S.kom){S.songs++;txt+=` 完成第 ${S.songs} 首登記作品。`}else if(S.co>=42&&S.co_){S.kom=1;S.songs=1;msg('mg','mg_song');txt+=' 公司協助你完成 KOMCA 著作權登記，之後每季會有版權費。'}break;
-  case'act':e={ac:f(4.6),ch:1,st:-6};ttl='表演練習';txt='你對著鏡子把同一句話說成五種心情。';break;
+  case'act':e={ac:f(4.6),ex:1.4,ch:1,st:-6};ttl='表演練習';txt='你對著鏡子把同一句話說成五種心情。';break;
   case'hang':e={me:9,fr:5,mo:-15000,st:-2};ttl='和朋友出去';txt='你們拍了一堆糊掉的照片，每一張都捨不得刪。';who='朋友';x=say('f_snack',loc);break;
   case'home':e={par:5,me:6,st:3};ttl='陪家人';txt=pick(['你幫忙洗碗，家人說起他們年輕時的夢想。','全家擠在沙發上看電影，沒有人看到結局。']);break;
   case'rest':e={st:26,me:5};ttl='好好休息';txt='你關掉鬧鐘，睡到陽光照到腳邊。';break;
@@ -1195,7 +1529,7 @@ function act0(id,arg,free){
     if(s>=44){const pay=Math.round(R(90,220)*(1+S.fan/20000)*(y?1:1.5))*1000;S.amb[b]=S.t+4;if(y)S.kidN++;msg('agent','k_job');log(b+(y?' 童裝拍攝':' 型錄拍攝'),`你成為新一季的型錄模特兒。一年內在商店可每季免費領一件 ${b} 公關贈禮。`,eff({mo:pay,ch:.8,fan:RI(40,160),st:-9,abs:.6}),'攝影師',say('k_photo',loc));S.lastBrand=b;addForum(FORUM_ME.kid,{b,n:nm()})}
     else{msg('agent','k_fail');log('試鏡沒有選上',`${b} 選了其他人。提高魅力和穿搭分數會更有機會。`,eff({me:-2,ac:.6,st:-5}))}return after()}
   case'rap':e={ra:f(4.3),da:.5,st:-7};ttl='Rap 與 Hip-hop';txt='你把同一段節奏拆成三種斷句，選了最像自己的那一種。';break;
-  case'cam':e={ch:f(3.6),ac:1.4,st:-6};ttl='鏡頭訓練';txt='老師把螢幕轉過來，讓你看自己眨眼的時機。';break;
+  case'cam':e={ex:f(4.4),ch:f(2.6),ac:1,st:-6};ttl='鏡頭訓練';txt='老師把螢幕轉過來，讓你看自己眨眼的時機。';break;
   default:return MORE[id]?moreGo(id,free):extra(id,arg)}
   S.ap--;const fx=eff(e);if(S.tmpfx){fx.push(S.tmpfx);S.tmpfx=null}log(free?`「${free}」`:ttl,(free?ttl+'。':'')+txt,fx,who,x);closeD();after();
 }
@@ -1208,9 +1542,7 @@ function studio(id){
 const FR=[[/翹課|請假|逃課|蹺課/,'skip'],[/檢定考?|檢定/,'gedp'],[/韓文|韓語|한국어/,'lang','ko'],[/英文|英語/,'lang','en'],[/日文|日語/,'lang','ja'],[/寫歌|作曲|作詞|編曲|鋼琴|吉他/,'song'],[/徵選|試鏡|海選|audition/i,'aud'],[/回歸|打歌/,'cb'],[/直播/,'live'],[/簽售|簽名會/,'sign'],[/巡演|巡迴/,'gig'],[/選秀|生存戰/,'pitch'],[/rap|饒舌|嘻哈/i,'rap'],[/鏡頭|表情管理/,'cam'],[/童模|拍照|模特|型錄/,'model'],[/跳舞|舞蹈|練舞|街舞|dance/i,'dance'],[/唱|聲樂|發聲/,'vocal'],[/念書|讀書|唸書|功課|作業|複習|考試/,'study'],[/演戲|表演|台詞|戲劇/,'act'],[/朋友|同學|出去玩|逛夜市/,'hang'],[/爸|媽|家人|奶奶|爺爺|阿嬤|阿公|外婆|外公|弟|妹|哥|姊/,'home'],[/睡|休息|放鬆|躺/,'rest'],[/練習/,'street']];
 function free(){
   const t=U.free.trim().replace(/\s+/g,' ');if(!t)return toast('先寫下你想做的事');
-  if(/自殺|想死|去死|自殘|自傷|割腕|輕生|不想活|結束生命|了結/.test(t)){U.free='';render();return dlg(`<h2>先暫停一下遊戲</h2><p style="margin:10px 0">遊戲不會演出這個內容。如果這句話也有一點是你現在的感受，你值得被好好聽見。你現在安全嗎？可以的話，先找一個你信任的人陪你，或直接打電話給專業的人聊聊。</p><p>台灣：1925 安心專線、1995 生命線<br>韓國：109<br>日本：0120-279-338<br>香港：18111<br>美國、加拿大：988<br>其他地區：findahelpline.com<br>有立即危險時，請撥打當地緊急電話。</p><button class="btn pri" data-a="close">回到遊戲</button>`)}
-  if(/絕食|催吐|斷食|瀉藥|不吃飯|節食|減肥/.test(t)){U.free='';log('老師攔住了你','老師說，跳得久的人都是好好吃飯、好好睡覺的人。這個計畫沒有執行。如果你自己也正為飲食或身材感到痛苦，請和信任的大人或醫師聊聊。');return after()}
-  if(/性愛|做愛|上床|裸|情色|毒品|吸毒|殺人|放火/.test(t)){return toast('這個內容不會在遊戲裡發生，換一個想做的事吧')}
+  if(guard(t)){U.free='';return}
   const r=FR.find(x=>x[0].test(t)),av=acts().map(x=>x.id);
   if(S.need.length)return toast('先處理上方的重要決定');if(S.ap<1)return toast('今天的行動用完了');
   if(/買|逛街|購物/.test(t)){U.free='';return openS('shop')}if(/穿搭|換衣服|衣櫃/.test(t)){U.free='';return openS('ward')}
@@ -1219,7 +1551,7 @@ function free(){
 }
 
 /* ---------- 社群 ---------- */
-const fan=k=>{if(k==='warm')return compose('fan',Math.random()<.5?pick(LI):pick(LFULL));const f=fresh(FAN[k],'f'+k),c=pick(G.fan.c),i=LI.indexOf(f[0]),e=/[.!?。！？]$/.test(f[1])?'':f[0]==='th'?' ':'zh yue ja'.includes(f[0])?'。':'. ';return ln(f[0],f[1]+e+(e===''&&!(f[0] in JN)?' ':'')+c[i],f[2]+(/[。！？]$/.test(f[2])?'':'。')+c[0])};
+const fan=k=>{if(k==='warm')return compose('fan',Math.random()<.86?pick(W9):pick(LFULL));const f=fresh(FAN[k],'f'+k);return ln(...f)};
 function selfie(){
   if(S.selfie>=1)return toast('這個月已經發過穿搭了');S.selfie++;const o=ootd(),g=Math.round((o.score*(1+S.ch/45)*(age()<7?.4:1)+S.fan*.012)*(o.style==='y'?1.25:1));
   const fx=eff({fan:g,ch:.5});S.posts.unshift({t:S.t,d:S.d,k:'fit',fit:{...S.fit},o,like:Math.round(g*R(4,7)+S.fan*.2),fx,cm:[fan(o.score>=58?'style':'meh'),fan(o.score>=58?'style':'warm'),fan('warm')]});S.posts.length=Math.min(S.posts.length,20);
@@ -1302,10 +1634,8 @@ function schedH(){
   <div class="sec"><h3>人生紀錄</h3></div>${logH()||'<p class="dm sm">你的故事會寫在這裡。</p>'}`;
 }
 function kakaoH(){
-  if(U.chat){const w=U.chat,m=S.chat[w]||[],last=[...m].reverse().find(x=>x.x);
-    return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><button class="icb" data-a="chat:" aria-label="返回">‹</button><h2>${coOf(w)[0]}</h2></div>${m.map(x=>x.sys?`<p class="sm dm" style="text-align:center;margin:10px 20px">${esc(x.sys)}</p>`:`${bub(coOf(w)[0],x.x)}<p class="dm" style="font-size:12px;margin-left:4px">${lab(x)}</p>${x.rp?`<p style="text-align:right;margin:8px 0"><span style="background:var(--ac);color:var(--on);border-radius:14px 4px 14px 14px;padding:7px 12px;display:inline-block">${esc(x.rp)}</span></p>`:''}`).join('')}
-    ${last&&!last.rp&&last===m.filter(x=>x.x).pop()?`<div class="g3" style="margin-top:14px">${[['乖巧回覆','ok'],['撒嬌一下','cute'],['晚點再回','late']].map(r=>`<button class="btn" data-a="rep:${r[1]}">${r[0]}</button>`).join('')}</div>`:''}`}
-  return`${age()<7?'<p class="dm sm" style="margin-bottom:6px">你還沒有手機，這是家人手機裡的對話。</p>':''}${S.ord.filter(w=>appOf(w)===U.app).map(w=>{const m=(S.chat[w]||[]).filter(x=>x.x).pop();return`<button class="row" data-a="chat:${w}"><span class="av">${coOf(w)[1]}</span><div><b>${coOf(w)[0]}</b><p>${esc(m?m.x.o:'')}</p></div>${S.un[w]?`<span class="unr">${S.un[w]}</span>`:''}</button>`}).join('')||'<p class="dm">這個 App 還沒有訊息。過完這一季會更新。</p>'}`;
+  if(U.chat)return chatV(U.chat);
+  return`${age()<7?'<p class="dm sm" style="margin-bottom:6px">你還沒有手機，這是家人手機裡的對話。</p>':''}${S.ord.filter(w=>appOf(w)===U.app).map(w=>{const m=(S.chat[w]||[]).filter(x=>x.x||x.me).pop();return`<button class="row" data-a="chat:${w}"><span class="av">${coOf(w)[1]}</span><div><b>${coOf(w)[0]}</b><p>${esc(m?m.me?'你：'+m.me:m.x.o.split('\n').pop():'')}</p></div>${S.un[w]?`<span class="unr">${S.un[w]}</span>`:''}</button>`}).join('')||'<p class="dm">這個 App 還沒有訊息。過完這一季會更新。</p>'}`;
 }
 function forumH(){
   return`<div class="pn"><h3 style="margin-bottom:6px">即時熱搜</h3><div class="hot">${hotL()}</div></div><p class="dm sm" style="margin:0 2px 10px">討論串與留言皆為遊戲虛構，與真實團體無關。</p>
@@ -1315,9 +1645,9 @@ function render(){
   U.reg={};const app=$('#app');if(!S){document.body.dataset.tab='s';const y=$('#main .scroll')?.scrollTop||0;$('#top').innerHTML='';$('#nav').hidden=true;$('#nav').style.display='none';$('#top').style.display='none';$('#main').innerHTML=formH();fitT();draft();$('#main .scroll').scrollTop=y;return}
   $('#top').style.display='';$('#nav').style.display='';document.body.dataset.tab=U.tab;$('#app').style.setProperty('--ac',U.tab==='a'&&AP[U.app]?AP[U.app][2]:'');if(U.tab!=='a')$('#app').style.removeProperty('--ac');const mt=$('.more')?.scrollTop||0;$('#top').innerHTML=topH();if($('.more'))$('.more').scrollTop=mt;
   const nf=S.forum.filter(x=>x.me&&!x.op).length,la=AP[S.last]&&!lockOf(S.last)?S.last:'kakao',un=Object.keys(AP).filter(a=>!lockOf(a)&&AP[a][3]!=='sys').reduce((n,a)=>n+unOf(a),0);
-  $('#nav').innerHTML=[['s','📅','行程',0],['h','📱','App 主畫面',un],['a',AP[la][1],AP[la][0],unOf(la)],['f','🔥','論壇',nf]].map(([k,i,n,b])=>`<button class="${U.tab===k?'on':''}" data-a="${k==='a'?'app:'+la:'tab:'+k}" ${U.tab===k?'aria-current="page"':''}><i>${i}</i>${n}${b?`<span class="bdg">${b>99?'99+':b}</span>`:''}</button>`).join('');
+  $('#nav').innerHTML=[['s','📅','行程',0],['h','📱','主畫面',un],['a',AP[la][1],AP[la][0],unOf(la)],['p','📊','能力',0],['f','🔥','論壇',nf]].map(([k,i,n,b])=>`<button class="${U.tab===k?'on':''}" data-a="${k==='a'?'app:'+la:'tab:'+k}" ${U.tab===k?'aria-current="page"':''}><i>${i}</i>${n}${b?`<span class="bdg">${b>99?'99+':b}</span>`:''}</button>`).join('');
   const key=U.tab+(U.app||'')+(U.chat||''),y=U.key===key?$('#main .scroll')?.scrollTop||0:0;U.key=key;
-  $('#main').innerHTML=`<div class="scroll">${{s:schedH,h:homeH,a:appH,f:forumH}[U.tab]()}</div>`;fitT();const sc=$('#main .scroll');sc.scrollTop=U.tab==='a'&&U.chat&&y===0?1e6:y;
+  $('#main').innerHTML=`<div class="scroll">${{s:schedH,h:homeH,a:appH,f:forumH,p:statH}[U.tab]()}</div>`;fitT();const sc=$('#main .scroll');sc.scrollTop=U.tab==='a'&&U.chat&&y===0?1e6:y;
   sheetR();if(U.showEnd){U.showEnd=0;endD()}
 }
 function sheetR(){const s=$('#sheet');if(!U.sheet){s.className='';s.innerHTML='';return}const y=s.className&&U.sk===U.sheet?$('#sheet .scroll')?.scrollTop||0:0;U.sk=U.sheet;s.className='on';s.innerHTML=`<div class="sh"><h2>${{shop:'逛街購物',ward:'我的衣櫃',aud:'公司徵選'}[U.sheet]}</h2>${U.sheet==='aud'?'<span hidden></span>':''}<button class="icb" data-a="open:${U.sheet==='shop'?'ward':'shop'}" aria-label="${U.sheet==='shop'?'衣櫃':'逛街'}">${U.sheet==='shop'?'👗':'🛍️'}</button><button class="icb" data-a="shut" aria-label="關閉">✕</button></div><div class="scroll">${U.sheet==='shop'?shopH():U.sheet==='aud'?audH():wardH()}</div>`;$('#sheet .scroll').scrollTop=y}
@@ -1330,7 +1660,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -1430,7 +1760,7 @@ function extra(id,arg){
   else if(id==='ask'){const v=Math.round({poor:150000,ok:900000,rich:9e6}[S.p.w]*S.par/70);log('向家人求助','家人沒有多問，只說記得吃飯。',eff({mo:v,me:4}),'家人',say('m_eat',famL()))}
   else if(id==='cb'){
     const c=CB[+arg],own=c[1]==='co';owe('mv',{big:0,mid:22e6,small:14e6}[T]);S.cbT=S.t;
-    const pop=S[c[1]]*.42+S.ch*.16+S.ac*.06+lg(S.fan)*8+(S.sp-50)*.12+{big:11,mid:4,small:-4}[T]+R(-9,9),m=RI(0,5),song=songName();addForum(FORUM2.cb,{g:S.deb.g});hot(S.deb.g+' 컴백',S.deb.g+' 回歸');
+    const pop=S[c[1]]*.42+S.ch*.13+S.ex*.06+S.ac*.03+lg(S.fan)*8+(S.sp-50)*.12+{big:11,mid:4,small:-4}[T]+R(-9,9),m=RI(0,5),song=songName();addForum(FORUM2.cb,{g:S.deb.g});hot(S.deb.g+' 컴백',S.deb.g+' 回歸');
     log(`${S.deb.g} 回歸《${song}》`,`${c[0]}概念，MV 拍了兩天一夜。${S.sp>=65?'團魂讓刀群舞整齊到像同一個人。':S.sp<40?'分組練習時，大家的話很少。':''}`,eff({st:-8,ch:1}));ask('wk0',{pop,m,own,song,c:c[0],k:c[1]})}
   else if(id==='live'){log('開了一場直播','你關掉大燈，只留一盞小檯燈，和大家聊了四十分鐘。',eff({fan:400+S.fan*R(.004,.014),me:2,lk:1.5,st:-5}));crisis('直播')}
   else if(id==='sign'){const x=fan('warm'),txt=`${dF(dOf())} 簽售：${pick(['有人帶了你第一支影片的截圖來。','第七位粉絲緊張到把自己的名字寫錯。','一位粉絲問你最近睡得好不好，你愣了一下才回答。','有人送你一張手畫的小卡，背面寫滿了字。'])}`;S.sign.unshift({txt,x});S.sign.length=Math.min(S.sign.length,8);S.rev+=S.fan*25;log('簽售會',txt,eff({fan:300+S.fan*.006,me:5,fr:2,st:-8,lk:1}),'粉絲',x);crisis('簽售會')}
@@ -1554,7 +1884,7 @@ function fresh(pool,key){ /* 最近用過的六成不再出現 */
 }
 const hsh=s=>{let h=7;for(const c of s)h=(Math.imul(h,31)+c.codePointAt(0))|0;return h};
 const JN={zh:'',yue:'',ja:''},GP=k=>({mate:3,friend:3,fan:0,fam:0}[k]);
-function compose(who,l,opt={}){ /* 開頭＋內容＋結尾，已說過的整句不再出現 */
+function composeOld(who,l,opt={}){ /* 開頭＋內容＋結尾，已說過的整句不再出現 */
   const g=G[who];if(L4M[l])return miniTalk(l);if(!tx(g.b[0],l))l='en';const j=l in JN||l==='nan'||l==='hak'?'':' ',B=(opt.b||g.b).filter(x=>tx(x,l));let r;
   for(let n=0;n<24;n++){
     const b=fresh(B,who+(opt.k||'')+l),op=opt.home?[g.o[0],g.o[1],g.o[4]]:g.o,cl0=opt.home?[g.c[0],g.c[1],g.c[2]]:g.c;
@@ -1562,12 +1892,12 @@ function compose(who,l,opt={}){ /* 開頭＋內容＋結尾，已說過的整句
     if(l==='zh'&&S.loc.c==='CN'&&who!=='fan')o=simp(o);r=[l,o,z];const h=hsh(o);if(!S.said.includes(h)){S.said.push(h);if(S.said.length>1800)S.said.shift();break}
   }return ln(...r);
 }
-function mix(key,l,v,home){const a=say(key,l,v);l=a.l;const b=compose('fam',l,{home,b:home?HB:G.fam.b,k:home?'h':''}),j=l in JN||l==='nan'||l==='hak'?'':' ';const x=ln(l,a.o+j+b.o,a.z+b.z);if(a.k!=null)x.k=a.k;return x}
+function mixOld(key,l,v,home){const a=say(key,l,v);l=a.l;const b=compose('fam',l,{home,b:home?HB:G.fam.b,k:home?'h':''}),j=l in JN||l==='nan'||l==='hak'?'':' ';const x=ln(l,a.o+j+b.o,a.z+b.z);if(a.k!=null)x.k=a.k;return x}
 const HB=[...G.fam.h,G.fam.b[1],G.fam.b[4],G.fam.b[6],G.fam.b[11]];
 const isHome=()=>!(S.abroad||S.deb||age()>=19);
-function push(w,x){if(w==='mom'||w==='dad')w='k'+(x.k!=null?x.k:S.lk);(S.chat[w]=S.chat[w]||[]).push({t:S.t,d:S.d,x});S.chat[w]=S.chat[w].slice(-20);S.un[w]=Math.min(20,(S.un[w]||0)+1);S.ord=[w,...S.ord.filter(q=>q!==w)]}
+function push(w,x){if(w==='mom'||w==='dad')w='k'+(x.k!=null?x.k:S.lk);(S.chat[w]=S.chat[w]||[]).push({t:S.t,d:S.d,x});S.chat[w]=S.chat[w].slice(-40);S.un[w]=Math.min(20,(S.un[w]||0)+1);S.ord=[w,...S.ord.filter(q=>q!==w)]}
 function famTalk(){push(Math.random()<.65?'mom':'dad',compose('fam',famL(),isHome()?{home:1,b:HB,k:'h'}:{}))}
-function mgr(){let r;for(let n=0;n<20;n++){const a=fresh(MG.t,'mt'),b=pick(MG.p),c=fresh(S.deb?MG.k:MG.tk,S.deb?'mk':'mtk'),d=fresh(MG.c,'mc');r=[`내일 ${a[0]}까지 ${b[0]} 와. ${c[0]} ${d[0]}`,`明天${a[1]}前${b[1]}集合。${c[1]}${d[1]}`];const h=hsh(r[0]);if(!S.said.includes(h)){S.said.push(h);break}}return ln('ko',...r)}
+function mgrOld(){let r;for(let n=0;n<20;n++){const a=fresh(MG.t,'mt'),b=pick(MG.p),c=fresh(S.deb?MG.k:MG.tk,S.deb?'mk':'mtk'),d=fresh(MG.c,'mc');r=[`내일 ${a[0]}까지 ${b[0]} 와. ${c[0]} ${d[0]}`,`明天${a[1]}前${b[1]}集合。${c[1]}${d[1]}`];const h=hsh(r[0]);if(!S.said.includes(h)){S.said.push(h);break}}return ln('ko',...r)}
 const coOf=w=>{if(/^k\d$/.test(w)){const q=S.kin[+w[1]];return q?[kinName(+w[1])+(q.n?'（'+q.r+'）':''),kinIcon(q.r)]:['家人','🧑']}if(/^m\d$/.test(w)){const m=S.mb[+w[1]];return m?[m.n,PER[m.p][1]]:['前隊友','🩰']}return CO[w]||[w,'💬']};
 Object.assign(CO,{cross:['跨團合作（經紀人轉達）','🤝'],komca:['KOMCA 結算通知','🎼']});
 function hot(ko,zh){S.hot=S.hot.filter(h=>h.o!==ko);S.hot.unshift(ln('ko',ko,zh));S.hot.length=Math.min(S.hot.length,8)}
@@ -1658,7 +1988,7 @@ function chalDo(g,where){
   if(real||vw>4000)post('chal',{g});if(real)hot(`${nm()} ${g} 챌린지`,`${nm()} ${g} 跨團同框`);if(!real&&S.da>30&&Math.random()<vw/90000)invite('dm');
   if(real){log(`和 ${g} 拍 Challenge`,`${where||'錄音室走廊'}裡，兩邊的經紀人各拿一支手機。影片播放 ${vw>=1e7?Math.round(vw/1e6)/10+' 千萬':vw.toLocaleString()} 次。${S.bond[g]===3?'你們已經是固定互相應援的好友團了。':''}`,[]);if(S.bond[g]>=2&&Math.random()<.5)crossMsg(g)}
 }
-function crossMsg(g){const w=pick([['이번 주 금요일','這週五'],['사전녹화 끝나고','事前預錄結束後'],['다음 주 녹음 전에','下週錄音前'],['연말 무대 리허설 때','年末舞台彩排時']]),k=pick([['챌린지 같이 찍자고','想一起拍 Challenge'],['커피차 보내고 싶다고','想送咖啡車過來'],['신곡 응원 영상 부탁한다고','想請你們錄新歌應援影片'],['합동 무대 이야기해 보자고','想談談合作舞台']]);push('cross',ln('ko',`${g} 팀 쪽에서 ${k[0]} 연락 왔어. ${w[0]} 시간 괜찮아?`,`${g} 團隊那邊聯絡說${k[1]}。${w[1]}有空嗎？`))}
+function crossMsg(g){const w=pick([['이번 주 금요일','這週五'],['사전녹화 끝나고','事前預錄結束後'],['다음 주 녹음 전에','下週錄音前'],['연말 무대 리허설 때','年末舞台彩排時']]),k=pick([['챌린지 같이 찍자고','想一起拍 Challenge'],['커피차 보내고 싶다고','想送咖啡車過來'],['신곡 응원 영상 부탁한다고','想請你們錄新歌應援影片'],['합동 무대 이야기해 보자고','想談談合作舞台']]);push('cross',ln('ko',`${g} 쪽에서 연락 왔어 / ${k[0]} / ${w[0]} 시간 돼?`,`${g} 那邊聯絡了 / 說${k[1]} / ${w[1]}有空嗎？`))}
 QE.cross=d=>({t:`${d.where}遇到 ${d.g}`,p:'彼此的經紀人點頭打招呼，走廊剛好空著。',o:[['拍對方的新歌','漲粉較多，看舞蹈',()=>chalDo(d.g,d.where)],['邀對方拍自己的主打歌','團員一起入鏡，團魂提升',()=>{chalDo(d.g,d.where);spUp(4);allAff(2,-2)}],['鞠躬問好就好','保留體力',()=>log('走廊的問候',`你和 ${d.g} 互相鞠躬，鞠了三次才結束。`,eff({fr:2,me:2}))]]});
 
 /* ---------- 打歌週 ---------- */
@@ -1848,7 +2178,8 @@ function postH(p){
 }
 const tagsOf=f=>Object.values(f).map(i=>IT[i]).filter(i=>i&&i.p>0).map(i=>'#'+esc(i.b.replace(/\s/g,''))).filter((x,i,a)=>a.indexOf(x)===i).join(' ');
 const plist=ks=>S.posts.filter(p=>ks.includes(p.k)).map(postH).join('')||'<p class="dm sm">還沒有內容。</p>';
-function appH(){
+function appH(){const a=U.app,x=appH0();return U.chat||lockOf(a)||!OWNA[a]?x:x.replace('</p></div></div>',q=>q+ownBox(a))}
+function appH0(){
   const a=U.app,fanN=`${S.fan.toLocaleString()} 位粉絲`,kid=age()<14?'，家長代管':'';if(lockOf(a))return appHead(a,'')+`<p class="dm">${lockOf(a)}</p>`;
   if(AP[a][3]==='chat'&&a!=='dc')return(U.chat?'':appHead(a,{kakao:'韓國日常與通告單',line:'日本、台灣、泰國的親友與工作聯絡',wa:'歐美與國際親友、隊友',wechat:'華語圈親友'}[a]))+kakaoH();
   switch(a){
@@ -1952,7 +2283,7 @@ const dayKind=()=>S.t%4===0&&S.d===0&&S.t>0?'你的生日':(S.kin.some(isKb)?kin
 let SC=0,GF=1,QUIET=0,AGG=null;
 const grow=()=>(.0014+.012*Math.exp(-(S.gu||0)/200))*(age()<7?.4:1);
 const scV=(k,v)=>SC===2?v*(k==='fan'?.25:.4):k==='st'?v*(v>0?.3:.1):k==='me'?v*.08:k==='mo'?v*.35:k==='par'||k==='fr'?v*GF*4:k==='abs'?v*.03:v*GF;
-function act(id,arg,free){const o=SC,a=S.ap;SC=1;GF=grow();try{return act0(id,arg,free)}finally{SC=o;if(S&&S.ap<a)S.gu=(S.gu||0)+1}}
+function act(id,arg,free){const o=SC,a=S.ap;SC=1;GF=grow()*(QUIET?1:2.5);try{return act0(id,arg,free)}finally{SC=o;if(S&&S.ap<a)S.gu=(S.gu||0)+1}}
 function M4(f){return(...a)=>{const o=SC;SC=2;try{return f(...a)}finally{SC=o}}}
 
 /* ---------- 家人設定 ---------- */
@@ -2081,7 +2412,7 @@ function tick(auto){ /* 前進一天 */
   if(auto)runRoutine();const a0=age(),m0=mKey();
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
-  if(S.over)return;S.ap=apMax();S.od={};if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
+  if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
   if(!S.need.length)trigEv();const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
@@ -2185,7 +2516,7 @@ strol:['🌳','推車散步','心情、魅力','l',A3(0,3),{me:5,ch:.6},['你對
 nap2:['😴','睡個午覺','體力','l',A3(0,7),{st:18,me:3},['你醒來時，陽光已經換了一面牆。','你夢到一個很大的舞台，燈是牛奶色的。','你抱著毯子睡得很沉，{k}把窗簾拉了一半。']],
 draw:['🖍️','畫圖塗色','創作','p',A3(3,7),{co:4,me:4},['你把天空塗成橘色，因為今天是橘色的。','你畫了一個有八隻手的歌手，方便拿麥克風。','{k}把你的畫貼在牆上最好的位置。']],
 block:['🧱','堆積木','課業、創作','s',A3(3,7),{stu:4,co:2},['你蓋了一座體育館，觀眾席坐滿了玩偶。','塔倒了三次，第四次比你還高。','你把積木按顏色排好，又全部打亂。']],
-show0:['🪞','對鏡子表演','魅力、演技','p',A3(3,7),{ch:3,ac:3},['你對鏡子鞠躬，鏡子也很有禮貌。','你拿髮梳當麥克風，謝幕謝了五次。','{k}在門縫偷看，忍著沒有拍手。']],
+show0:['🪞','對鏡子表演','表情管理、演技','p',A3(3,7),{ex:3,ac:2,ch:1},['你對鏡子鞠躬，鏡子也很有禮貌。','你拿髮梳當麥克風，謝幕謝了五次。','{k}在門縫偷看，忍著沒有拍手。']],
 help0:['🧺','幫忙小家事','家人支持','f',A3(3,7),{par:4,me:2},['你負責把襪子配對，有一隻至今單身。','你擦了桌子，也擦了椅子、地板和{k}的手機。','你把湯匙排成一列，像要出發去遠足。']],
 pals:['🛝','找小朋友玩','人緣','f',A3(3,7),{fr:5,me:4,st:-3},['你們決定輪流當隊長，每個人當了兩分鐘。','你把溜滑梯的位置讓給新來的孩子。','你們約好明天同一時間，雖然都不會看時鐘。']],
 hw:['📚','寫作業','課業','s',()=>age()>=7&&S.sch.st==='in',{stu:5,st:-2},['最後一題想了很久，答案其實寫在題目裡。','你寫完作業時，鉛筆短了一小截。','你把明天要交的東西先放進書包，難得沒有忘。']],
@@ -2195,7 +2526,7 @@ stretch:['🧘','拉筋暖身','舞蹈、體力','p',A3(7),{da:1.6,st:5},['指�
 run:['🏃','去跑步','舞蹈、心情','p',A3(9),{da:2,me:4,st:-6},['第三圈最難，第四圈反而輕了。','你跟著歌的節拍跑，副歌時跑得最快。','河堤的風從正面吹來，你笑著往前。']],
 watch:['📺','研究舞台影片','舞蹈、魅力','p',A3(8),{da:1.6,ch:1.6,st:-1},['你把同一個走位看了十一遍，看懂了眼神。','你關掉聲音，只看手指的方向。','你在筆記本上畫出隊形，箭頭多得像地圖。']],
 breath:['🌬️','氣息與音階','歌唱','p',A3(7),{vo:2.4,st:-2},['你對著蠟燭練習，火苗只晃了一下。','最高的那個音今天比較願意出來。','你用氣音唱完整首，{k}以為你在說祕密。']],
-photo:['📷','練習拍照','魅力','p',A3(8),{ch:2.6,me:1},['拍了六十張，留下一張，剛好是沒準備好的那張。','你找到自己比較喜歡的角度，其實兩邊都不錯。','光從側面進來，你學會了等。']],
+photo:['📷','練習拍照','魅力、表情管理','p',A3(8),{ch:2.2,ex:1.4,me:1},['拍了六十張，留下一張，剛好是沒準備好的那張。','你找到自己比較喜歡的角度，其實兩邊都不錯。','光從側面進來，你學會了等。']],
 chore:['🧹','幫忙做家事','家人支持','f',()=>age()>=7&&!S.abroad,{par:4,st:-3},['你把碗洗得很亮，{k}對著光檢查了一下，點頭。','你倒完垃圾回來，順便帶了一包點心。','你折完全家的衣服，每一疊都標了名字。']],
 cook:['🍳','下廚','家人支持、心情','l',A3(9),{par:2,me:5,st:-2},['蛋煎得很完美，只有你自己看到就被吃掉了。','你照著{k}的方法做，味道卻變成你的。','鍋子冒出香味時，廚房門口多了兩個人。']],
 walk:['🚶','出門散步','心情','l',A3(7),{me:6,st:1},['你走到平常不會轉彎的那個路口，轉了彎。','路邊有人在練小號，你站著聽完。','你撿到一片形狀很好的葉子，夾進手機殼。']],
@@ -2209,7 +2540,7 @@ shopw:['🏪','到家裡的店幫忙','零用錢、家人支持','w',()=>age()>=
 busk:['🎙️','街頭表演','粉絲、收入','w',()=>age()>=13&&!S.co_&&!S.deb&&dow()%6===0,{ch:2,vo:1.4,st:-7},['一開始只有一個人停下來，唱完時有一整圈。','有個孩子在前排跟著你跳，搶走了半場掌聲。','下起小雨，沒有人離開。'],{mo:[8000,40000],fan:[4,28]}],
 job:['💼','打工','收入','w',()=>age()>=16&&!S.co_&&!S.deb,{st:-9,me:-1},['你記住了三位常客的習慣，第四位記住了你。','收銀機的抽屜卡住了，你和同事一起拍了三下。','打烊後店裡放起了歌，你拖地拖出了節奏。'],{mo:[28000,52000]}],
 extra1:['🌙','留下來加練','舞蹈、歌唱','p',()=>!!S.co_&&!S.deb,{da:3,vo:2.4,st:-8},['練習室只剩你和冷氣的聲音。','你把動作拆到最小，再一塊一塊拼回來。','保全來關燈，看你還在，又等了五分鐘。']],
-monit:['🎞️','看自己的練習影片','魅力、演技','p',()=>!!S.co_,{ch:2.4,ac:1.6},['你把影片暫停在不喜歡的那一秒，看了很久。','這次的表情終於和歌詞說同一件事。','你和上個月的自己比，差了整整一個人。']],
+monit:['🎞️','看自己的練習影片','表情管理、魅力','p',()=>!!S.co_,{ex:2.6,ch:1.4},['你把影片暫停在不喜歡的那一秒，看了很久。','這次的表情終於和歌詞說同一件事。','你和上個月的自己比，差了整整一個人。']],
 letter:['💌','讀粉絲來信','心情、人緣','l',()=>S.fan>=300,{me:7,lk:1},['有一封信只寫了「今天也謝謝你」，你讀了兩次。','信封裡夾著一片壓平的花瓣。','有人寫了自己考試前聽你的歌，後面畫了一個小小的及格。']],
 standb:['🎤','待機室練習','歌唱、舞蹈','p',()=>!!S.deb,{vo:2.4,da:2,st:-4},['你在走廊盡頭開嗓，遇到另一團也在開嗓的人。','鞋子還沒換好，腳已經在踩點了。','耳機裡只放伴奏，你對著牆唱完整首。']],
 cafe:['☕','去咖啡店坐坐','心情','l',A3(14),{me:6},['你點了沒喝過的口味，下次還是會點原本那個。','窗邊的位置剛好空著，像在等你。','隔壁桌在討論旅行，你跟著去了一趟。'],{mo:[-7000,-5000]}]
@@ -2256,7 +2587,7 @@ edra:['🎬','看英文影集','英文、演技','s',A3(8),{le:4,ac:1},['你笑�
 swap:['🗨️','語言交換','韓文、英文、人緣','s',A3(12),{lk:3,le:2,fr:3},['你們約好一半時間講你的，一半講對方的，最後全混在一起。','對方糾正你的一個發音，你糾正回去一個。','你解釋一個家鄉的詞，花了十分鐘和兩張圖。']],
 choreo:['💃','自己編舞','舞蹈、創作','p',A3(9),{da:2.4,co:1.6,st:-5},['你把轉身改成停頓，整段忽然有了呼吸。','八拍改了十二版，最後用回第二版。','你錄下來重看，發現最好的是跳錯的那一下。']],
 cover1:['🎚️','錄一段清唱','歌唱、創作','p',A3(9),{vo:2.4,co:1,st:-2},['你躲在衣櫃裡錄音，衣服把回音吃掉了。','第十四遍時，窗外的鳥剛好加入。','你聽見自己換氣的聲音，決定把它留下。']],
-face:['🎭','練表情','演技、魅力','p',A3(9),{ac:2.4,ch:1.4},['你把「沒關係」說成了六種意思。','你練習只用眼睛笑，{k}以為你在瞪人。','你對著鏡子哭了一次，三秒後又恢復正常。']],
+face:['🎭','練表情','表情管理、演技','p',A3(9),{ex:3.4,ac:1.4},['你把「沒關係」說成了六種意思。','你練習只用眼睛笑，{k}以為你在瞪人。','你對著鏡子哭了一次，三秒後又恢復正常。']],
 rapw:['📝','寫 Rap 歌詞','Rap、創作','p',A3(10),{ra:3,co:1.6},['你為了押一個韻，走了整條街。','你把早餐寫進歌詞，意外地合拍。','第二段終於不像別人寫的了。']],
 swim:['🏊','去游泳','體力、心情','l',A3(6),{me:6,st:2},['水底下很安靜，只剩你的心跳。','你多游了一趟，因為不想上岸。','頭髮還沒乾，你在回家路上買了熱的東西喝。']],
 bike:['🚴','騎腳踏車兜風','心情','l',A3(8),{me:6,st:-1},['下坡的時候，你把煩惱留在坡頂。','你騎到一條沒走過的巷子，盡頭有一棵大樹。','風灌進外套，你像一面旗子。']],
@@ -2283,13 +2614,136 @@ const apMax=()=>{const k=(APL[S.apl]||APL.n)[2],b=age()<3?8:age()<7?10:isSch()?1
 const lim1=id=>{const m=MORE[id][7];return m&&(m.mo&&m.mo[0]>0||m.fan)?1:3};
 function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">次數越多，同一季後面做的練習進步會越小，體力也要顧。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
 function aplSet(k){const used=Math.max(0,apMax()-S.ap);S.apl=k;S.ap=Math.max(0,apMax()-used);closeD();toast('每日行動改為：'+APL[k][0]);after()}
+/* ---------- 第八部：真人聊天引擎 ---------- */
+PF.splice(0,PF.length,['',''],['방금 ','剛剛 '],['ㅋㅋㅋㅋ ','哈哈哈哈 '],['헐 ','天啊 '],['잡담) ','閒聊｜'],['스퀘어) ','廣場｜'],['근데 ','話說 '],['아니 ','不是啊 '],['새벽감성) ','半夜感性｜'],['뒷북인데 ','我知道我很慢但 ']);
+const cut8=s=>s.trim().split('\n').map(l=>l.split('|'));
+const Q8={};for(const k in T8F)Q8[k]=cut8(T8F[k]);for(const k in T8S)Q8[k]=cut8(T8S[k]);
+const P8={};for(const l of T8P.trim().split('\n')){const i=l.indexOf('=');P8[l.slice(0,i)]=l.slice(i+1).split('|')}
+const V8={};for(const l of T8V.trim().split('\n')){const i=l.indexOf('=');(V8[l.slice(0,i)]=V8[l.slice(0,i)]||[P8[l.slice(0,i)]]).push(l.slice(i+1).split('|'))}
+const R8={};for(const k in T8R)R8[k]=T8R[k].map(x=>x.split('|'));
+const brk=s=>String(s).replace(/ \/ /g,'\n');
+const at8=(r,l)=>{const i=W9.indexOf(l);return i>=0&&r[i]?r[i]:''};
+/* 沒有專屬語料的語言：把書面句拆成短訊、去句點、加上當地笑聲 */
+function casual(x){
+  const f=s=>(s.match(/[^。！？!?.؟।၊။]+[。！？!?.؟।၊။]*/g)||[s]).map(q=>q.trim().replace(/[。.।။]+$/,'')).filter(Boolean).slice(0,4);
+  const lat=/^[A-ZÀ-ÞА-ЯΑ-Ω]/;let o=f(x.o).map(q=>lat.test(q)&&x.l!=='de'?q[0].toLowerCase()+q.slice(1):q),z=f(x.z);
+  if(Math.random()<.4&&LOL[x.l]){o.push(LOL[x.l]);z.push('哈哈哈')}x.o=o.join('\n');x.z=z.join('\n');return x;
+}
+const kd8=i=>{const r=(S.kin[i]||{r:''}).r;return/姐|姊|妹|哥|弟|表|堂/.test(r)?'sib':/爺|奶|嬤|公|婆|祖|外/.test(r)?'old':'par'};
+function pool8(who,opt){
+  if(who!=='fam')return who==='mate'&&opt.cold?'jeal':who;
+  const a=age(),i=FK!=null?FK:S.lk,k=kd8(i),r=Math.random();
+  if(a<3)return'baby';if(a<7)return'kid';if(k==='sib')return'sib';if(k==='old'&&r<.8)return'old';
+  if(k==='par'&&S.par<35&&r<.35)return'against';if(k==='par'&&S.par>=65&&r<.35)return'support';return isHome()?'home':'away';
+}
+function compose(who,l,opt={}){
+  if(who==='fam'&&l==='nan'){const e=fresh(T8N,'t8n');return ln('nan',e[0],e[1])}
+  const p=pool8(who,opt);let Q=Q8[p];if(!Q||!at8(Q[0],l))return casual(composeOld(who,l,opt));
+  if(who==='fam'){const r=(S.kin[FK!=null?FK:S.lk]||{r:''}).r;Q=Q.filter(e=>!(/爸|父/.test(r)&&/你爸/.test(e[0])||/媽|母/.test(r)&&/你媽/.test(e[0])))}
+  const[op,ed]=who==='fan'?['no','nc']:who==='fam'?['fo','fc']:['po','pc'],plain=/^(baby|kid|old|jeal)$/.test(p);let r;
+  for(let n=0;n<16;n++){
+    const b=fresh(Q,'8'+p+l),L=[b];if(!plain&&Math.random()<.4)L.unshift(fresh(Q8[op],'8'+op));if(!plain&&Math.random()<.38)L.push(fresh(Q8[ed],'8'+ed));
+    r=[L.map(e=>at8(e,l)).join(' / '),L.map(e=>e[0]).join(' / ')];const h=hsh(r[0]);if(!S.said.includes(h)){S.said.push(h);if(S.said.length>1800)S.said.shift();break}
+  }
+  let o=r[0];if(l==='zh'&&S.loc.c==='CN'&&who!=='fan')o=simp(o);return ln(l,o,r[1]);
+}
+function say(key,l,v){
+  if(K[key]){const k=K[key];return ln(k[0],sub(k[1],v),sub(k[2],v))}
+  const i=W6.indexOf(l),p=V8[key]&&i>=0?fresh(V8[key],'v'+key):P8[key];if(p&&i>=0){let o=p[i];if(l==='zh'&&S.loc.c==='CN')o=simp(o);return ln(l,o,p[0])}
+  return casual(sayOld(key,l,v));
+}
+function mix(key,l,v){const fk=FK;let a=say(key,l,v);for(let n=0;n<8&&S.said.includes(hsh(a.o));n++){FK=fk;a=say(key,l,v)}if(S.said.includes(hsh(a.o))&&at8(Q8.fo[0],a.l)){const h=fresh(Q8.fo,'8fo');a.o=at8(h,a.l)+'\n'+a.o;a.z=h[0]+'\n'+a.z}S.said.push(hsh(a.o));const e=at8(Q8.fc[0],a.l)&&age()>=7&&Math.random()<.4?fresh(Q8.fc,'8fc'):null;if(e){a.o+='\n'+at8(e,a.l);a.z+='\n'+e[0]}return a}
+function msg(w,key,v){
+  const fam=w==='mom'||w==='dad',l=fam?famL():C().l;let x;
+  if(fam)x=mix(key,l,v);else if(w==='mg'&&K[key]){for(let n=0;n<8;n++){const c=fresh(MG.c,'mc');x=ln('ko',sub(K[key][1],v)+' / '+c[0],sub(K[key][2],v)+' / '+c[1]);if(!S.said.includes(hsh(x.o)))break}}else x=say(key,l,v);
+  const h=hsh(x.o);if(S.said.includes(h))return;S.said.push(h);push(w,x);
+}
+function mgr(){let r;for(let n=0;n<20;n++){const a=fresh(MG.t,'mt'),b=pick(MG.p),c=fresh(S.deb?MG.k:MG.tk,S.deb?'mk':'mtk'),d=fresh(MG.c,'mc');r=[`내일 ${a[0]} ${b[0]} / ${c[0]} / ${d[0]}`,`明天${a[1]} ${b[1]} / ${c[1]} / ${d[1]}`];const h=hsh(r[0]);if(!S.said.includes(h)){S.said.push(h);break}}return ln('ko',...r)}
+const famX=()=>compose('fam',famL(),{});
+
+/* ---------- 自己打字回訊息 ---------- */
+function guard(t){
+  if(/自殺|想死|去死|自殘|自傷|割腕|輕生|不想活|結束生命|了結|想消失|殺了自己|kill myself|suicid|want to die|죽고 ?싶|자살|자해|死にたい|自傷|me tuer|mourir|uccidermi|voglio morire/i.test(t)){dlg(`<h2>先暫停一下遊戲</h2><p style="margin:10px 0">遊戲不會演出這個內容。如果這句話也有一點是你現在的感受，你值得被好好聽見。你現在安全嗎？可以的話，先找一個你信任的人陪你，或直接打電話給專業的人聊聊。</p><p>台灣：1925 安心專線、1995 生命線<br>韓國：109<br>日本：0120-279-338<br>香港：18111<br>法國：3114<br>美國、加拿大：988<br>其他地區：findahelpline.com<br>有立即危險時，請撥打當地緊急電話。</p><button class="btn pri" data-a="close">回到遊戲</button>`);return 1}
+  if(/絕食|催吐|斷食|瀉藥|不吃飯|節食|減肥/.test(t)){log('老師攔住了你','老師說，跳得久的人都是好好吃飯、好好睡覺的人。這個計畫沒有執行。如果你自己也正為飲食或身材感到痛苦，請和信任的大人或醫師聊聊。');after();return 1}
+  if(/性愛|做愛|上床|裸|情色|毒品|吸毒|殺人|放火/.test(t)){toast('這個內容不會在遊戲裡發生，換一個吧');return 1}return 0;
+}
+const ITN=[['mad',/閉嘴|滾|煩死|討厭你|白痴|笨蛋|你很煩|吵死|shut up|hate you|annoying|stupid|꺼져|짜증|시끄러|うざい|うるさい|嫌い|ta gueule|tais-toi|je te déteste|stai zitt|ti odio/i],['sorry',/對不起|抱歉|不好意思|我錯了|sorry|my bad|미안|죄송|ごめん|すみません|pardon|désolé|scusa|mi dispiace/i],['thx',/謝謝|感謝|謝啦|3q|thank|thx|고마|감사|ありがと|merci|grazie/i],['miss',/想你|想回家|想家|好久不見|miss you|보고 ?싶|会いたい|寂しい|tu me manques|mi manchi/i],['love',/愛你|喜歡你|最愛|love you|luv|사랑|좋아해|大好き|愛してる|je t['’]aime|bisou|ti amo|ti voglio bene|❤|🥰|😘/i],['sad',/難過|想哭|哭了|好傷心|壓力|崩潰|孤單|害怕|sad|cry|lonely|scared|stress|슬퍼|울|무서|외로|つらい|泣|悲しい|triste|pleure|peur|piang/i],['tired',/好累|累死|想睡|睏|晚安|沒力|tired|sleepy|exhausted|good ?night|피곤|졸려|힘들|잘자|잘 자|つかれ|疲れ|眠い|おやすみ|fatigu|crev|bonne nuit|stanc|buonanotte/i],['laugh',/哈哈|笑死|呵呵|嘻嘻|lol|lmao|haha|ㅋㅋ|ㅎㅎ|www|草|mdr|ptdr|ahah|😂|🤣/i],['food',/吃|餓|飯|晚餐|早餐|午餐|宵夜|好喝|eat|food|hungry|dinner|lunch|밥|배고|먹|ごはん|食べ|おなか|mang|faim|dîner|fame|cena|pranzo/i],['prac',/練習|練舞|練唱|跳舞|彩排|教室|practice|rehears|danc|연습|춤|練習|ダンス|répét|danse|prove|ballo/i],['study',/考試|作業|念書|讀書|成績|功課|exam|test|homework|study|시험|숙제|공부|テスト|宿題|勉強|devoir|contrôle|réviser|compiti|verifica|studi/i],['no',/^(不|沒|別|no\b|nope|nah|아니|싫|いや|無理|やだ|non\b|nan\b)|不要|不行|不想|才不/i],['ok',/^(好|嗯|對|是|可以|收到|知道|ok|okay|yes|yeah|yep|sure|응|네|알았|ㅇㅋ|うん|はい|わかった|oui|ouais|d['’]accord|sì|va bene)|好啦|好喔|知道了|沒問題/i],['q',/[?？]|嗎|呢$|什麼|為什麼|怎麼|哪|誰/],['hi',/嗨|哈囉|你好|欸|在嗎|早安|hi\b|hey|hello|안녕|야\b|こんにちは|おはよう|salut|coucou|bonjour|ciao/i]];
+const itn=t=>(ITN.find(x=>x[1].test(t))||['etc'])[0];
+const R8M={ /* 經紀人 */
+ok:[['ㅇㅋ 믿는다 / 늦지 마','OK 相信你 / 不要遲到'],['대답은 잘해 대답은','回答倒是很快 就只有回答']],no:[['아니는 없어 / 숙소 앞에서 봐','沒有不要這個選項 / 宿舍門口見'],['누구는 하고 싶어서 하냐ㅋㅋ… / 이따 얘기하자','誰是自己想做的啦哈哈… / 等等聊']],tired:[['알아 나도 두 시간 잤어 / 차에서 자','我知道 我也只睡兩小時 / 車上睡'],['오늘 끝나고 고기 사 줄게 / 조금만','今天結束請你吃肉 / 再撐一下']],sad:[['지금 어디야 / 거기 있어 갈게','你現在在哪 / 待在那 我過去'],['스케줄 하나 뺄게 / 말해 줘서 고맙다','我拿掉一個行程 / 謝謝你跟我說']],food:[['차에 김밥 있다고 했잖아 / 두 줄 있어','就說車上有紫菜飯捲 / 有兩條'],['영수증 챙겨 / 제발 이번엔','收據留著 / 拜託這次要留']],mad:[['오 세게 나오네ㅋㅋ / 일단 밥 먹고 다시 말해','喔這麼衝哈哈 / 先吃飯再說'],['…캡처했다 / 농담이야 무슨 일 있어?','…我截圖了 / 開玩笑的 怎麼了？']],laugh:[['웃지 말고 자라고ㅋㅋ','不要笑 去睡啦哈哈'],['ㅋㅋㅋ 아 나도 웃겨서 죽겠다','哈哈哈我也快笑死']],etc:[['ㅇㅇ 확인','嗯嗯 收到'],['그래 알겠고 / 일단 씻고 자','好我知道 / 先洗澡去睡'],['잠깐만 나 운전 중 / 이따 답장할게','等等我在開車 / 晚點回'],['오케이 메모했어 / 진짜야 메모했다니까','OK 我記下來了 / 真的有記啦']]};
+const R8T=[['收到 / 明天見 不要遲到|확인 / 내일 보자 늦지 말고|got it / see you tomorrow, on time|了解 / また明日、遅刻しないでね|bien reçu / à demain, à l\'heure|ricevuto / a domani, puntuale'],['喔你會回訊息啊 / 不錯不錯|오 답장도 하네 / 좋아 좋아|oh you do reply / nice|お、返信できるんだ / えらい|oh tu réponds toi / c\'est bien|ah ma allora rispondi / bene bene'],['好 有問題再問我|그래 모르면 물어봐|ok, ask me if anything comes up|わかった、何かあったら聞いて|ok, demande-moi si besoin|ok, se hai dubbi chiedi']].map(x=>x[0].split('|'));
+const R8N=[['好好好 / 知影矣','好好好 / 知道了'],['哈哈哈 / 你足三八','哈哈哈 / 你很三八'],['按怎啦 / 緊講','怎麼啦 / 快說'],['緊去睏啦 / 莫閣滑手機','快去睡啦 / 不要再滑手機'],['蛤 / 閣講一遍 我無看著','蛤 / 再說一次 我沒看到']];
+const NOR=/^(cross|komca)$/;
+function react8(w,t){ /* 對方回什麼 */
+  const k=itn(t),last=[...(S.chat[w]||[])].reverse().find(x=>x.x),l=last?last.x.l:'zh',a=age();
+  if(w==='mg'){const e=fresh(R8M[k]||R8M.etc,'rm'+(R8M[k]?k:'e'));return ln('ko',...e)}
+  if((w==='teach'||w==='agent')){const i=W6.indexOf(l);if(i>=0){const e=fresh(R8T,'rt');return ln(l,e[i],e[0])}}
+  if(l==='nan'){const e=fresh(R8N,'rn');return ln('nan',...e)}
+  const q=a<3?'baby':k,R0=R8[q]||R8.etc,sd=/^k\d$/.test(w)&&kd8(+w[1])!=='sib';let P1=R0;if(q==='mad'&&sd)P1=[R0[1]];if(q==='study'&&!sd)P1=[R0[1]];if(q==='study'&&sd)P1=[R0[0]];if(q==='tired'&&sd)P1=[R0[0]];
+  const e=P1.length>1?fresh(P1,'r8'+q):P1[0],o=at8(e,l);if(o)return ln(l,l==='zh'&&S.loc.c==='CN'?simp(o):o,e[0]);
+  const u=pick([LOL[l]||'haha','❤️','👍👍','😂😂','???']);return ln(l,u,u===LOL[l]?'哈哈哈':u);
+}
+function sendMe(t,w){
+  w=w||U.chat;t=String(t||'').trim();if(!w||!t||S.over)return;if(guard(t))return;const c=S.chat[w]=S.chat[w]||[],k=itn(t);
+  c.push({t:S.t,d:S.d,me:t});S.chat[w]=c.slice(-40);U.rep='';S.rc=S.rc||{};const n=S.rc[w]=(S.rc[w]||0)+1;let f=[];
+  if(n===1){const fam=/^k\d$/.test(w),bad=k==='mad',o=SC;SC=0;f=eff(bad?{[fam?'par':'fr']:-1.2,me:1}:{[fam?'par':'fr']:k==='love'||k==='thx'||k==='miss'?2:1.2,me:k==='sad'||k==='tired'?2.5:1});SC=o;if(/^m\d$/.test(w)&&S.mb[+w[1]])aff(+w[1],bad?-2:1.5,bad?1:-1)}
+  const s0=S;if(NOR.test(w)||n>8){U.typ=null;after();if(n>8)toast('對方已讀，先去忙了')}else{U.typ=w;after();setTimeout(()=>{if(S!==s0||!S.chat[w])return;U.typ=null;push(w,react8(w,t));if(U.tab==='a'&&U.chat===w)S.un[w]=0;after()},U.fast?0:700+Math.min(1400,t.length*30))}
+  if(f.length)toast(f.map(x=>`${x[0]} ${x[1]>0?'+':''}${Math.round(x[1]*10)/10}`).join('、'));
+}
+const babyT=()=>pick(['ㄅㄅㄅㄅ88888','jjjjjjj;;;;','ㄟㄟㄟㄟㄟ6','哇哇哇ㄨㄚ','🍼🍼🐸🐸🐸🚒','qqqqqqqqqq','。。。。。。。。','ㄇㄇㄇㄇㄇㄇ']);
+function repBox(w){
+  if(NOR.test(w))return'<p class="dm sm" style="text-align:center;margin-top:14px">這是通知訊息，不能回覆。</p>';if(S.over)return'';
+  if(age()<3)return`<div style="margin-top:16px"><p class="dm sm">你還不會打字，不過家人的手機就在旁邊。</p><button class="btn" data-a="babyrep">👶 亂按家人的手機</button></div>`;
+  return`<div style="margin-top:16px"><p class="dm sm" style="margin:0 2px 6px">${age()<7?'用講的，家人幫你打字傳出去':'自己打字回覆，沒有字數限制'}</p><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="rep" placeholder="輸入訊息" enterkeyhint="send">${esc(U.rep||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="repgo">傳送</button></div></div>`;
+}
+const bubs=t=>t.split(/\n+/).map(l=>`<span class="me8">${esc(l)}</span>`).join('');
+function chatV(w){
+  const m=S.chat[w]||[],nm0=coOf(w)[0];
+  return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><button class="icb" data-a="chat:" aria-label="返回">‹</button><h2>${esc(nm0)}</h2></div>${m.map(x=>x.sys?`<p class="sm dm" style="text-align:center;margin:10px 20px">${esc(x.sys)}</p>`:x.me?`<div class="mine">${bubs(x.me)}<p class="dm" style="font-size:12px">${lab(x)}</p></div>`:`${bub(nm0,x.x)}<p class="dm" style="font-size:12px;margin-left:4px">${lab(x)}</p>${x.rp?`<div class="mine">${bubs(x.rp)}</div>`:''}`).join('')}${U.typ===w?'<p class="dm sm" style="margin:10px 4px">對方正在輸入…</p>':''}${repBox(w)}`;
+}
+/* 平台上自己寫一則 */
+const OWNA={bubble:'傳一則訊息給粉絲',fromm:'傳一則訊息給訂閱者',weverse:'寫一則 Weverse 貼文',fans:'寫一則 FROM 貼文',ig:'寫一則限時動態',th:'寫一則 Threads',xhs:'寫一則筆記',wb:'發一則微博',x:'發一則 X 貼文',dc:'在伺服器留言'};
+function ownBox(a){
+  if(!OWNA[a]||S.over)return'';if(AP[a][3]!=='fan'&&age()<14)return'';const L=(S.op||[]).filter(x=>x.a===a).slice(0,5);
+  return`<div class="pn" style="margin-top:10px"><h3 style="margin-bottom:8px">自己寫</h3><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="ownt" placeholder="${OWNA[a]}">${esc(U.own8||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="owngo">發布</button></div>${L.map(x=>`<div style="margin-top:12px"><div class="mine">${bubs(x.s)}<p class="dm" style="font-size:12px">${lab(x)}　❤️ ${x.k.toLocaleString()}</p></div>${x.c.map(q=>bub('粉絲',q)).join('')}</div>`).join('')}</div>`;
+}
+function ownGo(){
+  const a=U.app,s=String(U.own8||'').trim();if(!s)return toast('先寫點什麼吧');if(guard(s))return;U.own8='';S.op=S.op||[];const F=S.fan,n=S.rc.op=(S.rc.op||0)+1;
+  S.op.unshift({t:S.t,d:S.d,a,s,k:Math.round(F*R(.04,.14)+RI(3,30)),c:F>50?[fan('warm'),fan('warm')]:[]});S.op.length=Math.min(S.op.length,12);const o=SC;SC=2;const f=n===1?eff({fan:F*.004+25,me:2}):[];SC=o;after();toast(n===1&&f.length?'已發布，'+f.map(x=>`${x[0]} +${Math.round(x[1]*10)/10}`).join('、'):'已發布');
+}
+
+/* ---------- 能力分頁 ---------- */
+const LV8=[[0,'新手'],[20,'入門'],[40,'熟練'],[60,'優秀'],[75,'專業'],[90,'頂尖']];
+const lv8=v=>{let i=0;LV8.forEach((x,j)=>{if(v>=x[0])i=j});return i};
+const SKN={da:'舞蹈',vo:'唱歌',ra:'Rap',ex:'表情管理',ac:'演技',ch:'魅力',co:'創作',ly:'作詞',cp:'作曲',ar:'編曲',stu:'課業',st:'體力',me:'心理抗壓',fr:'人緣',par:'父母支持',sp:'團魂'};
+const val8=k=>k[0]==='@'?S.lang[k.slice(1)]||0:k==='ly'||k==='cp'||k==='ar'?S.sk[k]||0:S[k]||0;
+function snap8(){const v={};for(const k in SKN)v[k]=Math.round(val8(k)*100);for(const l in S.lang)v['@'+l]=Math.round(S.lang[l]*100);S.sn=S.sn||[];S.sn.push({n:S.dn,v});if(S.sn.length>31)S.sn.shift()}
+function dl8(k,days){const L=S.sn||[];if(!L.length)return null;let q=null;for(const x of L)if(x.n<=S.dn-days)q=x;if(!q)q=days?L[0]:L[L.length-1];const b=q.v[k];return b===undefined?null:val8(k)-b/100}
+const dt8=(n,v)=>v==null?'':`<span class="${v>.004?'up':v<-.004?'dn':''}">${n} ${v>.004?'+':v<-.004?'−':'±'}${Math.abs(v).toFixed(2)}</span>`;
+function row8(k,name,x=''){
+  const v=val8(k),i=lv8(v),nx=LV8[i+1],pts=[...(S.sn||[]).map(q=>q.v[k]===undefined?null:q.v[k]/100).filter(q=>q!=null),v],lo=Math.min(...pts),hi=Math.max(...pts),sp=hi-lo||1;
+  const g=pts.length>2?`<svg class="spk" viewBox="0 0 60 18" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map((p,j)=>`${(j/(pts.length-1)*58+1).toFixed(1)},${(16-(p-lo)/sp*14).toFixed(1)}`).join(' ')}"/></svg>`:'';
+  return`<div class="st8"><div class="s1"><b>${name}</b><span class="tagd">${k==='st'||k==='me'?v>=70?'充足':v>=35?'普通':'偏低':LV8[i][1]}</span>${g}<strong class="num">${v.toFixed(2)}</strong></div><div class="bar"><i style="width:${v}%"></i></div><div class="s2 num">${dt8('今天',dl8(k,0))}${dt8('7 天',dl8(k,7))}${dt8('30 天',dl8(k,30))}${nx&&!/^(st|me|par|fr|sp)$/.test(k)?`<span class="r">離${nx[1]}還差 ${(nx[0]-v).toFixed(2)}</span>`:''}</div>${x}</div>`;
+}
+function statH(){
+  const sec=(t,h,s='')=>`<div class="sec"><h3>${t}</h3>${s?`<span class="sm dm">${s}</span>`:''}</div><div class="pn">${h}</div>`,R1=ks=>ks.map(k=>row8(k,SKN[k])).join('');
+  const sc=S.sch,l=sc.last,ls=[...new Set([S.p.mo,...Object.keys(S.lang).filter(x=>S.lang[x]>0),'ko','en'])].filter(x=>LG[x]).sort((a,b)=>(b===S.p.mo)-(a===S.p.mo)||(S.lang[b]||0)-(S.lang[a]||0));
+  let sj='';if(sc.st==='in'&&SUBJ[sc.g]){const base=S.stu*.68+34-({e:0,m:5,h:9}[sc.lv]||0)-sc.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);sj=`<table class="num" style="margin:4px 0 0"><tr><td class="dm">科目</td><td class="dm">上次成績</td><td class="dm">現在考大約</td></tr>${SUBJ[sc.g].map((n,i)=>{const p=l&&l.lines.find(x=>x[0]===n);return`<tr><td>${esc(n)}</td><td>${p?esc(p[1]):'尚無'}</td><td>${esc(gs(sc.g,cl(base+(i===1&&prof('en')>40?5:0),5,100),sc.lv))}</td></tr>`}).join('')}</table>`}
+  else if(l)sj=`<table class="num" style="margin:4px 0 0">${l.lines.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`;
+  return`<p class="dm sm" style="margin:2px 2px 4px">數值滿分 100，顯示到小數第二位。小線圖是最近 30 天的變化。</p>
+  ${sec('舞台實力',R1(['da','vo','ra','ex','ac','ch']))}${sec('創作',R1(['co','ly','cp','ar'])+`<p class="sm dm" style="margin-top:8px">登記作品 ${S.songs||0} 首</p>`)}
+  ${sec('學業',row8('stu','課業')+sj+`<p class="sm dm" style="margin-top:8px">${sc.st==='in'?`${esc(sc.name)}，出勤率 ${(100-sc.abs).toFixed(1)}%`:'目前沒有在學校上課'}${l?`。上次總評 ${esc(l.label)}`:''}</p>`)}
+  ${sec('語言',ls.map(x=>x===S.p.mo?`<div class="st8"><div class="s1"><b>${LG[x]}</b><span class="tagd">母語</span><strong class="num" style="margin-left:auto">100.00</strong></div><div class="bar"><i style="width:100%"></i></div></div>`:row8('@'+x,LG[x])).join(''),'25 以下大多看不懂，66 以上可以完整翻譯')}
+  ${sec('身心與人際',R1(['st','me','fr','par',...(S.deb?['sp']:[])]))}
+  ${sec('其他',`<dl class="kv num"><dt>今日穿搭</dt><dd>${ootd().score} 分，${STY[ootd().style]}</dd><dt>粉絲</dt><dd>${S.fan.toLocaleString()}</dd><dt>資金</dt><dd>${fmt(S.mo)}</dd><dt>最高學歷</dt><dd>${['尚無','國小','國中','高中'][S.edu]}</dd></dl>`)}`;
+}
+function mig8(s){if(s.ex===undefined)s.ex=Math.round((s.ch*.55+s.ac*.35)*100)/100;if(!s.rc)s.rc={};if(!s.op)s.op=[];if(!s.sn||!s.sn.length){s.sn=[];snap8()}}
 
 /* ---------- 事件 ---------- */
 const AC={
   seg(a){const[k,v]=a.split('|');F[k]=v;render()},trait(k){F.tr=F.tr.includes(k)?F.tr.filter(x=>x!==k):F.tr.length<2?[...F.tr,k]:(toast('最多選兩項'),F.tr);render()},birth,
   tr(id){const x=U.reg[id]||U.dreg?.[id];if(!x)return;x.r=1;const L=x.l,b=S.lang[L]||0;const el=document.getElementById('l'+id);if(el)el.outerHTML=lineH(x);if(b<84)S.lang[L]=Math.min(84,b+.4);save('auto')},
-  tab(k){U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.chat=w||null;if(w)S.un[w]=0;render()},
-  rep(k){const w=U.chat,m=[...S.chat[w]].reverse().find(x=>x.x);if(!m||m.rp)return;const fam=/^k\d/.test(w);m.rp={ok:'好，我知道了，謝謝！',cute:'知道啦，最喜歡你了！',late:'我晚點回你喔'}[k];const f=eff(k==='ok'?(fam?{par:2}:w==='friend'||w==='mate'||w==='hoo'?{fr:2}:{me:1}):k==='cute'?(fam?{par:1,me:2}:{fr:1,me:1}):{me:1});note(w,f.map(x=>`${x[0]} +${Math.round(x[1]*10)/10}`).join('、')||'對方已讀');after()},
+  tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');act(id,CITY()[id][+i])},stux(id){const v=$('#stx').value.trim();if(!v)return toast('請輸入教室名稱');S['x'+id]=v;act(id,v)},
   enr(i){const[n,k]=schoolList()[+i];enroll(n,k)},enrx(){const v=$('#scx').value.trim();if(!v)return toast('請輸入學校名稱');enroll(v,'n')},
@@ -2304,13 +2758,13 @@ const AC={
   saves:savesD,save(s){const ok=save(s);savesD();toast(ok?'已存到欄位 '+s:'無法儲存，請改用存檔碼')},load(s){load(peek(s))},
   exp(){const v=enc(S);$('#code').value=v;$('#code').select();navigator.clipboard?.writeText(v).then(()=>toast('存檔碼已複製')).catch(()=>toast('請手動複製存檔碼'))||toast('請手動複製存檔碼')},imp(){try{load(dec($('#code').value.trim()))}catch(e){toast('存檔碼不完整，請重新貼上')}},
   k5s(){S.k5=!S.k5;save('auto');setD()},set:setD,app:openApp,soc:M4(soc),reset(){dlg('<h2>要重新投胎嗎？</h2><p style="margin:8px 0">目前的人生會離開畫面。欄位 1～3 的存檔不受影響，自動存檔會在新的人生開始後被覆蓋。</p><button class="btn pri" data-a="reset2">回到開局表單</button><button class="btn c" data-a="close">取消</button>')},reset2(){S=null;U={tab:'s',reg:{},free:'',chat:null};F=blank();FE={};closeD();render()},
-  ac(k){U.ac=k;render()},apld:aplD,apl:aplSet,
+  repgo(){sendMe(U.rep)},babyrep(){sendMe(babyT())},owngo:ownGo,ac(k){U.ac=k;render()},apld:aplD,apl:aplSet,
   close:closeD,end:endD
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='dlg')closeD();return}if(b.disabled)return;const s=b.dataset.a,i=s.indexOf(':');const f=AC[i<0?s:s.slice(0,i)];f&&f(i<0?undefined:s.slice(i+1))});
-document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('gr')){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}if(t.dataset.b)F.bio=t.value;else if(t.dataset.k){const[i,k]=t.dataset.k.split('|');const l=S?KE:F.kin;if(l&&l[i])l[i][k]=t.value}else if(t.id==='free')U.free=t.value;else if(t.dataset.f&&t.tagName==='INPUT'){F[t.dataset.f]=t.value;}if(!S)draft()});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('gr')){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}if(t.id==='rep')U.rep=t.value;else if(t.id==='ownt')U.own8=t.value;else if(t.dataset.b)F.bio=t.value;else if(t.dataset.k){const[i,k]=t.dataset.k.split('|');const l=S?KE:F.kin;if(l&&l[i])l[i][k]=t.value}else if(t.id==='free')U.free=t.value;else if(t.dataset.f&&t.tagName==='INPUT'){F[t.dataset.f]=t.value;}if(!S)draft()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&t.tagName==='SELECT'){F[t.dataset.f]=t.value;if(t.dataset.f==='ct'){F.city='';F.cityx=''}render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='free'){e.preventDefault();free()}if(e.key==='Escape')closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='free'){e.preventDefault();free()}if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&e.target.id==='rep'){e.preventDefault();sendMe(U.rep)}if(e.key==='Escape')closeD()});
 draftIn();render();
 </script>
 </body>
