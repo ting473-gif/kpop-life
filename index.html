@@ -1310,10 +1310,10 @@ function msgOld(w,key,v){
 function note(w,txt){if(w==='mom'||w==='dad')w='k'+S.lk;(S.chat[w]=S.chat[w]||[]).push({t:S.t,d:S.d,sys:txt})}
 
 /* ---------- 穿搭 ---------- */
-const wearable=it=>(age()<13)===!!it.kid;
+const wearable=it=>it.hs!=null?it.hs===st9():(age()<13)===!!it.kid;
 function ootd(f=S.fit){
   const w=Object.entries(f).filter(([,i])=>IT[i]);const n={};let s=0;
-  for(const[k,i]of w){s+={top:15,bot:15,shoe:15}[k]||7;n[IT[i].s]=(n[IT[i].s]||0)+1}
+  for(const[k,i]of w){s+=({top:15,bot:15,shoe:15}[k]||7)*(IT[i].hs!=null?.75:1);n[IT[i].s]=(n[IT[i].s]||0)+1}
   const top=Object.entries(n).sort((a,b)=>b[1]-a[1])[0]||['s',0],coh=w.length?top[1]/w.length:0;
   s+=coh*16;if(w.length&&w.every(([,i])=>IT[i].p===0))s-=18;if(has('style'))s+=8;s+=perk('style');
   return{score:Math.round(cl(s)),style:top[0],coh,n:w.length};
@@ -1362,8 +1362,8 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);
-  dress();startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);
+  dress();S.fit=fit9()||S.fit;startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
 
@@ -1393,11 +1393,11 @@ function quarter(){
   const yearEnd=S.sch.st==='in'&&S.t%4===3,bad=yearEnd&&100-S.sch.abs<67;
   if(S.sch.st==='in'&&100-S.sch.abs<82&&S.t%2===1){push('mom',mix('m_att',famL(),0,isHome()));if(S.co_)msg('mg','mg_school')}
   S.t+=step;S.d=0;const a=age();S.kid13=S.kid13||0;
-  if(a>a0){push('mom',mix('m_bday',famL(),0,isHome()));gift('生日')}else if(sea()===3&&Math.random()<.6)gift('年末過節');
+  if(a>a0){push('mom',mix('m_bday',famL(),0,isHome()));gift('生日');party9('生日禮物拆不完')}else if(sea()===3&&Math.random()<.6)gift('年末過節');
   if(Math.random()<.18&&a>=7)msg('dad',S.par<35?'d_against':S.par<65?'d_neutral':'d_support');
   if(a>=7&&S.sch.st==='in'&&Math.random()<.75)push('friend',compose('friend',C().l));
   if(S.kidAg&&a<13&&Math.random()<.35)msg('agent','k_photo');
-  if(a>=13&&!S.kid13){S.kid13=1;dress();log('衣服都變小了','童裝已經穿不下，全部收進紀念箱。家裡先幫你準備了一套素色衣服。')}
+  if(a>=13&&!S.kid13){S.kid13=1;dress()}
   quarter3();quarter4();
   if(bad)S.need.push('att');
   if(a!==a0&&[7,13,16].includes(a))S.need.push('school');
@@ -1577,7 +1577,7 @@ function shopH(){
   return`<div class="chips">${ds.map(([v,t])=>ch('dist',v,t,String(v)===String(U.dist))).join('')}</div>
   <div class="chips">${ch('cat','','全部分類',!U.cat)}${Object.entries(CAT).map(([k,v])=>ch('cat',k,v,U.cat===k)).join('')}</div>
   <div class="chips">${ch('br','','全部品牌',!U.br)}${brs.map(b=>ch('br',b,b,U.br===b)).join('')}</div>
-  ${U.dist==='own'?`<p class="sm" style="margin:6px 2px 0">${S.own.ad?esc(S.own.ad)+'。':''}${S.om.own?'這個月已經挑過免費的一件了。':'這個月可以免費挑一件。'}</p>`:''}${U.shopx&&U.dist!=='net'&&U.dist!=='own'?bub('店員',U.shopx):''}<p class="dm sm" style="margin:6px 2px 10px">你的資金 ${fmt(S.mo)}。${kid?'13 歲前販售童裝尺寸。':''}價格依 2026 年公開售價與市場行情估算，其他幣別以固定匯率換算。</p>
+  ${U.dist==='own'?`<p class="sm" style="margin:6px 2px 0">${S.own.ad?esc(S.own.ad)+'。':''}${S.om.own?'這個月已經挑過免費的一件了。':'每季會換新顏色，這個月可以免費挑一件。'}</p>`:''}${U.shopx&&U.dist!=='net'&&U.dist!=='own'?bub('店員',U.shopx):''}<p class="dm sm" style="margin:6px 2px 10px">你的資金 ${fmt(S.mo)}。${kid?'13 歲前販售童裝尺寸。':''}價格依 2026 年公開售價與市場行情估算，其他幣別以固定匯率換算。</p>
   <div class="grid">${list.map(i=>{const own=S.ward.includes(i.id);return`<button class="it" data-a="item:${esc(i.id)}">${ico(i)}<span class="br">${esc(i.b)}</span><b>${esc(i.n)}</b><span class="pr">${own?'已擁有':canPR(i)?(isOwn(i)?'🎁 '+fmt(i.p):'🎁 公關贈禮'):fmt(i.p)}</span></button>`}).join('')||'<p class="dm">這裡沒有符合的商品，換個分類或商圈看看。</p>'}</div>`;
 }
 function itemD(id){const i=IT[id],own=S.ward.includes(id);
@@ -1593,11 +1593,12 @@ function buy(how,id){
 }
 const boardH=f=>`<div class="board">${Object.keys(CAT).map(k=>`<div>${IT[f[k]]?ico(IT[f[k]]):'<span class="e">＋</span>'}${CAT[k]}</div>`).join('')}</div>`;
 function wardH(){
-  const o=ootd(),list=S.ward.map(i=>IT[i]).filter(i=>i&&(!U.wc||i.c===U.wc)),old=list.filter(i=>!wearable(i)),now=list.filter(wearable);
+  const o=ootd(),list=S.ward.map(i=>IT[i]).filter(i=>i&&(!U.wc||i.c===U.wc)),old=S.ward.map(i=>IT[i]).filter(i=>i&&!wearable(i)),all9=list.filter(wearable).reverse().sort((a,b)=>(S.fit[b.c]===b.id)-(S.fit[a.c]===a.id)),nn=U.wn||24,now=all9.slice(0,nn),tot9=now9().length;
   return`<div class="pn"><div style="display:flex;align-items:end;gap:14px;margin-bottom:12px"><div class="big num">${o.score}</div><div><b>${o.n?STY[o.style]+'風':'還沒穿搭'}</b><p class="dm sm">${ootdWord(o)}</p></div></div>${boardH(S.fit)}
-  <p class="dm sm" style="margin-top:10px">同風格越多越整體。低調練習生風讓舞蹈課多進步 10%，清純學院與低調風較容易被星探注意，Y2K 風自拍漲粉較快。</p></div>
+  <p class="dm sm" style="margin-top:10px">同風格越多越整體。低調練習生風讓舞蹈課多進步 10%，清純學院與低調風較容易被星探注意，Y2K 風自拍漲粉較快。</p><div class="g2" style="margin-top:12px"><button class="btn pri" data-a="best9:">✨ 幫我搭最高分</button><button class="btn c" data-a="best9:r">🎲 隨機搭一套</button></div></div>
+  <div class="sec"><h3>我的衣服</h3><span class="sm dm">共 ${tot9} 件</span></div>
   <div class="chips"><button class="chip ${!U.wc?'on':''}" data-a="wc:">全部</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip ${U.wc===k?'on':''}" data-a="wc:${k}">${v}</button>`).join('')}</div>
-  <div class="grid">${now.map(i=>{const on=S.fit[i.c]===i.id;return`<button class="it ${on?'on':''}" data-a="wear:${esc(i.id)}" aria-pressed="${on}">${ico(i)}<span class="br">${esc(i.b)}</span><b>${esc(i.n)}</b><span class="pr">${on?'穿著中':STY[i.s]}</span></button>`}).join('')||'<p class="dm">這個分類還沒有單品，去逛街看看。</p>'}</div>${old.length?`<p class="dm sm" style="margin-top:14px">紀念箱裡還有 ${old.length} 件穿不下的童裝。</p>`:''}<button class="btn pri" style="margin-top:16px" data-a="open:shop">去逛街</button>`;
+  <div class="grid">${now.map(i=>{const on=S.fit[i.c]===i.id;return`<button class="it ${on?'on':''}" data-a="wear:${esc(i.id)}" aria-pressed="${on}">${ico(i)}<span class="br">${esc(S.wg&&S.wg[i.id]||i.b)}</span><b>${esc(i.n)}</b><span class="pr">${on?'穿著中':STY[i.s]}</span></button>`}).join('')||'<p class="dm">這個分類還沒有單品，去逛街看看。</p>'}</div>${all9.length>nn?`<button class="btn c" data-a="wmore">再看更多（還有 ${all9.length-nn} 件）</button>`:''}${old.length?`<p class="dm sm" style="margin-top:14px">紀念箱裡還有 ${old.length} 件穿不下的童裝。</p>`:''}<button class="btn pri" style="margin-top:16px" data-a="open:shop">去逛街</button>`;
 }
 
 /* ---------- 畫面 ---------- */
@@ -1627,7 +1628,7 @@ function schedH(){
   else if(S.need.length)m=needH();
   else if(S.ev){const e=EV.find(x=>x[0]===S.ev.id);m=`<div class="pn"><h2>${e[3]}</h2><p style="margin-top:6px">${esc(e[4].replace('{city}',S.loc.city))}</p>${S.ev.x?bub(WH[S.ev.w],S.ev.x):''}${e[6].map((o,i)=>`<button class="btn" data-a="ev:${i}">${esc(o[0])}</button>`).join('')}</div>`}
   const lock=S.need.length||S.over;
-  return`${S.over?'':dayH()}${m}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>今日穿搭 ${ootd().score} 分</small></button></div>
+  return`${S.over?'':dayH()}${m}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
@@ -1661,7 +1662,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -2177,7 +2178,7 @@ function postH(p){
   const T={cov:'🎤 翻唱影片',fc:'🎥 打歌直拍',vl:'📹 '+(p.g||''),tk:'🎵 短影音挑戰',st:'⏱️ 限時動態'}[p.k];
   return`<div class="post">${T?`<p><b>${p.k==='vl'?esc(T):T}</b>${p.vw?`<br><span class="num">播放 ${p.vw.toLocaleString()} 次</span>`:''}${p.k==='vl'?'':`<br><span class="sm dm">${esc(p.g)}</span>`}</p>`:p.k==='fit'?`${boardH(p.fit)}<p style="margin-top:9px"><b>今日穿搭 ${p.o.score} 分，${STY[p.o.style]}風</b><br><span class="sm dm">${ootdWord(p.o)}。</span></p><p class="tags">${tagsOf(p.fit)}</p>`:`<p><b>🕺 ${esc(p.g)} ${p.real?'合拍':'跟跳'} Reels Challenge</b>${p.vw?`<br><span class="num">播放 ${p.vw.toLocaleString()} 次</span>`:''}<br><span class="sm dm">${p.real?`在${esc(p.where||'後台')}一起拍下副歌。`:'你在鏡頭前跳完整段副歌，標記了原曲。'}</span></p>`}<p class="sm num" style="margin-top:5px">❤️ ${p.like.toLocaleString()}　<span class="dm">${lab(p)}</span></p>${fxH(p.fx)}<div class="cm">${p.cm.map((x,i)=>bub('留言 '+(i+1),x)).join('')}</div></div>`;
 }
-const tagsOf=f=>Object.values(f).map(i=>IT[i]).filter(i=>i&&i.p>0).map(i=>'#'+esc(i.b.replace(/\s/g,''))).filter((x,i,a)=>a.indexOf(x)===i).join(' ');
+const tagsOf=f=>Object.values(f).map(i=>IT[i]).filter(i=>i&&i.p>0&&i.hs==null).map(i=>'#'+esc(i.b.replace(/\s/g,''))).filter((x,i,a)=>a.indexOf(x)===i).join(' ');
 const plist=ks=>S.posts.filter(p=>ks.includes(p.k)).map(postH).join('')||'<p class="dm sm">還沒有內容。</p>';
 function appH(){const a=U.app,x=appH0();return U.chat||lockOf(a)||!OWNA[a]?x:x.replace('</p></div></div>',q=>q+ownBox(a))}
 function appH0(){
@@ -2219,7 +2220,7 @@ function soc(k){
   if(Object.keys(e).length){const f=eff(e);if(t)log(AP[U.app]?AP[U.app][0]:'社群',t,f);else toast(f.map(x=>x[0]+' +'+(x[2]?Math.round(x[1]):Math.round(x[1]*10)/10)).join('，'))}after();
 }
 function quarter4(){ /* 每季更新社群內容 */
-  const fits=Object.values(S.fit).map(i=>IT[i]).filter(i=>i&&i.p>0),it=fits.length?pick(fits):null,v={n:nm(),u:S.deb?S.deb.g:nm(),i:it?it.b+' '+it.n:'那件素色上衣',b:it?it.b:'UNIQLO',t:''};
+  const fits=Object.values(S.fit).map(i=>IT[i]).filter(i=>i&&i.p>0&&i.hs==null),it=fits.length?pick(fits):null,v={n:nm(),u:S.deb?S.deb.g:nm(),i:it?it.b+' '+it.n:'那件素色上衣',b:it?it.b:'UNIQLO',t:''};
   const mk=(k,n)=>{const o=[];for(let i=0;i<n;i++){let q,s;for(let j=0;j<8;j++){q=fresh(SP[k],'s'+k);s=sub(q[1],v);if(!o.some(x=>x.x.o===s))break}
     if(Math.random()<.45&&k!=='pv'&&k!=='dc'){const c=G.fan.c[RI(0,4)],w=tx(c,q[0]);if(w)s+=(q[0]in JN?'，':' · ')+w,q=[q[0],q[1],q[2]+'，'+c[0]]}
     o.push({x:ln(q[0],s,sub(q[2],v)),m:`❤️ ${RI(40,900+S.fan/40|0).toLocaleString()}　💬 ${RI(3,80+S.fan/400|0).toLocaleString()}`})}return o};
@@ -2410,11 +2411,11 @@ function trigEv(){
     if(k==='m_word'&&!S.kin.some(q=>/媽|母/.test(q.r)))x=compose('fam',famL(),{home:1,b:HB,k:'h'});else x=say(k,w==='fam'?famL(k==='m_word'?/媽|母/:0):C().l);S.ev.w=w;S.ev.x=x}
 }
 function tick(auto){ /* 前進一天 */
-  if(auto)runRoutine();const a0=age(),m0=mKey();
+  if(auto)runRoutine();const sm0=sea(),a0=age(),m0=mKey();
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
-  if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();const kb=kbTick()+ownTick();S.diary=diary();
+  if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
+  if(!S.need.length)trigEv();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -2494,10 +2495,10 @@ function bioSet(){const p=plan(S.p.bio,S.p.name);S.alw=p.alw;if(p.brand){const o
 const OWN=[ /* 名稱|分類|圖示|色|風格|價格位置 0～1|童裝 */
 ['柔棉包屁衣三件組','top','tee','#f4e7d3','p',.18,1],['小熊刺繡包屁衣','top','tee','#e9c9b5','p',.12,1],['條紋長袖 T 恤','top','tee','#aebfd6','p',.1,1],['泡泡袖棉質上衣','top','shirt','#f1d3d6','p',.16,1],['字母 M 小大學T','top','knit','#d9b44a','y',.26,1],['燈芯絨吊帶褲','bot','pants','#8a6a4f','p',.34,1],['百搭鬆緊牛仔褲','bot','pants','#7f9bbd','y',.28,1],['格紋百褶裙','bot','skirt','#7c4650','p',.27,1],['鋪棉短外套','out','coat','#b9c4a7','p',.48,1],['連帽防風外套','out','coat','#d97f5b','y',.44,1],['柔軟學步鞋','shoe','sneaker','#efe5d6','p',.25,1],['瑪莉珍童鞋','shoe','loafer','#5b2f38','p',.33,1],['針織毛線帽','acc','cap','#c96f64','p',.1,1],['迷你帆布包','bag','tote','#efe3c4','p',.12,1],
 ['三個 M 刺繡 T 恤','top','tee','#fbf7ef','p',.18,0],['韓版寬肩純棉上衣','top','tee','#c4ccc0','s',.2,0],['法式條紋針織衫','top','knit','#2f4468','p',.4,0],['亞麻通勤襯衫','top','shirt','#dfe7ea','s',.42,0],['街頭短版連帽上衣','top','hoodie','#9a86b8','y',.45,0],['寬版工裝褲','bot','pants','#77775c','y',.5,0],['高腰直筒牛仔褲','bot','pants','#4f6f98','s',.48,0],['A 字棉質長裙','bot','skirt','#b98f7a','p',.44,0],['輕通勤西裝外套','out','coat','#50504f','s',.93,0],['春秋薄風衣','out','coat','#cdb994','p',.9,0],['帆布休閒鞋','shoe','sneaker','#f3efe7','s',.42,0],['棉質托特包','bag','tote','#ead9b8','p',.17,0],['珍珠髮夾組','acc','jewel','#f0e6dc','p',.06,0],['親子款棒球帽','acc','cap','#7a2f3b','y',.16,0],['全齡配件禮盒','acc','jewel','#c9a66b','l',1,0]];
-function regOwn(){if(!S.own)return;OWN.forEach((o,i)=>{const id='own'+i,q=Math.round((S.own.lo+(S.own.hi-S.own.lo)*o[5])/100)*100;IT[id]={id,b:S.own.n,n:o[0],c:o[1],i:o[2],col:o[3],s:o[4],p:q,kid:o[6]}})}
+function regOwn(){if(!S.own)return;OWN.forEach((o,i)=>{const id='own'+i,q=Math.round((S.own.lo+(S.own.hi-S.own.lo)*o[5])/100)*100;IT[id]={id,b:S.own.n,n:o[0],c:o[1],i:o[2],col:o[3],s:o[4],p:q,kid:o[6]};CL9.forEach((c,k)=>{const v=id+'c'+k;IT[v]={...IT[id],id:v,n:c[0]+o[0],col:c[1]}})})}
 const ownOpen=()=>!!S.own&&(!S.own.since||dNum(S.own.since)<=year()*1e4+mon()*100+dOf().getUTCDate());
 const isOwn=i=>/^own\d/.test(i.id);
-const ownItems=()=>OWN.map((_,i)=>IT['own'+i]).filter(i=>i&&!!i.kid===(age()<13)&&(age()<3||!/包屁衣|學步鞋/.test(i.n)));
+const ownItems=()=>OWN.flatMap((_,i)=>{const z=year()*4+sea();return[IT['own'+i],IT[`own${i}c${(z*5+i*3)%CL9.length}`],IT[`own${i}c${(z*5+i*3+7)%CL9.length}`]]}).filter(i=>i&&!!i.kid===(age()<13)&&(age()<3||!/包屁衣|學步鞋/.test(i.n)));
 const OWL=['你在{b}幫忙摺衣服，摺到第七件時終於整齊了。','{b}來了一位老客人，她說小孩又長高了一號。','{b}的新布料到了，你摸了一遍，選出最軟的那一匹。','{b}打烊後，你在試衣鏡前跳了一段舞。','你替{b}的櫥窗換了模特兒的帽子，路人停下來看了三秒。','有人穿著{b}的上衣從你身邊走過，你忍住沒有回頭。','{b}的訂單堆到天花板，全家一起貼標籤。','你在{b}的試衣間裡寫完了作業。'];
 function ownTick(){ /* 開幕日 */
   if(!S.own||!S.own.since||S.own.seen||dNum(S.own.since)!==year()*1e4+mon()*100+dOf().getUTCDate())return 0;S.own.seen=1;log(`${S.own.n} 開幕了`,`家裡的服裝店今天開門。${S.own.ad?'地址是 '+S.own.ad+'。':''}之後到逛街購物就看得到，每個月可以免費挑一件。`,eff({me:5,par:3}));return 1}
@@ -2742,6 +2743,56 @@ function mig8(s){if(s.ex===undefined)s.ex=Math.round((s.ch*.55+s.ac*.35)*100)/10
 
 /* 翻譯：先看自己聽懂多少，再一鍵看全文 */
 function trGo(id,full){const x=U.reg[id]||U.dreg?.[id];if(!x)return;const first=!x.r;x.r=1;if(full)x.f=1;const L=x.l,b=S.lang[L]||0;const el=document.getElementById('l'+id);if(el)el.outerHTML=lineH(x);if(first&&b<84)S.lang[L]=Math.min(84,b+.4);save('auto')}
+/* ---------- 第九部：像樣的衣櫃 ---------- */
+const st9=(a=age())=>a<3?0:a<7?1:a<13?2:3;
+/* 名稱|分類|圖示|風格|價格(千韓元)。依年齡階段分開，長大就要換尺寸 */
+const GM9=[
+`包屁衣|top|tee|p|14;長袖連身睡衣|top|knit|s|22;荷葉邊小上衣|top|shirt|p|19;小熊針織衫|top|knit|p|26;鬆緊小棉褲|bot|pants|s|15;蓬蓬裙|bot|skirt|p|16;吊帶褲|bot|pants|y|28;鋪棉小外套|out|coat|p|38;毛茸茸熊熊外套|out|coat|p|45;軟底學步鞋|shoe|flat|p|24;小短靴|shoe|sneaker|s|28;遮陽小帽|acc|cap|p|14;針織毛球帽|acc|cap|p|16;小布包|bag|tote|p|18`,
+`恐龍圖案 T 恤|top|tee|y|16;條紋長袖上衣|top|tee|p|18;小圓領襯衫|top|shirt|p|24;動物臉大學T|top|knit|p|28;連帽上衣|top|hoodie|y|30;蓬蓬裙|bot|skirt|p|26;鬆緊牛仔褲|bot|pants|y|26;燈芯絨長褲|bot|pants|s|27;小短褲|bot|pants|s|17;雨衣外套|out|coat|y|35;鋪棉背心|out|coat|s|38;牛角釦大衣|out|coat|p|52;會發光的運動鞋|shoe|sneaker|y|34;娃娃鞋|shoe|loafer|p|30;小雨靴|shoe|sneaker|p|22;動物後背包|bag|pack|p|29;草帽|acc|cap|p|15;卡通髮夾組|acc|jewel|p|9`,
+`印花 T 恤|top|tee|y|18;素色長袖上衣|top|tee|s|17;牛津襯衫|top|shirt|p|28;菱格針織背心|top|knit|p|32;連帽上衣|top|hoodie|y|34;運動排汗衣|top|tee|s|22;百褶裙|bot|skirt|p|30;直筒牛仔褲|bot|pants|y|32;運動長褲|bot|pants|s|26;斜紋長褲|bot|pants|p|30;棒球外套|out|coat|y|48;輕羽絨外套|out|coat|s|62;針織開襟衫|out|coat|p|40;牛角釦大衣|out|coat|p|66;帆布鞋|shoe|sneaker|s|32;運動鞋|shoe|sneaker|y|45;樂福鞋|shoe|loafer|p|42;書包|bag|pack|s|44;補習袋|bag|tote|p|18;棒球帽|acc|cap|y|18;髮帶|acc|jewel|p|9;毛線圍巾|acc|cap|p|20`,
+`寬版 T 恤|top|tee|s|22;短版上衣|top|tee|y|24;條紋襯衫|top|shirt|p|38;絲光襯衫|top|shirt|s|42;麻花針織衫|top|knit|p|48;V 領針織背心|top|knit|p|40;拉鍊連帽外套|top|hoodie|y|46;重磅大學T|top|hoodie|s|44;百褶短裙|bot|skirt|p|38;A 字長裙|bot|skirt|p|42;寬腿牛仔褲|bot|pants|y|48;工裝褲|bot|pants|y|46;西裝褲|bot|pants|s|46;棉質運動褲|bot|pants|s|34;飛行外套|out|coat|y|78;短版西裝外套|out|coat|s|88;羽絨外套|out|coat|s|110;粗花呢短外套|out|tweed|p|95;風衣|out|coat|p|98;老爹鞋|shoe|sneaker|y|68;小板鞋|shoe|sneaker|s|56;厚底樂福鞋|shoe|loafer|p|64;瑪莉珍鞋|shoe|flat|p|58;帆布托特包|bag|tote|p|24;斜背小包|bag|sling|y|36;尼龍後背包|bag|pack|s|48;棒球帽|acc|cap|y|24;毛帽|acc|cap|s|20;細框眼鏡|acc|glass|s|28;小耳夾|acc|jewel|p|18;細鍊項鍊|acc|jewel|y|22`
+].map(s=>s.split(';').map(x=>x.split('|')));
+const CL9=[['奶油色','#f0e4cd'],['霧藍','#9db4cd'],['櫻花粉','#e9bfc6'],['薄荷綠','#b4d3c2'],['炭灰','#55535c'],['米白','#f5f1ea'],['焦糖色','#b98350'],['薰衣草紫','#b9a9d6'],['酒紅','#7d3240'],['檸檬黃','#ecd774'],['深藍','#2f3e5e'],['黑色','#27252c'],['抹茶色','#93a274'],['天空藍','#a9d0e6']];
+function hm9(id){const m=/^hm(\d)\.(\d+)\.(\d+)$/.exec(id);if(!m)return null;if(IT[id])return IT[id];const g=GM9[+m[1]]&&GM9[+m[1]][+m[2]],c=CL9[+m[3]];if(!g||!c)return null;return IT[id]={id,hs:+m[1],b:'家人買的',n:c[0]+g[0],c:g[1],i:g[2],col:c[1],s:g[3],p:g[4]*1000,kid:+m[1]<3?1:0}}
+const now9=()=>S.ward.map(i=>IT[i]).filter(i=>i&&wearable(i));
+function new9(cat,by){ /* 買一件還沒有的衣服 */
+  const t=st9(),L=GM9[t].map((g,i)=>i).filter(i=>!cat||GM9[t][i][1]===cat);if(!L.length)return null;
+  for(let n=0;n<30;n++){const id=`hm${t}.${pick(L)}.${RI(0,CL9.length-1)}`;if(S.ward.includes(id))continue;const it=hm9(id);S.ward.push(id);if(by)(S.wg=S.wg||{})[id]=by;return it}return null;
+}
+const ORD9=['top','bot','top','out','shoe','top','bot','acc','bag','top','bot','out'];
+const TGT9=()=>({poor:20,ok:36,rich:55}[S.p.w]||36);
+function stock9(n){const o=[];for(let i=0;o.length<n&&i<n+30;i++){const it=new9(ORD9[i%ORD9.length]);if(it)o.push(it)}return o}
+function wear9(){for(const c in S.fit)if(!IT[S.fit[c]]||!wearable(IT[S.fit[c]]))delete S.fit[c];const L=now9();for(const c of['top','bot','shoe'])if(!S.fit[c]){const q=L.filter(i=>i.c===c);if(q.length)S.fit[c]=pick(q).id}}
+const giver9=()=>{const L=S.kin.map((q,i)=>i).filter(i=>kinUp(S.kin[i])&&(kinAge(S.kin[i])===null||kinAge(S.kin[i])>=12));return L.length?pick(L):0};
+const list9=a=>{const n=a.slice(0,3).map(i=>i.n).join('、');return a.length>3?`${n}等 ${a.length} 件`:n};
+function buy9(n,ttl,txt){
+  const k=giver9(),by=kinName(k),a=[];for(let i=0;i<n;i++){const it=new9(null,by+'買的');if(it)a.push(it)}if(!a.length)return;
+  log(ttl,txt.replaceAll('{k}',by).replaceAll('{l}',list9(a)),[]);if(age()>=3&&Math.random()<.3){S.lk=k;FK=k;const l=(kinL(S.kin[k])[0]||{}).c||S.p.mo;push('k'+k,mix('m_gift',l))}
+}
+const BT9=['{k}逛街時順手買了{l}，已經洗好放進衣櫃。','{k}說剛好打折，買回{l}。','{k}網購的包裹到了，裡面有{l}。','{k}帶你去買衣服，挑了{l}。','{k}覺得你又長高了，添了{l}。'],BF9=['{k}寄來一箱東西，裡面有{l}。','{k}怕你沒得換，寄了{l}過來。'];
+function month9(s0){ /* 每個月家人添衣服，換季多買一點 */
+  const w=S.p.w,ch=s0!==sea();let n=ch?{poor:3,ok:5,rich:8}[w]:RI(...({poor:[0,1],ok:[1,3],rich:[2,5]}[w]||[1,3]));if(n)buy9(n,ch?`${season()}天的衣服`:'家人添購了衣服',ch?(S.abroad?'換季了，{k}寄來{l}。':'換季了，{k}幫你準備了{l}。'):fresh(S.abroad?BF9:BT9,S.abroad?'bf9':'bt9'));
+  if(ownOpen()&&!S.abroad){const L=ownItems().filter(i=>!S.ward.includes(i.id));if(L.length>3&&Math.random()<.6){const it=pick(L);gain(it);(S.wg=S.wg||{})[it.id]='家裡的店';log(`${S.own.n} 的新衣服`,`家裡的店進了新貨，留了一件${it.n}給你。`,[])}}
+  if(age()<3)S.fit=fit9(1)||S.fit;trim9();
+}
+function party9(ttl){ /* 生日與聖誕：每位家人各送一件 */
+  const a=[];S.kin.forEach((q,i)=>{if(!kinUp(q)||kinAge(q)!==null&&kinAge(q)<7)return;const it=new9(null,kinName(i)+'送的');if(it)a.push([i,it])});
+  if(a.length)log(ttl,a.map(([i,it])=>`${kinName(i)}送了${it.n}`).join('，')+'。都收進衣櫃了。',eff({me:2}));
+}
+function trim9(){ /* 放不下就捐出去，正在穿的不動 */
+  const on=new Set(Object.values(S.fit)),t=st9(),cur=S.ward.filter(i=>/^hm/.test(i)&&+i[2]===t),old=S.ward.filter(i=>/^hm/.test(i)&&+i[2]!==t),out=new Set(old.slice(0,Math.max(0,old.length-40)));
+  if(cur.length>140){const d=cur.filter(i=>!on.has(i)).slice(0,45);d.forEach(i=>out.add(i));log('整理衣櫃',`衣櫃滿了，家人和你一起整理出 ${d.length} 件舊衣服捐出去。`,eff({par:1}))}
+  if(out.size){S.ward=S.ward.filter(i=>!out.has(i));for(const i of out)if(S.wg)delete S.wg[i]}
+}
+function grow9(){const t=st9();if(S.ws===t)return;const f=S.ws===undefined;S.ws=t;const L=stock9(Math.max(0,TGT9()-now9().filter(i=>i.p>0).length));wear9();if(L.length&&(S.t===0||!f))S.fit=fit9()||S.fit;if(!f&&L.length)log('衣服都變小了',`你長高了，舊衣服收進紀念箱。家人幫你換了一整櫃合身的，有${list9(L)}。`,[])}
+function mig9(s){if(!s.wg)s.wg={};s.ward.forEach(hm9);grow9()}
+function fit9(rand){
+  const L=now9(),C9=Object.keys(CAT);if(!L.length)return null;let b=null;
+  if(rand){b={};for(const c of C9){const q=L.filter(i=>i.c===c);if(q.length&&(['top','bot','shoe'].includes(c)||Math.random()<.65))b[c]=pick(q).id}}
+  else for(const s of Object.keys(STY)){const f={};for(const c of C9){const q=L.filter(i=>i.c===c);if(!q.length)continue;const v=i=>(i.s===s?100:0)+(i.p>0?20:0)+(i.hs==null?10:0)+Math.random();f[c]=q.sort((x,y)=>v(y)-v(x))[0].id}if(!b||ootd(f).score>ootd(b).score)b=f}
+  return b;
+}
+function best9(rand){const b=fit9(rand);if(!b)return;S.fit=b;after();toast(`換好了，穿搭 ${ootd().score} 分`)}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -2754,7 +2805,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   home(){const n=S.need.shift();if(n!=='transfer'||S.sch.st!=='in'){S.sch={...S.sch,st:'out',name:'',abs:0};if(n==='school')log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}after()},
   att(k){S.need.shift();if(k==='make'){S.sch.abs=0;log('暑期補課','整個暑假，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));grad()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
-  open:openS,shut(){U.sheet=null;render()},dist(v){U.dist=v==='net'||v==='own'?v:+v;U.br='';sheetR()},cat(v){U.cat=v;sheetR()},br(v){U.br=v;sheetR()},wc(v){U.wc=v;sheetR()},item:itemD,buy(a){const i=a.indexOf('|');buy(a.slice(0,i),a.slice(i+1))},
+  open:openS,shut(){U.sheet=null;render()},dist(v){U.dist=v==='net'||v==='own'?v:+v;U.br='';sheetR()},cat(v){U.cat=v;sheetR()},br(v){U.br=v;sheetR()},wmore(){U.wn=(U.wn||24)+48;sheetR()},best9(a){best9(a==='r')},wc(v){U.wn=24;U.wc=v;sheetR()},item:itemD,buy(a){const i=a.indexOf('|');buy(a.slice(0,i),a.slice(i+1))},
   wear(id){const i=IT[id];if(S.fit[i.c]===id)delete S.fit[i.c];else S.fit[i.c]=id;after()},wearnow(id){S.fit[IT[id].c]=id;closeD();toast('換好了，穿搭 '+ootd().score+' 分');after()},
   selfie:M4(selfie),chalD:chalD3,cg(k){U.cg=k;chalD3()},mate(i){mateD(+i)},mact,q:qGo,tap:tapGo,qskip(){popQ();after()},chal:M4(chal),chalx(){M4(chal)($('#chx').value)},
   fo(i){S.forum[+i].op=1;render()},fr(a){const[i,k]=a.split('|');S.forum[+i].dn=1;const f=eff(k==='take'?{ac:1.5,ch:1.5,me:-3}:{me:4});toast(f.map(x=>x[0]+' '+(x[1]>0?'+':'')+Math.round(x[1]*10)/10).join('，'));after()},
