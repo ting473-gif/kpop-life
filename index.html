@@ -1010,11 +1010,11 @@ function formH(){
   ${F.ct&&cities?fld('city','居住城市',sel('city',[...cities.map(x=>[x,x]),['X','其他城市（自行輸入）']])):''}
   ${F.ct==='X'||F.city==='X'?fld('cityx','城市名稱',inp('cityx','輸入城市','')):''}
   ${F.ct?fld('area','居住區域',inp('area',(CT[F.ct]?.ct[F.city]?.a)||'輸入區域或街區','')):''}
-  <div class="fld"><span>家人</span>${kinH(F.kin)}${FE.kin?`<div class="er">${FE.kin}</div>`:''}</div>
+  <div class="fld kinS"><span>家人</span><p class="dm sm" style="margin:0 0 8px">已經有整理好的設定？貼到最下面的「角色其他設定」，可以自動填好。</p>${kinH(F.kin)}${FE.kin?`<div class="er">${FE.kin}</div>`:''}</div>
   <div class="fld"><span>家境</span>${seg('w',[['poor','清寒'],['ok','小康'],['rich','富裕']])}${FE.w?`<div class="er">${FE.w}</div>`:''}</div>
   <div class="fld"><span>父母對演藝路的態度</span>${seg('att',[['20','強烈反對'],['50','觀望'],['80','全力支持']])}${FE.att?`<div class="er">${FE.att}</div>`:''}</div>
   <div class="fld"><span>初始天賦特質（選 1～2 項）</span><div class="g2">${Object.entries(TRAIT).map(([k,[n,d]])=>`<button type="button" class="btn" ${F.tr.includes(k)?'style="outline:2px solid var(--ac)"':''} data-a="trait:${k}">${n}<small>${d}</small></button>`).join('')}</div>${FE.tr?`<div class="er">${FE.tr}</div>`:''}</div>
-  <div class="fld"><span>角色其他設定（可不填）</span>${bioH(F.bio,'data-b="1" aria-label="角色其他設定"')}</div>
+  <div class="fld"><span>角色其他設定（可不填）</span>${bioH(F.bio,'data-b="1" aria-label="角色其他設定"')}<button type="button" class="btn" data-a="fillf">✨ 從這段文字自動填入家人<small>寫成「1. 爺爺」加上姓名、生日、語言，就能讀懂</small></button></div>
   <button class="btn pri" data-a="birth">出生</button></div>`;
 }
 function birth(){
@@ -1027,7 +1027,7 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();
   dress();startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
@@ -1049,7 +1049,7 @@ function after(){if(QUIET)return;save('auto');render()}
 function quarter(){
   const a0=age(),step=1,oldT=S.t;
   /* 季末結算 */
-  if(a0>=19||S.deb){S.mo=Math.max(0,S.mo-(S.deb?90000:0));if(S.deb&&S.mo<30000)S.me=cl(S.me-5)}else if(a0>=5)eff({mo:{poor:30000,ok:120000,rich:500000}[S.p.w]*(a0<13?.5:1)});
+  if(a0>=19||S.deb){S.mo=Math.max(0,S.mo-(S.deb?90000:0));if(S.deb&&S.mo<30000)S.me=cl(S.me-5)}else if(S.alw&&a0>=5)eff({mo:alwNow()*3});else if(a0>=5)eff({mo:{poor:30000,ok:120000,rich:500000}[S.p.w]*(a0<13?.5:1)});
   royalty();
   S.stu=cl(S.stu-1.6);
   const L=C().l;if(L!==S.p.mo)eff({ll:a0<7?2.5:3});if(a0>=7&&L!=='en')eff({le:.7});
@@ -1231,32 +1231,32 @@ function mkForum(){S.forum=S.forum.filter(x=>x.me&&S.t-x.t<4).slice(0,7);if(S.co
 
 /* ---------- 商店 ---------- */
 function shopItems(){
-  const x=CITY(),kid=age()<13;let list=ITEMS.filter(i=>i.p>0&&wearable(i));const d=U.dist;
-  if(d!=='net'){if(kid)list=list.filter(i=>C().kids.includes(i.b)||i.b==='美妝');else{const b=x.shop[d][1].split(',');list=list.filter(i=>b.includes(i.b))}}
+  const x=CITY(),kid=age()<13,d=U.dist;let list=d==='own'?ownItems():ITEMS.filter(i=>i.p>0&&wearable(i));
+  if(d==='own'){}else if(d!=='net'){if(kid)list=list.filter(i=>C().kids.includes(i.b)||i.b==='美妝');else{const b=x.shop[d][1].split(',');list=list.filter(i=>b.includes(i.b))}}
   else if(!kid)list=list.filter(i=>!LUX.has(i.b));
   if(U.cat)list=list.filter(i=>i.c===U.cat);if(U.br)list=list.filter(i=>i.b===U.br);return list;
 }
-const canPR=it=>S.amb[it.b]>S.t&&S.pr[it.b]!==S.t;
+const canPR=it=>isOwn(it)?ownOpen()&&!S.om.own:S.amb[it.b]>S.t&&S.pr[it.b]!==S.t;
 function shopH(){
-  const x=CITY(),kid=age()<13,ds=x.shop.map((s,i)=>[i,s[0]]).concat([['net','網購海外直送']]);if(U.dist==null||(U.dist!=='net'&&!x.shop[U.dist]))U.dist=0;
+  const x=CITY(),kid=age()<13,own=ownOpen(),ds=(own?[['own',S.own.n+'（家裡的店）']]:[]).concat(x.shop.map((s,i)=>[i,s[0]]),[['net','網購海外直送']]);if(U.dist==null||(U.dist==='own'?!own:U.dist!=='net'&&!x.shop[U.dist]))U.dist=0;
   const b0=U.br;U.br='';const brs=[...new Set(shopItems().map(i=>i.b))];U.br=brs.includes(b0)?b0:'';const list=shopItems();
   const ch=(a,v,t,on)=>`<button class="chip ${on?'on':''}" data-a="${a}:${esc(v)}">${esc(t)}</button>`;
   return`<div class="chips">${ds.map(([v,t])=>ch('dist',v,t,String(v)===String(U.dist))).join('')}</div>
   <div class="chips">${ch('cat','','全部分類',!U.cat)}${Object.entries(CAT).map(([k,v])=>ch('cat',k,v,U.cat===k)).join('')}</div>
   <div class="chips">${ch('br','','全部品牌',!U.br)}${brs.map(b=>ch('br',b,b,U.br===b)).join('')}</div>
-  ${U.shopx&&U.dist!=='net'?bub('店員',U.shopx):''}<p class="dm sm" style="margin:6px 2px 10px">你的資金 ${fmt(S.mo)}。${kid?'13 歲前販售童裝尺寸。':''}價格依 2026 年公開售價與市場行情估算，其他幣別以固定匯率換算。</p>
-  <div class="grid">${list.map(i=>{const own=S.ward.includes(i.id);return`<button class="it" data-a="item:${esc(i.id)}">${ico(i)}<span class="br">${esc(i.b)}</span><b>${esc(i.n)}</b><span class="pr">${own?'已擁有':canPR(i)?'🎁 公關贈禮':fmt(i.p)}</span></button>`}).join('')||'<p class="dm">這裡沒有符合的商品，換個分類或商圈看看。</p>'}</div>`;
+  ${U.dist==='own'?`<p class="sm" style="margin:6px 2px 0">${S.own.ad?esc(S.own.ad)+'。':''}${S.om.own?'這個月已經挑過免費的一件了。':'這個月可以免費挑一件。'}</p>`:''}${U.shopx&&U.dist!=='net'&&U.dist!=='own'?bub('店員',U.shopx):''}<p class="dm sm" style="margin:6px 2px 10px">你的資金 ${fmt(S.mo)}。${kid?'13 歲前販售童裝尺寸。':''}價格依 2026 年公開售價與市場行情估算，其他幣別以固定匯率換算。</p>
+  <div class="grid">${list.map(i=>{const own=S.ward.includes(i.id);return`<button class="it" data-a="item:${esc(i.id)}">${ico(i)}<span class="br">${esc(i.b)}</span><b>${esc(i.n)}</b><span class="pr">${own?'已擁有':canPR(i)?(isOwn(i)?'🎁 '+fmt(i.p):'🎁 公關贈禮'):fmt(i.p)}</span></button>`}).join('')||'<p class="dm">這裡沒有符合的商品，換個分類或商圈看看。</p>'}</div>`;
 }
 function itemD(id){const i=IT[id],own=S.ward.includes(id);
   dlg(`<div style="display:flex;gap:14px"><div class="it" style="width:110px;flex:none;padding:0">${ico(i)}</div><div><p class="dm sm">${esc(i.b)}</p><h2>${esc(i.n)}</h2><p class="sm">${i.d?esc(i.d)+'。':''}${CAT[i.c]}，${STY[i.s]}風格</p><p style="color:var(--ac);font-weight:700">${fmt(i.p)}</p><p class="sm dm">市場區間 ${fmt(i.p*.95)}～${fmt(i.p*1.06)}</p></div></div>
-  ${own?'<p style="margin-top:12px">已經在衣櫃裡了。</p>':`${canPR(i)?`<button class="btn pri" data-a="buy:pr|${esc(id)}">🎁 免費領取品牌公關贈禮</button>`:''}<button class="btn" data-a="buy:fam|${esc(id)}">👨‍👩‍👧 請家人買單<small>不扣自己的零用錢，本季剩 ${Math.max(0,3-S.famBuy)} 次</small></button><button class="btn" ${S.mo<i.p?'disabled':''} data-a="buy:me|${esc(id)}">👛 自己付 ${fmt(i.p)}<small>${S.mo<i.p?'資金不足':'付完剩 '+fmt(S.mo-i.p)}</small></button>`}<button class="btn c" data-a="close">返回</button>`)}
+  ${own?'<p style="margin-top:12px">已經在衣櫃裡了。</p>':`${canPR(i)?`<button class="btn pri" data-a="buy:pr|${esc(id)}">${isOwn(i)?'🎁 用掉這個月的免費一件':'🎁 免費領取品牌公關贈禮'}</button>`:''}<button class="btn" data-a="buy:fam|${esc(id)}">👨‍👩‍👧 請家人買單<small>不扣自己的零用錢，本季剩 ${Math.max(0,3-S.famBuy)} 次</small></button><button class="btn" ${S.mo<i.p?'disabled':''} data-a="buy:me|${esc(id)}">👛 自己付 ${fmt(i.p)}<small>${S.mo<i.p?'資金不足':'付完剩 '+fmt(S.mo-i.p)}</small></button>`}<button class="btn c" data-a="close">返回</button>`)}
 function buy(how,id){
   const i=IT[id];if(!i||S.ward.includes(id))return;
   if(how==='me'){if(S.mo<i.p)return;S.mo-=i.p}
-  if(how==='pr'){if(!canPR(i))return;S.pr[i.b]=S.t}
+  if(how==='pr'){if(!canPR(i))return;if(isOwn(i))S.om.own=1;else S.pr[i.b]=S.t}
   if(how==='fam'){if(S.famBuy>=3)return toast('這一季已經請家人買三次了');const ok=i.p<=famLimit();if(ok)S.famBuy++;else{const x=say('m_no',famL());dlg(`<h2>${esc(kinName())}想了想</h2>${bub('家人',x)}<p class="dm sm" style="margin-top:8px">考好成績、提高父母支持，或選便宜一點的單品，會更容易答應。</p><button class="btn pri" data-a="close">好</button>`);return}}
   gain(i);const l=U.dist==='net'?null:C().l,x=how==='fam'?say('m_yes',famL()):l?say('c_pay',l):null;
-  save('auto');render();dlg(`<h2>放進衣櫃了</h2><p style="margin:6px 0">${esc(i.b)} ${esc(i.n)}${how==='fam'?'，家人買單，沒有動用你的零用錢。':how==='pr'?'，品牌公關贈禮。':'，花了 '+fmt(i.p)+'。'}</p>${x?bub(how==='fam'?'家人':'店員',x):''}<button class="btn pri" data-a="wearnow:${esc(id)}">現在換上</button><button class="btn c" data-a="close">繼續逛</button>`);
+  save('auto');render();dlg(`<h2>放進衣櫃了</h2><p style="margin:6px 0">${esc(i.b)} ${esc(i.n)}${how==='fam'?'，家人買單，沒有動用你的零用錢。':how==='pr'?(isOwn(i)?'，家裡的店送你的。':'，品牌公關贈禮。'):'，花了 '+fmt(i.p)+'。'}</p>${x?bub(how==='fam'?'家人':'店員',x):''}<button class="btn pri" data-a="wearnow:${esc(id)}">現在換上</button><button class="btn c" data-a="close">繼續逛</button>`);
 }
 const boardH=f=>`<div class="board">${Object.keys(CAT).map(k=>`<div>${IT[f[k]]?ico(IT[f[k]]):'<span class="e">＋</span>'}${CAT[k]}</div>`).join('')}</div>`;
 function wardH(){
@@ -1274,7 +1274,7 @@ function topH(){
   return`<div class="card0"><div class="card1"><div class="idrow"><button class="age num" data-a="more" aria-label="展開狀態">${age()}<small>歲</small></button><button class="who" data-a="more" aria-expanded="${U.open}"><b>${esc(S.p.name)}${S.p.stage?'（'+esc(S.p.stage)+'）':''}</b><span class="num">${dMid()}</span><span>${esc(S.loc.city)}，${esc(sch)}${S.deb&&age()<19?'，'+esc(S.deb.g):''}</span></button><button class="icb" data-a="saves" aria-label="存檔與讀檔">💾</button></div>
   <div class="stats num"><div><small>資金</small>${fmtS(S.mo)}</div><div><small>體力</small>${Math.round(S.st)}<div class="bar"><i style="width:${S.st}%"></i></div></div><div><small>抗壓</small>${Math.round(S.me)}<div class="bar"><i style="width:${S.me}%"></i></div></div><div><small>粉絲</small>${S.fan.toLocaleString()}</div></div>
   <button class="lgs num" data-a="more" aria-label="語言熟練度">${q.slice(0,5).map(k=>`<span>${LG[k]} <b>${k===S.p.mo?'母語':Math.floor(prof(k))}</b></span>`).join('')}</button>
-  ${U.open?`<div class="more"><dl class="kv num">${kinRows()}<dt>國籍</dt><dd>${esc(S.p.nat)}</dd><dt>居住地</dt><dd>${esc(C().n)} ${esc(S.loc.city)} ${esc(S.loc.area)}</dd><dt>就讀學校</dt><dd>${esc(sch)}</dd><dt>最新成績</dt><dd>${l?esc(l.label):'尚無'}</dd><dt>出勤率</dt><dd>${sc.st==='in'?Math.round(100-sc.abs)+'%':'不適用'}</dd><dt>最高學歷</dt><dd>${['尚無','國小','國中','高中'][S.edu]}</dd><dt>所屬公司</dt><dd>${esc(S.co_)||(S.kidAg&&age()<13?'童模經紀約':'無')}</dd>${S.deb?`<dt>團體</dt><dd>${esc(S.deb.g)}（${S.deb.kind}）</dd>`:''}${isF()&&S.loc.c==='KR'?`<dt>簽證</dt><dd>${S.vis?esc(S.vis.k)+(S.vis.arc?'，已登錄':'，尚未登錄'):'尚未辦理'}</dd>`:''}<dt>結算債務</dt><dd>${fmt(S.debt)}</dd><dt>KOMCA 版權費累計</dt><dd>${fmt(S.roy)}</dd><dt>父母態度</dt><dd>${attd()} ${Math.round(S.par)}</dd></dl>${S.p.bio?`<div style="margin:10px 0 2px;font-weight:700;font-size:13px">角色其他設定</div><p class="sm" style="white-space:pre-wrap">${esc(S.p.bio)}</p>`:''}
+  ${U.open?`<div class="more"><dl class="kv num">${kinRows()}<dt>國籍</dt><dd>${esc(S.p.nat)}</dd><dt>居住地</dt><dd>${esc(C().n)} ${esc(S.loc.city)} ${esc(S.loc.area)}</dd><dt>就讀學校</dt><dd>${esc(sch)}</dd><dt>最新成績</dt><dd>${l?esc(l.label):'尚無'}</dd><dt>出勤率</dt><dd>${sc.st==='in'?Math.round(100-sc.abs)+'%':'不適用'}</dd><dt>最高學歷</dt><dd>${['尚無','國小','國中','高中'][S.edu]}</dd><dt>所屬公司</dt><dd>${esc(S.co_)||(S.kidAg&&age()<13?'童模經紀約':'無')}</dd>${S.deb?`<dt>團體</dt><dd>${esc(S.deb.g)}（${S.deb.kind}）</dd>`:''}${isF()&&S.loc.c==='KR'?`<dt>簽證</dt><dd>${S.vis?esc(S.vis.k)+(S.vis.arc?'，已登錄':'，尚未登錄'):'尚未辦理'}</dd>`:''}${S.alw&&alwNow()?`<dt>每月零用錢</dt><dd>${fmt(alwNow())}</dd>`:''}<dt>結算債務</dt><dd>${fmt(S.debt)}</dd><dt>KOMCA 版權費累計</dt><dd>${fmt(S.roy)}</dd><dt>父母態度</dt><dd>${attd()} ${Math.round(S.par)}</dd></dl>${S.p.bio?`<div style="margin:10px 0 2px;font-weight:700;font-size:13px">角色其他設定</div><p class="sm" style="white-space:pre-wrap">${esc(S.p.bio)}</p>`:''}
   <div style="margin:10px 0 2px;font-weight:700;font-size:13px">能力</div>${[['舞蹈','da'],['歌唱','vo'],['Rap','ra'],['演技','ac'],['創作','co'],['魅力','ch'],['課業','stu'],['人緣','fr']].map(([n,k])=>`<div class="lg num"><span>${n}</span><div class="bar"><i style="width:${S[k]}%"></i></div><span style="text-align:right">${Math.round(S[k])}</span></div>`).join('')}
   <div style="margin:10px 0 2px;font-weight:700;font-size:13px">語言熟練度</div>${q.map(k=>`<div class="lg num"><span>${LG[k]}${k===S.p.mo?' 母語':''}</span><div class="bar"><i style="width:${prof(k)}%"></i></div><span style="text-align:right">${Math.floor(prof(k))}</span></div>`).join('')}
   <button class="btn c" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button></div>`:''}</div></div>`;
@@ -1985,9 +1985,9 @@ let KE=null; /* 正在編輯的家人清單 */
 const RELS=['媽媽','爸爸','外婆','外公','奶奶','爺爺','姊姊','哥哥','妹妹','弟弟','阿姨','叔叔','繼母','繼父','養母','養父','監護人'];
 function kinH(l){
   const f=(i,k,t,ph,x='')=>`<label class="fld" style="margin-bottom:9px"><span>${t}</span>${k==='r'?`<input class="in" data-k="${i}|${k}" value="${esc(l[i][k])}" placeholder="${ph}" autocomplete="off" ${x}>`:`<textarea class="in gr" rows="1" data-k="${i}|${k}" placeholder="${ph}" autocomplete="off">${esc(l[i][k])}</textarea>`}</label>`;
-  return`<datalist id="rels">${RELS.map(r=>`<option value="${r}">`).join('')}</datalist>${l.map((q,i)=>`<div class="pn" style="background:var(--s1)"><div class="sec" style="margin:0 0 8px"><h3>家人 ${i+1}</h3>${l.length>1?`<button class="tr" style="margin:0" data-a="kdel:${i}">移除</button>`:''}</div>${f(i,'r','關係','例如外婆、哥哥，自由填寫','list="rels"')}${f(i,'n','名字或稱呼（可不填）','顯示在訊息裡的名字')}<div class="fld" style="margin-bottom:9px"><span>生日（年份可不填）</span><div class="g3" style="grid-template-columns:1.4fr 1fr 1fr">${[['by','西元年'],['bm','月'],['bd','日']].map(([k,t])=>`<input class="in" data-k="${i}|${k}" value="${esc(l[i][k]||'')}" placeholder="${t}" inputmode="numeric" autocomplete="off" aria-label="家人 ${i+1} 出生${t}">`).join('')}</div></div>${f(i,'job','職業','自由填寫，學生或退休也可以')}${f(i,'ls','會說的語言','可填多種，用頓號分開，第一個最常說')}${f(i,'per','個性（可不填）','例如嘴硬心軟')}</div>`).join('')}${l.length<8?'<button type="button" class="btn c" style="margin:0 0 6px" data-a="kadd">＋ 再加一位家人</button>':''}<p class="dm sm">收錄 ${LALL.length} 種語言的句庫，和角色母語不同就會套用翻譯與遮罩。沒收錄的語言會先以英文呈現。</p>`;
+  return`<datalist id="rels">${RELS.map(r=>`<option value="${r}">`).join('')}</datalist>${l.map((q,i)=>`<div class="pn" style="background:var(--s1)"><div class="sec" style="margin:0 0 8px"><h3>家人 ${i+1}</h3>${l.length>1?`<button class="tr" style="margin:0" data-a="kdel:${i}">移除</button>`:''}</div>${f(i,'r','關係','例如外婆、哥哥，自由填寫','list="rels"')}${f(i,'n','名字或稱呼（可不填）','顯示在訊息裡的名字')}<div class="fld" style="margin-bottom:9px"><span>生日（年份可不填）</span><div class="g3" style="grid-template-columns:1.4fr 1fr 1fr">${[['by','西元年'],['bm','月'],['bd','日']].map(([k,t])=>`<input class="in" data-k="${i}|${k}" value="${esc(l[i][k]||'')}" placeholder="${t}" inputmode="numeric" autocomplete="off" aria-label="家人 ${i+1} 出生${t}">`).join('')}</div></div>${f(i,'job','職業（可不填）','自由填寫，學生或退休也可以')}${f(i,'ls','會說的語言','可填多種，用頓號分開，第一個最常說')}${f(i,'per','個性（可不填）','例如嘴硬心軟')}</div>`).join('')}${l.length<8?'<button type="button" class="btn c" style="margin:0 0 6px" data-a="kadd">＋ 再加一位家人</button>':''}<p class="dm sm">收錄 ${LALL.length} 種語言的句庫，和角色母語不同就會套用翻譯與遮罩。沒收錄的語言會先以英文呈現。</p>`;
 }
-const kinBad=l=>{for(let i=0;i<l.length;i++){const q=l[i];for(const[k,t]of[['r','關係'],['job','職業'],['ls','會說的語言']])if(!q[k].trim())return`家人 ${i+1} 還沒填${t}`;const e=kbErr(q);if(e)return`家人 ${i+1} ${e}`}return''};
+const kinBad=l=>{for(let i=0;i<l.length;i++){const q=l[i];for(const[k,t]of[['r','關係'],['ls','會說的語言']])if(!q[k].trim())return`家人 ${i+1} 還沒填${t}`;const e=kbErr(q);if(e)return`家人 ${i+1} ${e}`}return''};
 function kinD(){dlg(`<h2 style="margin-bottom:10px">家人設定</h2>${kinH(KE)}<button class="btn pri" data-a="ksave">儲存</button><button class="btn c" data-a="close">取消</button>`)}
 function kinApply(l){S.kin=l.map(q=>Object.fromEntries(Object.entries(q).filter(x=>x[0]!=='_o').map(([k,v])=>[k,String(v).replace(/\s+/g,' ').trim()])));for(const q of S.kin)kinL(q).forEach((x,i)=>{const c=x.c||'en';if(c!==S.p.mo&&!S.lang[c])S.lang[c]=i?12:35})}
 const kinRows=()=>S.kin.map(q=>`<dt>${esc(q.r)}${q.n?' '+esc(q.n):''}</dt><dd>${esc([kbTxt(q)?'生日 '+kbTxt(q)+(kinAge(q)===null?'':kinAge(q)<0?'（還沒出生）':`（${kinAge(q)} 歲）`):'',q.job,q.ls,q.per].filter(Boolean).join('｜'))}${jobTag(q.job)?`<br><span class="dm">加成：${jobTag(q.job)}</span>`:''}</dd>`).join('');
@@ -2037,12 +2037,12 @@ const BIO=[
 ['內向',/內向|害羞|怕生|社恐|安靜/,['你在門口深呼吸了三次，才走進人群裡。','有人記得你上次小聲說過的話，你高興了很久。','你用一張紙條，說完了不好意思開口的話。']],
 ['外向',/外向|活潑|話多|社牛|愛熱鬧/,['你跟排隊的陌生人聊成了朋友。','你一進門，房間的音量就大了一格。','你替兩個不熟的人互相介紹，現在他們有自己的群組了。']],
 ['冒失',/迷糊|冒失|健忘|路痴|天然呆/,['你找了半天的手機，就握在自己手上。','你走錯出口，發現了一家很棒的小店。','你把鹽當成糖，全家陪你喝了很多水。']]];
-const NEG=/(怕|討厭|不喜歡|不愛|不會|不吃|不喝|不養|過敏|沒有|沒養過|從不|不敢)[^，。、；\n,.;]{0,6}$/;
+const NEG=/(屬|怕|討厭|不喜歡|不愛|不會|不吃|不喝|不養|過敏|沒有|沒養過|從不|不敢)[^，。、；\n,.;]{0,6}$/;
 let bioC=['',[]];
-const bioTags=()=>{const t=S.p.bio||'';if(bioC[0]!==t)bioC=[t,BIO.filter(b=>{const g=new RegExp(b[1].source,'g');let m;while(m=g.exec(t))if(!NEG.test(t.slice(Math.max(0,m.index-12),m.index))&&!/^[^，。、；\n,.;]{0,2}過敏/.test(t.slice(m.index+m[0].length)))return true;return false})];return bioC[1]};
-const bioLine=()=>{const l=bioTags();if(!l.length)return'';const b=pick(l);return fresh(b[2],'bio'+b[0])};
+const bioTags=()=>{const t=plan(S.p.bio,S.p.name).me;if(bioC[0]!==t)bioC=[t,BIO.filter(b=>{const g=new RegExp(b[1].source,'g');let m;while(m=g.exec(t))if(!NEG.test(t.slice(Math.max(0,m.index-12),m.index))&&!/^[^，。、；\n,.;]{0,2}過敏/.test(t.slice(m.index+m[0].length)))return true;return false})];return bioC[1]};
+const bioLine=()=>{const l=bioTags().slice(),p=plan(S.p.bio,S.p.name);if(ownOpen()&&!S.abroad)l.push(['own',0,OWL.map(x=>x.replaceAll('{b}',' '+S.own.n+' ').replace(/^ /,''))]);if(p.motto&&age()>=6)l.push(['motto',0,[`你又想起那句話：${p.motto}`,`你把座右銘寫在新筆記本的第一頁：${p.motto}`,`猶豫的時候，你在心裡念了一遍：${p.motto}`]]);if(!l.length)return'';const b=pick(l);return fresh(b[2],'bio'+b[0])};
 const bioH=(v,id)=>`<textarea class="in gr bigT" rows="8" ${id} placeholder="想寫什麼都可以，沒有字數限制。例如個性、外貌、興趣、口頭禪、喜歡和害怕的東西、養的寵物、小祕密、人生目標。">${esc(v||'')}</textarea>`;
-function bioD(){dlg(`<h2 style="margin-bottom:10px">角色其他設定</h2>${bioH(S.p.bio,'id="bio" aria-label="角色其他設定"')}<p class="dm sm" style="margin-top:8px">全部內容都會跟著存檔。遊戲認得的關鍵字會出現在每日小事裡${bioTags().length?'，目前認出：'+bioTags().map(b=>b[0]).join('、'):''}。</p><button class="btn pri" data-a="biosave">儲存</button><button class="btn c" data-a="close">取消</button>`)}
+function bioD(){dlg(`<h2 style="margin-bottom:10px">角色其他設定</h2>${bioH(S.p.bio,'id="bio" aria-label="角色其他設定"')}<p class="dm sm" style="margin-top:8px">全部內容都會跟著存檔。遊戲認得的關鍵字會出現在每日小事裡${bioTags().length?'，目前認出：'+bioTags().map(b=>b[0]).join('、'):''}。</p><button class="btn pri" data-a="biosave">儲存</button><button class="btn" data-a="fills">✨ 從這段文字更新家人<small>儲存文字，並讀出每位家人的資料</small></button><button class="btn c" data-a="close">取消</button>`)}
 
 /* ---------- 家人生日 ---------- */
 function kinSay(i){const l=kinL(S.kin[i])[0];S.lk=i;const x=compose('fam',l&&l.c||(l?'en':S.p.mo),S.abroad?{}:{home:1,b:HB,k:'h'});x.k=i;return x}
@@ -2084,7 +2084,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();const kb=kbTick();S.diary=diary();
+  if(!S.need.length)trigEv();const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -2109,7 +2109,7 @@ function mig5(s){
   const d={d:0,dn:0,gu:0,evq:null,diary:'',rt:{wd:[],we:[],l:'ko'},om:{},lk:0};for(const k in d)if(s[k]===undefined)s[k]=d[k];
   if(!s.kin){const l=s.flN||LG[s.fl]||LG[s.p.mo];s.kin=[{r:'媽媽',n:'',job:'',ls:l,per:''},{r:'爸爸',n:'',job:'',ls:l,per:''}];
     ['mom','dad'].forEach((w,i)=>{for(const q of['chat','un'])if(s[q][w]){s[q]['k'+i]=s[q][w];delete s[q][w]}s.ord=s.ord.map(x=>x===w?'k'+i:x)})}
-  s.kin.forEach(q=>{for(const k of['by','bm','bd','per','n'])if(q[k]===undefined)q[k]=''});if(s.p.bio===undefined)s.p.bio='';
+  s.kin.forEach(q=>{for(const k of['by','bm','bd','per','n'])if(q[k]===undefined)q[k]=''});if(s.p.bio===undefined)s.p.bio='';if(s.own===undefined){s.own=null;s.alw=0;bioSet()}else regOwn();
   if(!s.diary)s.diary=diary();if(s.t>0&&s.ap>apMax())s.ap=apMax();
 }
 
@@ -2123,6 +2123,55 @@ function kinMove(l){const m={};l.forEach((q,i)=>{if(q._o!=null)m[q._o]=i});const
 const DK='hallyu_life_v1_draft';
 function draft(clear){try{clear?localStorage.removeItem(DK):localStorage.setItem(DK,JSON.stringify(F))}catch(e){}}
 function draftIn(){try{const d=JSON.parse(localStorage.getItem(DK));if(d&&Array.isArray(d.kin)&&d.kin.length&&Array.isArray(d.tr))F={...blank(),...d,kin:d.kin.map(q=>({...kinBlank(),...q}))}}catch(e){}}
+/* ---------- 第六部：讀懂整理好的角色設定 ---------- */
+const FLG={FR:'法國',IT:'義大利',US:'美國',KR:'韓國',TW:'台灣',JP:'日本',GB:'英國',CA:'加拿大',AU:'澳洲',DE:'德國',ES:'西班牙',HK:'香港',CN:'中國',TH:'泰國',VN:'越南',SG:'新加坡',MY:'馬來西亞',PH:'菲律賓',ID:'印尼',IN:'印度',PT:'葡萄牙',BR:'巴西',MX:'墨西哥',NZ:'紐西蘭',CH:'瑞士',BE:'比利時',NL:'荷蘭',SE:'瑞典',RU:'俄羅斯',AE:'阿聯'};
+const unFlag=t=>{const o=[],r=t.replace(/([\u{1F1E6}-\u{1F1FF}])([\u{1F1E6}-\u{1F1FF}])/gu,(m,a,b)=>{const c=String.fromCharCode(a.codePointAt(0)-127397,b.codePointAt(0)-127397);o.push(FLG[c]||c);return''}).trim();return[r,...o].filter(Boolean).join('、')};
+const MONEY=[[/歐元|歐|€|EUR/i,()=>CT.FR.cur[1]],[/韓幣|韓元|韓圜|₩|KRW|원/i,()=>1],[/新台幣|台幣|臺幣|NT\$|TWD/i,()=>CT.TW.cur[1]],[/美元|美金|US\$|USD/i,()=>CT.US.cur[1]],[/日圓|日幣|日元|JPY/i,()=>CT.JP.cur[1]],[/英鎊|£|GBP/i,()=>CT.GB.cur[1]]];
+const CU='新台幣|台幣|臺幣|歐元|歐|韓幣|韓元|韓圜|美元|美金|日圓|日幣|日元|英鎊|NT\\$|US\\$|EUR|KRW|TWD|USD|JPY|GBP|€|₩|£';
+function moneyOf(t){let sum=0,m;const g=new RegExp(`(${CU})?\\s*(\\d[\\d,]*(?:\\.\\d+)?)\\s*(萬|千)?\\s*(${CU})?`,'gi');while(m=g.exec(t)){const u=m[4]||m[1];if(!u)continue;const c=MONEY.find(x=>x[0].test(u));sum+=parseFloat(m[2].replace(/,/g,''))*({萬:1e4,千:1e3}[m[3]]||1)*c[1]()}return Math.round(sum)}
+const dateOf=t=>{const m=/(\d{4})\s*[\/\-.年]\s*(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})/.exec(t||'');return m?{by:m[1],bm:String(+m[2]),bd:String(+m[3])}:null};
+const dNum=q=>q&&q.by?+q.by*1e4+ +q.bm*100+ +q.bd:0;
+let planC=['','',null];
+function plan(text,me){ /* 把「1. 爺爺…」這種分段設定讀成資料 */
+  text=String(text||'');me=String(me||'').trim();if(planC[0]===text&&planC[1]===me&&planC[2])return planC[2];
+  const secs=[];let cur=null,pre='';for(const L of text.split(/\r?\n/)){const h=/^\s*(\d{1,2})\s*[.、．)）]\s*(\S.{0,60})$/.exec(L);if(h){cur={h:h[2].trim(),t:''};secs.push(cur)}else if(cur)cur.t+=L+'\n';else pre+=L+'\n'}
+  const get=(t,k)=>{const m=new RegExp(`(?:^|\\n)[\\s\\-•*・]*[^\\n：:]{0,12}?(?:${k})[^\\n：:]{0,40}[：:][ \\t]*([^\\n]+)`).exec(t);return m?m[1].trim():''};
+  const P0=secs.map(s=>{const par=/[（(]([^）)]+)[）)]/.exec(s.h);return{raw:s,r:s.h.replace(/[（(].*$/,'').trim(),nick:par?par[1].split(/[\/／、,，]/)[0].trim():'',full:get(s.t,'姓名|本名|名字'),d:dateOf(get(s.t,'生日|出生')),nat:unFlag(get(s.t,'國籍')),mb:(/\b[EI][NS][TF][JP]\b/i.exec(s.t)||[''])[0].toUpperCase(),ls:get(s.t,'語言').replace(/[。.]$/,''),per:get(s.t,'性格|個性'),job:get(s.t,'職業|工作')}}).filter(p=>p.full||p.d||p.ls);
+  let mi=P0.findIndex(p=>/用戶|玩家|主角|(?:角色|我)本人|^我$|^角色/.test(p.r+'\n'+p.raw.t));if(mi<0&&me)mi=P0.findIndex(p=>[p.full,p.nick].some(n=>n&&(n===me||n.includes(me)||me.includes(n))));
+  const pl=mi>=0?P0[mi]:null,bt=/(?:經營品牌|自創品牌|品牌名稱|家裡的店|店名)[：:]\s*([^\n]+)/.exec(text);let brand=null;
+  if(bt){const own=P0.findIndex(p=>p.raw.t.includes(bt[0])),src=text.slice(bt.index),pr=get(src,'價位|價格');const a=[...pr.matchAll(/(?:€|NT\$|₩|US\$|£)?\s*(\d[\d,.]*)/g)].map(m=>parseFloat(m[1].replace(/,/g,''))).filter(x=>x>0),u=MONEY.find(x=>x[0].test(pr)),k=u?u[1]():1;
+    brand={n:bt[1].replace(/[（(].*$/,'').replace(/\s*(平價|服裝|服飾|女裝|童裝).*$/,'').trim().slice(0,60)||bt[1].trim(),since:dateOf(get(src,'創立|開幕|成立')),lo:a.length>1?Math.round(Math.min(a[0],a[1])*k):5000,hi:a.length>1?Math.round(Math.max(a[0],a[1])*k):150000,ad:get(src,'地址'),own}}
+  const kin=P0.map((p,i)=>{if(i===mi)return null;let r=p.r;const sib=/姐|姊|妹|哥|弟/.test(r);if(sib&&pl&&p.d&&pl.d&&dNum(p.d)!==dNum(pl.d)){const f=/姐|姊|妹/.test(r),yg=dNum(p.d)>dNum(pl.d);r=f?(yg?'妹妹':'姊姊'):(yg?'弟弟':'哥哥')}
+    return{...kinBlank(),r,n:p.nick,...(p.d||{}),job:p.job||(brand&&brand.own===i?`${brand.n} 服裝店老闆`:sib?'學生':''),ls:p.ls,per:[p.per,p.mb,p.nat&&'國籍 '+p.nat,p.full&&'本名 '+p.full].filter(Boolean).join('，')}}).filter(Boolean);
+  const al=pl&&/[^\n]*零用錢[^\n]*/.exec(pl.raw.t),mt=pl?get(pl.raw.t,'座右銘|口頭禪|信念'):'';
+  planC=[text,me,{kin,pl,brand,alw:al?moneyOf(al[0].replace(/^.*?零用錢/,'')):0,motto:mt,me:pl?pre+pl.raw.h+'\n'+pl.raw.t:text}];return planC[2];
+}
+const planMsg=p=>[p.kin.length?`${p.kin.length} 位家人`:'',p.brand?`家裡的店 ${p.brand.n}`:'',p.alw?'每月零用錢':'',p.motto?'座右銘':''].filter(Boolean).join('、');
+function fillF(ok){ /* 開局表單：自動填入 */
+  const p=plan(F.bio,F.name);if(!p.kin.length)return toast('沒有讀到分段的家人資料。格式像「1. 爺爺」，下面寫姓名、生日、語言');
+  const has=F.kin.some(q=>q.r||q.n||q.job||q.ls);if(has&&ok!=='y')return dlg(`<h2>要換掉已經填的家人嗎？</h2><p style="margin:8px 0">會改成從文字讀到的 ${Math.min(8,p.kin.length)} 位家人。</p><button class="btn pri" data-a="fillf:y">換成文字裡的家人</button><button class="btn c" data-a="close">先不要</button>`);
+  closeD();F.kin=p.kin.slice(0,8);const a=p.pl;if(a){if(!F.name&&a.full)F.name=a.full;if(!F.by&&!F.bm&&!F.bd&&a.d)Object.assign(F,a.d);if(!F.nat&&a.nat)F.nat=a.nat;if(!F.mo){const l=a.ls.split(/[、,，\/]/)[0];F.mo=langOf(l)||''}}
+  FE={};render();const e=$('.kinS');e&&e.scrollIntoView({block:'start'});dlg(`<h2>已經填好了</h2><p style="margin:8px 0">讀到：${esc(planMsg(p))}${a?`，以及角色本人 ${esc(a.nick||a.full)}`:''}。</p><p class="dm sm">${p.kin.length>8?'家人最多 8 位，後面的沒有放進去。':''}${a?'':'沒有找到角色本人的段落，可以在那一段寫上「主角」。'}請再看一下每一格，都可以修改。居住國家、家境、父母態度和天賦還是要自己選。</p><button class="btn pri" data-a="close">看一下內容</button>`);
+}
+function fillS(){ /* 遊戲中：更新家人，先給玩家確認 */
+  S.p.bio=$('#bio').value.trim();bioSet();save('auto');const p=plan(S.p.bio,S.p.name);if(!p.kin.length)return toast('沒有讀到分段的家人資料');
+  const used=new Set(),kind=r=>/外婆|外祖母/.test(r)?'wm':/外公|外祖父/.test(r)?'wf':/奶|嬤|祖母/.test(r)?'gm':/爺|阿公|祖父/.test(r)?'gf':/媽|母/.test(r)?'m':/爸|父/.test(r)?'f':r;
+  KE=p.kin.slice(0,8).map(q=>{let o=S.kin.findIndex((k,i)=>!used.has(i)&&k.n&&k.n===q.n);if(o<0)o=S.kin.findIndex((k,i)=>!used.has(i)&&kind(k.r)===kind(q.r));if(o>=0){used.add(o);return{...q,job:q.job||S.kin[o].job,_o:o}}return q});kinD();toast('已讀到 '+KE.length+' 位家人，確認後按儲存');
+}
+function bioSet(){const p=plan(S.p.bio,S.p.name);S.alw=p.alw;if(p.brand){const od=S.own&&S.own.seen;S.own={...p.brand,seen:od||0};if(ownOpen())S.own.seen=1}else if(S.own&&!S.ward.some(i=>/^own\d/.test(i)))S.own=null;regOwn()}
+
+/* ---------- 家裡的店 ---------- */
+const OWN=[ /* 名稱|分類|圖示|色|風格|價格位置 0～1|童裝 */
+['柔棉包屁衣三件組','top','tee','#f4e7d3','p',.18,1],['小熊刺繡包屁衣','top','tee','#e9c9b5','p',.12,1],['條紋長袖 T 恤','top','tee','#aebfd6','p',.1,1],['泡泡袖棉質上衣','top','shirt','#f1d3d6','p',.16,1],['字母 M 小大學T','top','knit','#d9b44a','y',.26,1],['燈芯絨吊帶褲','bot','pants','#8a6a4f','p',.34,1],['百搭鬆緊牛仔褲','bot','pants','#7f9bbd','y',.28,1],['格紋百褶裙','bot','skirt','#7c4650','p',.27,1],['鋪棉短外套','out','coat','#b9c4a7','p',.48,1],['連帽防風外套','out','coat','#d97f5b','y',.44,1],['柔軟學步鞋','shoe','sneaker','#efe5d6','p',.25,1],['瑪莉珍童鞋','shoe','loafer','#5b2f38','p',.33,1],['針織毛線帽','acc','cap','#c96f64','p',.1,1],['迷你帆布包','bag','tote','#efe3c4','p',.12,1],
+['三個 M 刺繡 T 恤','top','tee','#fbf7ef','p',.18,0],['韓版寬肩純棉上衣','top','tee','#c4ccc0','s',.2,0],['法式條紋針織衫','top','knit','#2f4468','p',.4,0],['亞麻通勤襯衫','top','shirt','#dfe7ea','s',.42,0],['街頭短版連帽上衣','top','hoodie','#9a86b8','y',.45,0],['寬版工裝褲','bot','pants','#77775c','y',.5,0],['高腰直筒牛仔褲','bot','pants','#4f6f98','s',.48,0],['A 字棉質長裙','bot','skirt','#b98f7a','p',.44,0],['輕通勤西裝外套','out','coat','#50504f','s',.93,0],['春秋薄風衣','out','coat','#cdb994','p',.9,0],['帆布休閒鞋','shoe','sneaker','#f3efe7','s',.42,0],['棉質托特包','bag','tote','#ead9b8','p',.17,0],['珍珠髮夾組','acc','jewel','#f0e6dc','p',.06,0],['親子款棒球帽','acc','cap','#7a2f3b','y',.16,0],['全齡配件禮盒','acc','jewel','#c9a66b','l',1,0]];
+function regOwn(){if(!S.own)return;OWN.forEach((o,i)=>{const id='own'+i,q=Math.round((S.own.lo+(S.own.hi-S.own.lo)*o[5])/100)*100;IT[id]={id,b:S.own.n,n:o[0],c:o[1],i:o[2],col:o[3],s:o[4],p:q,kid:o[6]}})}
+const ownOpen=()=>!!S.own&&(!S.own.since||dNum(S.own.since)<=year()*1e4+mon()*100+dOf().getUTCDate());
+const isOwn=i=>/^own\d/.test(i.id);
+const ownItems=()=>OWN.map((_,i)=>IT['own'+i]).filter(i=>i&&!!i.kid===(age()<13)&&(age()<3||!/包屁衣|學步鞋/.test(i.n)));
+const OWL=['你在{b}幫忙摺衣服，摺到第七件時終於整齊了。','{b}來了一位老客人，她說小孩又長高了一號。','{b}的新布料到了，你摸了一遍，選出最軟的那一匹。','{b}打烊後，你在試衣鏡前跳了一段舞。','你替{b}的櫥窗換了模特兒的帽子，路人停下來看了三秒。','有人穿著{b}的上衣從你身邊走過，你忍住沒有回頭。','{b}的訂單堆到天花板，全家一起貼標籤。','你在{b}的試衣間裡寫完了作業。'];
+function ownTick(){ /* 開幕日 */
+  if(!S.own||!S.own.since||S.own.seen||dNum(S.own.since)!==year()*1e4+mon()*100+dOf().getUTCDate())return 0;S.own.seen=1;log(`${S.own.n} 開幕了`,`家裡的服裝店今天開門。${S.own.ad?'地址是 '+S.own.ad+'。':''}之後到逛街購物就看得到，每個月可以免費挑一件。`,eff({me:5,par:3}));return 1}
+const alwNow=()=>{const a=age();return a<5||a>=19||S.deb?0:Math.round(S.alw*(a<7?.25:a<13?.5:1)*(S.abroad?1.2:1))};
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -2130,13 +2179,13 @@ const AC={
   tr(id){const x=U.reg[id]||U.dreg?.[id];if(!x)return;x.r=1;const L=x.l,b=S.lang[L]||0;const el=document.getElementById('l'+id);if(el)el.outerHTML=lineH(x);if(b<84)S.lang[L]=Math.min(84,b+.4);save('auto')},
   tab(k){U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.chat=w||null;if(w)S.un[w]=0;render()},
   rep(k){const w=U.chat,m=[...S.chat[w]].reverse().find(x=>x.x);if(!m||m.rp)return;const fam=/^k\d/.test(w);m.rp={ok:'好，我知道了，謝謝！',cute:'知道啦，最喜歡你了！',late:'我晚點回你喔'}[k];const f=eff(k==='ok'?(fam?{par:2}:w==='friend'||w==='mate'||w==='hoo'?{fr:2}:{me:1}):k==='cute'?(fam?{par:1,me:2}:{fr:1,me:1}):{me:1});note(w,f.map(x=>`${x[0]} +${Math.round(x[1]*10)/10}`).join('、')||'對方已讀');after()},
-  ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,biosave(){S.p.bio=$('#bio').value.trim();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
+  ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');act(id,CITY()[id][+i])},stux(id){const v=$('#stx').value.trim();if(!v)return toast('請輸入教室名稱');S['x'+id]=v;act(id,v)},
   enr(i){const[n,k]=schoolList()[+i];enroll(n,k)},enrx(){const v=$('#scx').value.trim();if(!v)return toast('請輸入學校名稱');enroll(v,'n')},
   home(){const n=S.need.shift();if(n!=='transfer'||S.sch.st!=='in'){S.sch={...S.sch,st:'out',name:'',abs:0};if(n==='school')log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}after()},
   att(k){S.need.shift();if(k==='make'){S.sch.abs=0;log('暑期補課','整個暑假，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));grad()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
-  open:openS,shut(){U.sheet=null;render()},dist(v){U.dist=v==='net'?v:+v;U.br='';sheetR()},cat(v){U.cat=v;sheetR()},br(v){U.br=v;sheetR()},wc(v){U.wc=v;sheetR()},item:itemD,buy(a){const i=a.indexOf('|');buy(a.slice(0,i),a.slice(i+1))},
+  open:openS,shut(){U.sheet=null;render()},dist(v){U.dist=v==='net'||v==='own'?v:+v;U.br='';sheetR()},cat(v){U.cat=v;sheetR()},br(v){U.br=v;sheetR()},wc(v){U.wc=v;sheetR()},item:itemD,buy(a){const i=a.indexOf('|');buy(a.slice(0,i),a.slice(i+1))},
   wear(id){const i=IT[id];if(S.fit[i.c]===id)delete S.fit[i.c];else S.fit[i.c]=id;after()},wearnow(id){S.fit[IT[id].c]=id;closeD();toast('換好了，穿搭 '+ootd().score+' 分');after()},
   selfie:M4(selfie),chalD:chalD3,cg(k){U.cg=k;chalD3()},mate(i){mateD(+i)},mact,q:qGo,tap:tapGo,qskip(){popQ();after()},chal:M4(chal),chalx(){M4(chal)($('#chx').value)},
   fo(i){S.forum[+i].op=1;render()},fr(a){const[i,k]=a.split('|');S.forum[+i].dn=1;const f=eff(k==='take'?{ac:1.5,ch:1.5,me:-3}:{me:4});toast(f.map(x=>x[0]+' '+(x[1]>0?'+':'')+Math.round(x[1]*10)/10).join('，'));after()},
