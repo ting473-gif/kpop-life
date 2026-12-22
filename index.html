@@ -34,7 +34,7 @@ h1,h2,h3,p{margin:0}h2{font-size:19px;line-height:1.35}h3{font-size:15px}
 .stats small{display:block;font-weight:400;font-size:12px;color:var(--dm)}
 .bar{height:4px;border-radius:2px;background:var(--s3);margin-top:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
 .more{margin-top:10px;padding-top:9px;border-top:1px solid var(--ln);max-height:52vh;overflow:auto}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}.kv dt{color:var(--dm)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:fit-content(45%) 1fr;gap:3px 12px;font-size:13px}.kv dt{color:var(--dm)}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere}
 .lg{display:grid;grid-template-columns:74px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin-top:4px}.lg .bar{margin:0;height:6px}
 .lgs{display:flex;gap:3px 12px;flex-wrap:wrap;width:100%;margin-top:7px;font-size:12px;color:var(--dm)}.lgs b{color:var(--tx)}
 /* 分頁列 */
@@ -87,6 +87,8 @@ h1,h2,h3,p{margin:0}h2{font-size:19px;line-height:1.35}h3{font-size:15px}
 #toast{position:absolute;left:16px;right:16px;bottom:88px;background:#f5eff8;color:#1c1626;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;text-align:center}#toast.on{opacity:1}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}td{padding:4px 0;border-bottom:1px solid var(--s3)}td:last-child{text-align:right;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{overflow-wrap:anywhere}textarea.gr{resize:none;overflow:hidden;line-height:1.5;display:block}.sec h3,.pn h2{min-width:0}
 </style>
 </head>
 <body>
@@ -998,15 +1000,15 @@ function formH(){
   return`<div class="scroll" style="padding-top:calc(22px + env(safe-area-inset-top))">
   <h1 style="font-size:27px;line-height:1.3">真實韓娛<br>全人生模擬器</h1><p class="dm" style="margin:8px 0 18px">從出生的第一聲哭開始。以下資料全部由你決定。</p>
   ${SLOTS.some(s=>store.get(SK+s))?`<button class="btn c" style="margin:0 0 18px" data-a="saves">📂 讀取之前的存檔</button>`:''}
-  ${fld('name','姓名',inp('name','角色的本名','maxlength="20"'))}
-  <div class="fld"><span>出生年月日</span><div class="g3" style="grid-template-columns:1.4fr 1fr 1fr">${inp('by','西元年','inputmode="numeric" maxlength="4" aria-label="出生年"')}${inp('bm','月','inputmode="numeric" maxlength="2" aria-label="出生月"')}${inp('bd','日','inputmode="numeric" maxlength="2" aria-label="出生日"')}</div>${FE.by?`<div class="er">${FE.by}</div>`:''}</div>
-  ${fld('nat','國籍',inp('nat','自由填寫，雙重國籍也可以','maxlength="24"'))}
+  ${fld('name','姓名',inp('name','角色的本名',''))}
+  <div class="fld"><span>出生年月日</span><div class="g3" style="grid-template-columns:1.4fr 1fr 1fr">${inp('by','西元年','inputmode="numeric" aria-label="出生年"')}${inp('bm','月','inputmode="numeric" aria-label="出生月"')}${inp('bd','日','inputmode="numeric" aria-label="出生日"')}</div>${FE.by?`<div class="er">${FE.by}</div>`:''}</div>
+  ${fld('nat','國籍',inp('nat','自由填寫，雙重國籍也可以',''))}
   ${fld('mo','角色母語',sel('mo',LALL.map(l=>[l,LG[l]])))}
   ${fld('ct','目前居住國家',sel('ct',[...Object.entries(CT).map(([k,v])=>[k,v.n]),['X','其他國家（自行輸入）']]))}
-  ${F.ct==='X'?fld('cn','國家名稱',inp('cn','輸入國家','maxlength="20"'))+fld('cl','當地人主要說的語言',sel('cl',LLOC.map(l=>[l,LG[l]]))):''}
+  ${F.ct==='X'?fld('cn','國家名稱',inp('cn','輸入國家',''))+fld('cl','當地人主要說的語言',sel('cl',LLOC.map(l=>[l,LG[l]]))):''}
   ${F.ct&&cities?fld('city','居住城市',sel('city',[...cities.map(x=>[x,x]),['X','其他城市（自行輸入）']])):''}
-  ${F.ct==='X'||F.city==='X'?fld('cityx','城市名稱',inp('cityx','輸入城市','maxlength="20"')):''}
-  ${F.ct?fld('area','居住區域',inp('area',(CT[F.ct]?.ct[F.city]?.a)||'輸入區域或街區','maxlength="20"')):''}
+  ${F.ct==='X'||F.city==='X'?fld('cityx','城市名稱',inp('cityx','輸入城市','')):''}
+  ${F.ct?fld('area','居住區域',inp('area',(CT[F.ct]?.ct[F.city]?.a)||'輸入區域或街區','')):''}
   <div class="fld"><span>家人</span>${kinH(F.kin)}${FE.kin?`<div class="er">${FE.kin}</div>`:''}</div>
   <div class="fld"><span>家境</span>${seg('w',[['poor','清寒'],['ok','小康'],['rich','富裕']])}${FE.w?`<div class="er">${FE.w}</div>`:''}</div>
   <div class="fld"><span>父母對演藝路的態度</span>${seg('att',[['20','強烈反對'],['50','觀望'],['80','全力支持']])}${FE.att?`<div class="er">${FE.att}</div>`:''}</div>
@@ -1163,7 +1165,7 @@ function act0(id,arg,free){
   if(id==='cb'&&!arg)return cbD();
   if(id==='song')return arg?songDo(arg):songD();
   if(id==='ad')return arg?adGo(arg):adD();
-  if(id==='move'&&!arg)return dlg(`<h2>搬到首爾</h2><p style="margin:8px 0">居住地會改成韓國首爾，商店、學校、教室和 NPC 語言都會跟著改變。</p><label class="fld"><span>想住在哪一區</span><input class="in" id="mv" placeholder="自由填寫" maxlength="20"></label><button class="btn pri" data-a="move">搬過去</button><button class="btn c" data-a="close">先不要</button>`);
+  if(id==='move'&&!arg)return dlg(`<h2>搬到首爾</h2><p style="margin:8px 0">居住地會改成韓國首爾，商店、學校、教室和 NPC 語言都會跟著改變。</p><label class="fld"><span>想住在哪一區</span><input class="in" id="mv" placeholder="自由填寫"></label><button class="btn pri" data-a="move">搬過去</button><button class="btn c" data-a="close">先不要</button>`);
   if(id==='trans'){const n={e:0,m:1,h:2}[stg()];if(S.edu<n)return toast('學歷還不夠，先通過檢定考');S.need.unshift('transfer');closeD();return render()}
   if(id==='gedt'){if(S.once.gedt||S.loc.c==='KR'&&![4,8].includes(mon()))return toast('韓國檢定考在 4 月和 8 月舉行');SC=0;S.once.gedt=1;S.ap--;gedTake();return after()}
   let e={},ttl='',txt='',who,x;const loc=C().l,k=S.st>35?1:.7,f=v=>v*k;
@@ -1198,12 +1200,12 @@ function act0(id,arg,free){
 function studio(id){
   const X=CITY(),l=X[id]||[],d=id==='dance';
   dlg(`<h2>選擇${d?'舞蹈':'歌唱'}教室</h2><p class="dm sm">${esc(S.loc.city)}，${payer()}</p>${l.map((n,i)=>`<button class="btn" data-a="stu:${id}|${i}">${esc(n)}</button>`).join('')}${X.gen&&X.gen[id]?'<p class="sm dm" style="margin-top:8px">這座城市沒有收錄現實教室，名稱依當地命名規則產生。你也可以填入自己知道的教室。</p>':''}
-  <label class="fld" style="margin-top:12px"><span>自行輸入教室名稱</span><input class="in" id="stx" maxlength="30" placeholder="教室名稱" value="${esc(S['x'+id]||'')}"></label><button class="btn pri" data-a="stux:${id}">去這間上課</button><button class="btn c" data-a="close">取消</button>`);
+  <label class="fld" style="margin-top:12px"><span>自行輸入教室名稱</span><input class="in" id="stx" placeholder="教室名稱" value="${esc(S['x'+id]||'')}"></label><button class="btn pri" data-a="stux:${id}">去這間上課</button><button class="btn c" data-a="close">取消</button>`);
 }
 /* ---------- 自由輸入 ---------- */
 const FR=[[/翹課|請假|逃課|蹺課/,'skip'],[/檢定考?|檢定/,'gedp'],[/韓文|韓語|한국어/,'lang','ko'],[/英文|英語/,'lang','en'],[/日文|日語/,'lang','ja'],[/寫歌|作曲|作詞|編曲|鋼琴|吉他/,'song'],[/徵選|試鏡|海選|audition/i,'aud'],[/回歸|打歌/,'cb'],[/直播/,'live'],[/簽售|簽名會/,'sign'],[/巡演|巡迴/,'gig'],[/選秀|生存戰/,'pitch'],[/rap|饒舌|嘻哈/i,'rap'],[/鏡頭|表情管理/,'cam'],[/童模|拍照|模特|型錄/,'model'],[/跳舞|舞蹈|練舞|街舞|dance/i,'dance'],[/唱|聲樂|發聲/,'vocal'],[/念書|讀書|唸書|功課|作業|複習|考試/,'study'],[/演戲|表演|台詞|戲劇/,'act'],[/朋友|同學|出去玩|逛夜市/,'hang'],[/爸|媽|家人|奶奶|爺爺|阿嬤|阿公|外婆|外公|弟|妹|哥|姊/,'home'],[/睡|休息|放鬆|躺/,'rest'],[/練習/,'street']];
 function free(){
-  const t=U.free.trim();if(!t)return toast('先寫下你想做的事');
+  const t=U.free.trim().replace(/\s+/g,' ');if(!t)return toast('先寫下你想做的事');
   if(/自殺|想死|去死|自殘|自傷|割腕|輕生|不想活|結束生命|了結/.test(t)){U.free='';render();return dlg(`<h2>先暫停一下遊戲</h2><p style="margin:10px 0">遊戲不會演出這個內容。如果這句話也有一點是你現在的感受，你值得被好好聽見。你現在安全嗎？可以的話，先找一個你信任的人陪你，或直接打電話給專業的人聊聊。</p><p>台灣：1925 安心專線、1995 生命線<br>韓國：109<br>日本：0120-279-338<br>香港：18111<br>美國、加拿大：988<br>其他地區：findahelpline.com<br>有立即危險時，請撥打當地緊急電話。</p><button class="btn pri" data-a="close">回到遊戲</button>`)}
   if(/絕食|催吐|斷食|瀉藥|不吃飯|節食|減肥/.test(t)){U.free='';log('老師攔住了你','老師說，跳得久的人都是好好吃飯、好好睡覺的人。這個計畫沒有執行。如果你自己也正為飲食或身材感到痛苦，請和信任的大人或醫師聊聊。');return after()}
   if(/性愛|做愛|上床|裸|情色|毒品|吸毒|殺人|放火/.test(t)){return toast('這個內容不會在遊戲裡發生，換一個想做的事吧')}
@@ -1279,7 +1281,7 @@ function needH(){
   const n=S.need[0],x=CITY();
   if(n==='school'||n==='transfer'){const lv=stg(),ok=S.edu>={e:0,m:1,h:2}[lv],l=schoolList();
     return`<div class="pn"><h2>${n==='transfer'?'選擇轉入的學校':'選擇'+STN[lv]}</h2><p class="dm sm" style="margin-top:4px">${esc(S.loc.city)}，評分制度為${GN[C().g]}。</p>${S.artFail?`<p class="sm" style="color:var(--no);margin-top:6px">${esc(S.artFail)} 實技考未通過，請改選其他學校或再考一次。</p>`:''}
-    ${ok?`${l.map(([s,k],i)=>`<button class="btn" data-a="enr:${i}">${esc(s)}${k==='a'?'<small>藝術學校，需要實技考</small>':k==='i'?'<small>外僑學校，'+GN[gsys(s)]+'，學費較高</small>':x.gen&&x.gen[lv]&&k==='n'?'<small>依當地命名規則產生</small>':''}</button>`).join('')}<label class="fld" style="margin:14px 0 0"><span>自行輸入學校名稱</span><input class="in" id="scx" maxlength="40" placeholder="${l.length?'想念的其他學校':'輸入你所在城市的真實學校'}"></label><button class="btn c" data-a="enrx">就讀這間學校</button>`:`<p style="margin-top:10px">你還沒有取得上一階段學歷，需要先通過${esc(C().ged)}。</p>`}
+    ${ok?`${l.map(([s,k],i)=>`<button class="btn" data-a="enr:${i}">${esc(s)}${k==='a'?'<small>藝術學校，需要實技考</small>':k==='i'?'<small>外僑學校，'+GN[gsys(s)]+'，學費較高</small>':x.gen&&x.gen[lv]&&k==='n'?'<small>依當地命名規則產生</small>':''}</button>`).join('')}<label class="fld" style="margin:14px 0 0"><span>自行輸入學校名稱</span><input class="in" id="scx" placeholder="${l.length?'想念的其他學校':'輸入你所在城市的真實學校'}"></label><button class="btn c" data-a="enrx">就讀這間學校</button>`:`<p style="margin-top:10px">你還沒有取得上一階段學歷，需要先通過${esc(C().ged)}。</p>`}
     <button class="btn c" data-a="home">${n==='transfer'?(S.sch.st==='in'?'留在原校':'先不入學'):'不入學，在家自學準備檢定考'}</button></div>`}
   if(n==='att')return`<div class="pn"><h2>出席天數不足</h2><p style="margin-top:6px">這學年的出勤率是 ${Math.round(100-S.sch.abs)}%，低於三分之二。學校通知你無法直接升級。</p><button class="btn" data-a="att:make">參加暑期補課<small>體力 -25，補足出席天數</small></button><button class="btn" data-a="att:out">退學，改考檢定考<small>${esc(C().ged)}</small></button></div>`;
   if(n==='q')return qH();const nx=need2(n);if(nx)return nx;
@@ -1293,7 +1295,7 @@ function schedH(){
   return`${S.over?'':dayH()}${m}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>今日穿搭 ${ootd().score} 分</small></button></div>
   ${lock?'':`<div class="sec"><h3>今天的行動</h3><span class="sm dm">剩 ${S.ap} 次 <span class="ap">${Array.from({length:apMax()},(_,i)=>`<i class="${i<S.ap?'':'u'}"></i>`).join('')}</span></span></div>
   <div class="g2">${acts().map(a=>`<button class="btn" ${a.x||S.ap<1&&!FREE.has(a.id)?'disabled':''} data-a="act:${a.id}">${a.i} ${a.n}<small>${esc(a.d)}</small></button>`).join('')}</div>
-  <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><input class="in" id="free" maxlength="60" placeholder="寫下你想做的任何事" value="${esc(U.free)}" enterkeyhint="send"><button class="btn pri" style="width:76px;margin:0;flex:none" data-a="free">去做</button></div>
+  <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
   ${mateH()}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
   <div class="sec"><h3>人生紀錄</h3></div>${logH()||'<p class="dm sm">你的故事會寫在這裡。</p>'}`;
@@ -1309,17 +1311,17 @@ function forumH(){
   ${S.forum.map((p,i)=>`<div class="post"><p class="sm dm num">${p.src}　瀏覽 ${p.v.toLocaleString()}${p.me?'　<span style="color:var(--ac)">和你有關</span>':''}</p><div style="font-weight:700;margin-top:3px">${lineH(p.x)}</div>${p.op?`<div class="cm">${p.cm.map((x,j)=>bub('匿名 '+(j+1),x)).join('')}${p.me&&!p.dn?`<div class="g2" style="margin-top:10px"><button class="btn c" data-a="fr:${i}|take">記下有用的建議</button><button class="btn c" data-a="fr:${i}|leave">關掉去散步</button></div>`:''}</div>`:`<button class="tr" data-a="fo:${i}">看 ${p.cm.length} 則留言</button>`}</div>`).join('')}`;
 }
 function render(){
-  U.reg={};const app=$('#app');if(!S){document.body.dataset.tab='s';const y=$('#main .scroll')?.scrollTop||0;$('#top').innerHTML='';$('#nav').hidden=true;$('#nav').style.display='none';$('#top').style.display='none';$('#main').innerHTML=formH();$('#main .scroll').scrollTop=y;return}
+  U.reg={};const app=$('#app');if(!S){document.body.dataset.tab='s';const y=$('#main .scroll')?.scrollTop||0;$('#top').innerHTML='';$('#nav').hidden=true;$('#nav').style.display='none';$('#top').style.display='none';$('#main').innerHTML=formH();fitT();$('#main .scroll').scrollTop=y;return}
   $('#top').style.display='';$('#nav').style.display='';document.body.dataset.tab=U.tab;$('#app').style.setProperty('--ac',U.tab==='a'&&AP[U.app]?AP[U.app][2]:'');if(U.tab!=='a')$('#app').style.removeProperty('--ac');const mt=$('.more')?.scrollTop||0;$('#top').innerHTML=topH();if($('.more'))$('.more').scrollTop=mt;
   const nf=S.forum.filter(x=>x.me&&!x.op).length,la=AP[S.last]&&!lockOf(S.last)?S.last:'kakao',un=Object.keys(AP).filter(a=>!lockOf(a)&&AP[a][3]!=='sys').reduce((n,a)=>n+unOf(a),0);
   $('#nav').innerHTML=[['s','📅','行程',0],['h','📱','App 主畫面',un],['a',AP[la][1],AP[la][0],unOf(la)],['f','🔥','論壇',nf]].map(([k,i,n,b])=>`<button class="${U.tab===k?'on':''}" data-a="${k==='a'?'app:'+la:'tab:'+k}" ${U.tab===k?'aria-current="page"':''}><i>${i}</i>${n}${b?`<span class="bdg">${b>99?'99+':b}</span>`:''}</button>`).join('');
   const key=U.tab+(U.app||'')+(U.chat||''),y=U.key===key?$('#main .scroll')?.scrollTop||0:0;U.key=key;
-  $('#main').innerHTML=`<div class="scroll">${{s:schedH,h:homeH,a:appH,f:forumH}[U.tab]()}</div>`;const sc=$('#main .scroll');sc.scrollTop=U.tab==='a'&&U.chat&&y===0?1e6:y;
+  $('#main').innerHTML=`<div class="scroll">${{s:schedH,h:homeH,a:appH,f:forumH}[U.tab]()}</div>`;fitT();const sc=$('#main .scroll');sc.scrollTop=U.tab==='a'&&U.chat&&y===0?1e6:y;
   sheetR();if(U.showEnd){U.showEnd=0;endD()}
 }
 function sheetR(){const s=$('#sheet');if(!U.sheet){s.className='';s.innerHTML='';return}const y=s.className&&U.sk===U.sheet?$('#sheet .scroll')?.scrollTop||0:0;U.sk=U.sheet;s.className='on';s.innerHTML=`<div class="sh"><h2>${{shop:'逛街購物',ward:'我的衣櫃',aud:'公司徵選'}[U.sheet]}</h2>${U.sheet==='aud'?'<span hidden></span>':''}<button class="icb" data-a="open:${U.sheet==='shop'?'ward':'shop'}" aria-label="${U.sheet==='shop'?'衣櫃':'逛街'}">${U.sheet==='shop'?'👗':'🛍️'}</button><button class="icb" data-a="shut" aria-label="關閉">✕</button></div><div class="scroll">${U.sheet==='shop'?shopH():U.sheet==='aud'?audH():wardH()}</div>`;$('#sheet .scroll').scrollTop=y}
 function openS(k){U.sheet=k;if(k==='shop')U.shopx=say('c_hi',C().l);render()}
-function dlg(h){if(QUIET)return;$('#dlg').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('#dlg').className='on'}
+function dlg(h){if(QUIET)return;$('#dlg').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('#dlg').className='on';fitT()}
 function closeD(){if(QUIET)return;$('#dlg').className='';$('#dlg').innerHTML=''}
 let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(tt);tt=setTimeout(()=>e.className='',2200)}
 
@@ -1524,7 +1526,7 @@ function need2(n){
   if(n==='visa'){const m=age()<18;return`<div class="pn"><h2>赴韓文件</h2><p style="margin-top:6px">練習階段不能有收入，先用 D-4 系列研修資格入境；確定出道、開始有收入時，再換成 E-6-1 藝術興演簽證。</p><table><tr><td>護照與申請書</td><td>必備</td></tr>${m?'<tr><td>監護人同意書</td><td>未滿 18 歲必備</td></tr>':''}<tr><td>${S.co_?'公司研修計畫書':'研修機構入學許可'}</td><td>必備</td></tr><tr><td>外國人登錄證</td><td>入境 90 天內辦理</td></tr></table><p class="dm sm" style="margin-top:8px">流程為遊戲簡化版，實際規定以韓國出入境機關公告為準。</p><button class="btn" data-a="visa:help">請${S.co_?'公司和':''}家人一起準備<small>費用 ${fmt(150000)}，父母支持提升</small></button><button class="btn" data-a="visa:self">自己跑完全部流程<small>省錢，韓文不好會很吃力</small></button></div>`}
   if(n==='showinv'){const h=SHOWS[S.sv];return`<div class="pn"><h2>電視台選秀邀請：${h.n}</h2><p style="margin-top:6px">${h.mode}，${h.size} 人參賽，前 ${h.seat} 名以${h.kind}出道。${S.gd?`本季選拔${S.gd}成員。`:''}</p><table class="num"><tr><td>韓國票</td><td>${h.w[0]*100}%</td></tr><tr><td>海外國際票</td><td>${h.w[1]*100}%</td></tr>${h.w[2]?`<tr><td>製作團隊評分</td><td>${h.w[2]*100}%</td></tr>`:''}</table><button class="btn pri" data-a="shinv:yes">參加</button><button class="btn" data-a="shinv:no">留在公司繼續練習</button></div>`}
   if(n==='show')return showH();if(n==='cris')return crisH();
-  if(n==='debut')return`<div class="pn"><h2>出道確定</h2><p style="margin-top:6px">${S.pend.kind==='限定團'?'你將以限定團出道，活動約兩年半，之後回到原公司。':S.pend.kind+'，合約七年。'}${isF()?`簽證會換成 E-6-1 藝術興演${age()<18?'，監護人同意書已重新簽署':''}。`:''}</p>${bub('韓國經紀人',S.dbx||(S.dbx=say('deb')))}<label class="fld" style="margin:14px 0 0"><span>你們的團名</span><input class="in" id="gn" maxlength="24" placeholder="由你決定"></label><button class="btn pri" data-a="debut">站上出道舞台</button></div>`;
+  if(n==='debut')return`<div class="pn"><h2>出道確定</h2><p style="margin-top:6px">${S.pend.kind==='限定團'?'你將以限定團出道，活動約兩年半，之後回到原公司。':S.pend.kind+'，合約七年。'}${isF()?`簽證會換成 E-6-1 藝術興演${age()<18?'，監護人同意書已重新簽署':''}。`:''}</p>${bub('韓國經紀人',S.dbx||(S.dbx=say('deb')))}<label class="fld" style="margin:14px 0 0"><span>你們的團名</span><input class="in" id="gn" placeholder="由你決定"></label><button class="btn pri" data-a="debut">站上出道舞台</button></div>`;
   if(n==='post'){const x=S.poach&&cp(S.poach);return`<div class="pn"><h2>節目之後</h2><p style="margin-top:6px">你帶著 ${S.fan.toLocaleString()} 位粉絲離開攝影棚。</p>${x?bub(x.n+' 選角負責人',S.pox):''}<button class="btn" data-a="post:back">回到 ${esc(S.co_)}<small>人氣讓出道門檻降低</small></button>${x?`<button class="btn" data-a="post:go">轉到 ${esc(x.n)}<small>與原公司協議終止合約，債務結清</small></button>`:''}</div>`}
   if(n==='renew'){const l=S.deb.kind==='限定團';return`<div class="pn"><h2>${l?'限定團活動結束':'合約到期'}</h2><p style="margin-top:6px">${esc(S.deb.g)} 的最後一場舞台，沒有人想先離開。</p>${l?`<button class="btn" data-a="renew:back">回到 ${esc(S.co_)}，準備再次出道</button>`:'<button class="btn" data-a="renew:stay">和團員一起續約三年<small>簽約金依人氣計算</small></button><button class="btn" data-a="renew:go">離開公司，重新開始</button>'}</div>`}
   return'';
@@ -1646,7 +1648,7 @@ const catH=()=>S.cat.length?`<div class="sec"><h3>KOMCA 創作曲</h3><span clas
 
 /* ---------- 現實團體 Challenge ---------- */
 function chalD3(){
-  const T=U.cg||'g',real=!!S.deb;dlg(`<h2>和誰拍 Challenge？</h2><p class="dm sm">${real?'對方回覆後會一起拍，雙方粉絲都看得到。':'出道後才能真的合拍，現在會發布跟跳版。'}</p><div class="g2" style="margin:10px 0">${[['g','女團'],['b','男團']].map(x=>`<button class="chip ${T===x[0]?'on':''}" style="text-align:center" data-a="cg:${x[0]}">${x[1]}</button>`).join('')}</div><div class="g2">${RG[T].map(g=>`<button class="btn" data-a="chal:${esc(g)}">${esc(g)}${S.bond[g]?`<small>${S.bond[g]>=3?'好友團':'合作過 '+S.bond[g]+' 次'}</small>`:''}</button>`).join('')}</div><label class="fld" style="margin-top:12px"><span>其他團體</span><input class="in" id="chx" maxlength="30" placeholder="自行輸入"></label><button class="btn c" data-a="chalx">拍這一團的</button><button class="btn c" data-a="close">取消</button>`);
+  const T=U.cg||'g',real=!!S.deb;dlg(`<h2>和誰拍 Challenge？</h2><p class="dm sm">${real?'對方回覆後會一起拍，雙方粉絲都看得到。':'出道後才能真的合拍，現在會發布跟跳版。'}</p><div class="g2" style="margin:10px 0">${[['g','女團'],['b','男團']].map(x=>`<button class="chip ${T===x[0]?'on':''}" style="text-align:center" data-a="cg:${x[0]}">${x[1]}</button>`).join('')}</div><div class="g2">${RG[T].map(g=>`<button class="btn" data-a="chal:${esc(g)}">${esc(g)}${S.bond[g]?`<small>${S.bond[g]>=3?'好友團':'合作過 '+S.bond[g]+' 次'}</small>`:''}</button>`).join('')}</div><label class="fld" style="margin-top:12px"><span>其他團體</span><input class="in" id="chx" placeholder="自行輸入"></label><button class="btn c" data-a="chalx">拍這一團的</button><button class="btn c" data-a="close">取消</button>`);
 }
 function chalDo(g,where){
   g=(g||'').trim();if(!g)return toast('請選擇或輸入團體名稱');if(!where){if(S.chal>=1)return toast('這個月已經拍過了');if(S.st<12)return toast('體力不足');S.chal++}closeD();
@@ -1971,12 +1973,12 @@ const jobTag=j=>JOB.filter(x=>x[0].test(j)).map(x=>x[1]).slice(0,2).join('、');
 let KE=null; /* 正在編輯的家人清單 */
 const RELS=['媽媽','爸爸','外婆','外公','奶奶','爺爺','姊姊','哥哥','妹妹','弟弟','阿姨','叔叔','繼母','繼父','養母','養父','監護人'];
 function kinH(l){
-  const f=(i,k,t,ph,x='')=>`<label class="fld" style="margin-bottom:9px"><span>${t}</span><input class="in" data-k="${i}|${k}" value="${esc(l[i][k])}" placeholder="${ph}" maxlength="${k==='ls'?60:20}" autocomplete="off" ${x}></label>`;
+  const f=(i,k,t,ph,x='')=>`<label class="fld" style="margin-bottom:9px"><span>${t}</span>${k==='r'?`<input class="in" data-k="${i}|${k}" value="${esc(l[i][k])}" placeholder="${ph}" autocomplete="off" ${x}>`:`<textarea class="in gr" rows="1" data-k="${i}|${k}" placeholder="${ph}" autocomplete="off">${esc(l[i][k])}</textarea>`}</label>`;
   return`<datalist id="rels">${RELS.map(r=>`<option value="${r}">`).join('')}</datalist>${l.map((q,i)=>`<div class="pn" style="background:var(--s1)"><div class="sec" style="margin:0 0 8px"><h3>家人 ${i+1}</h3>${l.length>1?`<button class="tr" style="margin:0" data-a="kdel:${i}">移除</button>`:''}</div>${f(i,'r','關係','例如外婆、哥哥，自由填寫','list="rels"')}${f(i,'n','名字或稱呼（可不填）','顯示在訊息裡的名字')}${f(i,'job','職業','自由填寫，學生或退休也可以')}${f(i,'ls','會說的語言','可填多種，用頓號分開，第一個最常說')}${f(i,'per','個性（可不填）','例如嘴硬心軟')}</div>`).join('')}${l.length<8?'<button type="button" class="btn c" style="margin:0 0 6px" data-a="kadd">＋ 再加一位家人</button>':''}<p class="dm sm">收錄 ${LALL.length} 種語言的句庫，和角色母語不同就會套用翻譯與遮罩。沒收錄的語言會先以英文呈現。</p>`;
 }
 const kinBad=l=>{for(let i=0;i<l.length;i++){const q=l[i];for(const[k,t]of[['r','關係'],['job','職業'],['ls','會說的語言']])if(!q[k].trim())return`家人 ${i+1} 還沒填${t}`}return''};
 function kinD(){dlg(`<h2 style="margin-bottom:10px">家人設定</h2>${kinH(KE)}<button class="btn pri" data-a="ksave">儲存</button><button class="btn c" data-a="close">取消</button>`)}
-function kinApply(l){S.kin=l.map(q=>({...q}));for(const q of S.kin)kinL(q).forEach((x,i)=>{const c=x.c||'en';if(c!==S.p.mo&&!S.lang[c])S.lang[c]=i?12:35})}
+function kinApply(l){S.kin=l.map(q=>Object.fromEntries(Object.entries(q).map(([k,v])=>[k,String(v).replace(/\s+/g,' ').trim()])));for(const q of S.kin)kinL(q).forEach((x,i)=>{const c=x.c||'en';if(c!==S.p.mo&&!S.lang[c])S.lang[c]=i?12:35})}
 const kinRows=()=>S.kin.map(q=>`<dt>${esc(q.r)}${q.n?' '+esc(q.n):''}</dt><dd>${esc([q.job,q.ls,q.per].filter(Boolean).join('｜'))}${jobTag(q.job)?`<br><span class="dm">加成：${jobTag(q.job)}</span>`:''}</dd>`).join('');
 
 /* ---------- 每日小事 ---------- */
@@ -2052,6 +2054,8 @@ function mig5(s){
   if(!s.diary)s.diary=diary();if(s.t>0&&s.ap>apMax())s.ap=apMax();
 }
 
+function fitT(r){for(const t of (r||document).querySelectorAll('textarea.gr')){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}}
+
 /* ---------- 事件 ---------- */
 const AC={
   seg(a){const[k,v]=a.split('|');F[k]=v;render()},trait(k){F.tr=F.tr.includes(k)?F.tr.filter(x=>x!==k):F.tr.length<2?[...F.tr,k]:(toast('最多選兩項'),F.tr);render()},birth,
@@ -2068,14 +2072,14 @@ const AC={
   wear(id){const i=IT[id];if(S.fit[i.c]===id)delete S.fit[i.c];else S.fit[i.c]=id;after()},wearnow(id){S.fit[IT[id].c]=id;closeD();toast('換好了，穿搭 '+ootd().score+' 分');after()},
   selfie:M4(selfie),chalD:chalD3,cg(k){U.cg=k;chalD3()},mate(i){mateD(+i)},mact,q:qGo,tap:tapGo,qskip(){popQ();after()},chal:M4(chal),chalx(){M4(chal)($('#chx').value)},
   fo(i){S.forum[+i].op=1;render()},fr(a){const[i,k]=a.split('|');S.forum[+i].dn=1;const f=eff(k==='take'?{ac:1.5,ch:1.5,me:-3}:{me:4});toast(f.map(x=>x[0]+' '+(x[1]>0?'+':'')+Math.round(x[1]*10)/10).join('，'));after()},
-  stage(){dlg(`<h2>藝名</h2><label class="fld" style="margin-top:10px"><input class="in" id="sgn" maxlength="16" value="${esc(S.p.stage)}" placeholder="留空就使用本名"></label><button class="btn pri" data-a="stageok">確定</button><button class="btn c" data-a="close">取消</button>`)},stageok(){S.p.stage=$('#sgn').value.trim();closeD();after()},
+  stage(){dlg(`<h2>藝名</h2><label class="fld" style="margin-top:10px"><input class="in" id="sgn" value="${esc(S.p.stage)}" placeholder="留空就使用本名"></label><button class="btn pri" data-a="stageok">確定</button><button class="btn c" data-a="close">取消</button>`)},stageok(){S.p.stage=$('#sgn').value.trim();closeD();after()},
   saves:savesD,save(s){const ok=save(s);savesD();toast(ok?'已存到欄位 '+s:'無法儲存，請改用存檔碼')},load(s){load(peek(s))},
   exp(){const v=enc(S);$('#code').value=v;$('#code').select();navigator.clipboard?.writeText(v).then(()=>toast('存檔碼已複製')).catch(()=>toast('請手動複製存檔碼'))||toast('請手動複製存檔碼')},imp(){try{load(dec($('#code').value.trim()))}catch(e){toast('存檔碼不完整，請重新貼上')}},
   k5s(){S.k5=!S.k5;save('auto');setD()},set:setD,app:openApp,soc:M4(soc),reset(){dlg('<h2>要重新投胎嗎？</h2><p style="margin:8px 0">目前的人生會離開畫面。欄位 1～3 的存檔不受影響，自動存檔會在新的人生開始後被覆蓋。</p><button class="btn pri" data-a="reset2">回到開局表單</button><button class="btn c" data-a="close">取消</button>')},reset2(){S=null;U={tab:'s',reg:{},free:'',chat:null};F=blank();FE={};closeD();render()},
   close:closeD,end:endD
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target.id==='dlg')closeD();return}if(b.disabled)return;const s=b.dataset.a,i=s.indexOf(':');const f=AC[i<0?s:s.slice(0,i)];f&&f(i<0?undefined:s.slice(i+1))});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){const[i,k]=t.dataset.k.split('|');const l=S?KE:F.kin;if(l&&l[i])l[i][k]=t.value}else if(t.id==='free')U.free=t.value;else if(t.dataset.f&&t.tagName==='INPUT'){F[t.dataset.f]=t.value;}});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('gr')){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}if(t.dataset.k){const[i,k]=t.dataset.k.split('|');const l=S?KE:F.kin;if(l&&l[i])l[i][k]=t.value}else if(t.id==='free')U.free=t.value;else if(t.dataset.f&&t.tagName==='INPUT'){F[t.dataset.f]=t.value;}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f&&t.tagName==='SELECT'){F[t.dataset.f]=t.value;if(t.dataset.f==='ct'){F.city='';F.cityx=''}render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='free'){e.preventDefault();free()}if(e.key==='Escape')closeD()});
 render();
