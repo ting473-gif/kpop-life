@@ -1246,8 +1246,7 @@ const prof=l=>l===S.p.mo?100:(S.lang[l]||0);
 const attd=()=>S.par<35?'強烈反對':S.par<65?'觀望':'全力支持';
 const fmt=k=>{const[u,r]=C().cur;const v=Math.round(k/r);const n=Math.abs(v);return(v<0?'-':'')+u+(n>=1e7?(n/1e4).toLocaleString('en-US',{maximumFractionDigits:0})+' 萬':n.toLocaleString('en-US'))};
 const fmtS=k=>{const[u,r]=C().cur,v=Math.round(k/r);return v>=1e6?u+Math.round(v/1e4).toLocaleString('en-US')+' 萬':fmt(k)};
-const stg=()=>age()<7?'pre':age()<13?'e':age()<16?'m':'h';
-const STN={pre:'學齡前',e:'國小',m:'國中',h:'高中'};
+const STN={pre:'學齡前',e:'國小',m:'國中',h:'高中',u:'大學'};
 
 /* ---------- 母語 vs 外語 遮罩翻譯引擎 ---------- */
 function rng(seed){let h=2166136261;for(const ch of String(seed)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
@@ -1286,7 +1285,7 @@ const bub=(who,x)=>`<div class="say"><div class="nm">${esc(x.k!=null&&S.kin[x.k]
 const EN={st:'體力',me:'心理',ch:'魅力',da:'舞蹈',vo:'歌唱',ac:'演技',ex:'表情管理',ra:'Rap',stu:'課業',co:'創作',fr:'人緣',par:'父母支持',fan:'粉絲',mo:'資金',lk:'韓文',le:'英文',lj:'日文',ll:'當地語言',abs:'缺席'};
 function eff(e){
   const out=[];
-  for(const k in e){let v=e[k];if(k==='ag'){S.kidAg=1;continue}if(SC)v=scV(k,v);if(v>0){const q=k==='stu'?perk('stu'):'da vo ra ac co ex'.split(' ').includes(k)?Math.max(perk('art'),k==='da'?perk('da'):0):k[0]==='l'&&k.length===2?perk('lang'):0;if(q)v*=q}else if(k==='me'&&perk('cool'))v*=.9;
+  for(const k in e){let v=e[k];if(k==='ag'){S.kidAg=1;continue}if(SC)v=scV(k,v);if(v>0){const q=k==='stu'?perk('stu'):'da vo ra ac co ex'.split(' ').includes(k)?Math.max(perk('art'),k==='da'?perk('da'):0):k[0]==='l'&&k.length===2?perk('lang'):0;if(q)v*=q;if(SC){if('da vo ra ac'.includes(k))v*=prac11();else if(k==='stu')v*=stu11x()}}else if(k==='me'&&perk('cool'))v*=.9;
     if(k[0]==='l'&&k.length===2){const L={k:'ko',e:'en',j:'ja',l:C().l}[k[1]];if(L===S.p.mo)continue;if(has('lang')&&v>0)v*=1.5;const b=S.lang[L]||0;S.lang[L]=cl(b+v*(1-b/125));out.push([LG[L],S.lang[L]-b]);continue}
     if(k==='abs'){if(S.sch.st==='in'){S.sch.abs=cl(S.sch.abs+v);out.push(['出勤率',-v])}continue}
     if(k==='mo'||k==='fan'){if(k==='fan'&&v>0&&S.fan>2e4)v/=1+S.fan/2.5e5;if(k==='mo'&&v>0&&age()<1)v=v;const b=S[k];S[k]=Math.max(0,Math.round(b+v));if(S[k]!==b)out.push([EN[k],S[k]-b,k]);continue}
@@ -1362,7 +1361,7 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);S.sch.gi=gr10();S.sch.sk=sysK();
   dress();S.fit=fit9()||S.fit;startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
@@ -1390,7 +1389,6 @@ function quarter(){
   const L=C().l;if(L!==S.p.mo)eff({ll:a0<7?2.5:3});if(a0>=7&&L!=='en')eff({le:.7});
   if(S.sch.st==='in'){S.sch.abs=cl(S.sch.abs+R(0,1.6)+(oldT&&S.st<30?4:0));if(S.t%2===1)report()}
   if(S.deb)idol();else if(S.co_)trainee();
-  const yearEnd=S.sch.st==='in'&&S.t%4===3,bad=yearEnd&&100-S.sch.abs<67;
   if(S.sch.st==='in'&&100-S.sch.abs<82&&S.t%2===1){push('mom',mix('m_att',famL(),0,isHome()));if(S.co_)msg('mg','mg_school')}
   S.t+=step;S.d=0;const a=age();S.kid13=S.kid13||0;
   if(a>a0){push('mom',mix('m_bday',famL(),0,isHome()));gift('生日');party9('生日禮物拆不完')}else if(sea()===3&&Math.random()<.6)gift('年末過節');
@@ -1399,17 +1397,14 @@ function quarter(){
   if(S.kidAg&&a<13&&Math.random()<.35)msg('agent','k_photo');
   if(a>=13&&!S.kid13){S.kid13=1;dress()}
   quarter3();quarter4();
-  if(bad)S.need.push('att');
-  if(a!==a0&&[7,13,16].includes(a))S.need.push('school');
   if(a===19&&a!==a0)S.need.push('end');if(!S.deb&&!S.need.includes('show')&&(a>=27||a!==a0&&(a===22||a===25)))ask('branch',{f:a>=27},1);else if(S.deb&&a>=30)ask('y7',{},1);
-  if(yearEnd&&!bad)S.sch.abs=0;
   grad();
   if(!S.over)chance();
 }
 function grad(){ /* 輪到升學或畢業時結算 */
   const n=S.need[0];if(n!=='school'&&n!=='end'&&n!=='fin')return;
-  if(S.sch.st==='in'){S.edu=Math.max(S.edu,{e:1,m:2,h:3}[S.sch.lv]||0);log(S.sch.name+' 畢業','你把畢業證書放進資料夾，旁邊是第一天上學的照片。');S.sch.abs=0;S.sch.st='wait'}
-  if(n==='end'){S.need.shift();if(S.sch.st==='wait')S.sch.st='done';log('成年了','19 歲。學生時代結束，之後的每一季都由你自己決定。')}
+  if(S.sch.st==='in'&&!(n==='end'&&at10(gr10()))){S.edu=Math.max(S.edu,{e:1,m:2,h:3,u:4}[S.sch.lv]||0);log(S.sch.name+' 畢業','你把畢業證書放進資料夾，旁邊是第一天上學的照片。');S.sch.abs=0;S.sch.st='wait'}
+  if(n==='end'){S.need.shift();if(S.sch.st==='wait')S.sch.st='done';log('成年了','19 歲。從今天起，更多事情由你自己決定。')}
   if(n==='fin'){S.over=true;S.need=[];S.ev=null;U.showEnd=1}
 }
 function famLimit(){let v=(perk('buy')||1)*({poor:50000,ok:350000,rich:9000000}[S.p.w]);v*=S.par<35?.35:S.par<65?1:1.5;if(S.t-S.good<=2&&S.good)v*=1.8;return v}
@@ -1421,7 +1416,7 @@ function gift(why){
 /* ---------- 學校 ---------- */
 const TH=(s,a,b)=>{const i=a.findIndex(x=>s>=x);return b[i<0?a.length:i]};
 function gs(g,s,lv){ /* 單科分數 → 在地評分 */
-  s=Math.round(s);switch(g){
+  s=Math.round(s);if(lv==='u'&&g==='gb')return TH(s,[78,62,48,36],['First','2:1','2:2','Third','Fail']);if(lv==='u'&&g==='sg')return TH(s,[88,80,74,68,60,50],['A 5.0','A- 4.5','B+ 4.0','B 3.5','C+ 2.5','D 1.0','F 0.0']);if(lv==='u'&&(g==='kr'||g==='jp'||g==='tw'))return g==='jp'?TH(s,[90,80,70,60],['S','A','B','C','F']):TH(s,[90,85,80,75,70,60],g==='kr'?['A+ 4.5','A0 4.0','B+ 3.5','B0 3.0','C+ 2.5','D 1.0','F 0.0']:['A+ 4.3','A 4.0','A- 3.7','B+ 3.3','B 3.0','C 2.0','F 0.0']);switch(g){
   case'tw':return s+' '+TH(s,[90,80,70,60],['優','甲','乙','丙','丁']);
   case'kr':{const n=S.k5?TH(s,[90,75,58,42],[1,2,3,4,5]):TH(s,[96,89,83,76,67,57,47,37],[1,2,3,4,5,6,7,8,9]);return lv==='h'?n+' 等級':`${lv==='m'?TH(s,[90,80,70,60],['A','B','C','D','E']):TH(s,[80,55],['잘함','보통','노력요함'])}（換算 ${n} 級）`}
   case'us':return TH(s,[93,90,87,83,80,77,73,70,60],['A 4.0','A- 3.7','B+ 3.3','B 3.0','B- 2.7','C+ 2.3','C 2.0','C- 1.7','D 1.0','F 0.0']);
@@ -1437,18 +1432,19 @@ function gs(g,s,lv){ /* 單科分數 → 在地評分 */
 function ov(g,arr,lv){
   const avg=arr.reduce((a,b)=>a+b,0)/arr.length,num=x=>parseFloat(String(x).replace(/^[A-F][+-]? /,''));
   if(g==='us')return'GPA '+(arr.reduce((a,x)=>a+num(gs(g,x)),0)/arr.length).toFixed(2);if(g==='th')return'GPA '+(arr.reduce((a,x)=>a+num(gs(g,x)),0)/arr.length).toFixed(2);
-  if(g==='jp')return'平均 '+(arr.reduce((a,x)=>a+num(gs(g,x)),0)/arr.length).toFixed(1);if(g==='vn')return'平均 '+(avg/10).toFixed(1);
+  if(g==='jp'&&lv!=='u')return'平均 '+(arr.reduce((a,x)=>a+num(gs(g,x)),0)/arr.length).toFixed(1);if(g==='vn')return'平均 '+(avg/10).toFixed(1);
   return'平均 '+gs(g,avg,lv);
 }
+const sj11=()=>S.sch.lv==='u'?['專業必修','專業選修','外語','通識','專題報告']:SUBJ[S.sch.g];
 function report(){
-  const base=S.stu*.68+34-{e:0,m:5,h:9}[S.sch.lv]-S.sch.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);
-  const sj=SUBJ[S.sch.g],arr=sj.map((n,i)=>cl(base+R(-8,8)+(i===1&&prof('en')>40?5:0),5,100)),avg=arr.reduce((a,b)=>a+b,0)/arr.length;
-  const lines=sj.map((n,i)=>[n,gs(S.sch.g,arr[i],S.sch.lv)]);S.sch.last={t:S.t,lines,avg,label:ov(S.sch.g,arr,S.sch.lv),att:Math.round(100-S.sch.abs)};
-  let k,fx;if(avg>=80){k='m_good';S.good=S.t+1;fx=eff({par:4,me:4})}else if(avg>=62){k='m_ok';fx=eff({par:1})}else{k='m_bad';fx=eff({par:-5,me:-4})}
+  const base=S.stu*.68+34+({a:9,b:3,c:-14}[S.fk]||0)-{e:0,m:5,h:9,u:9}[S.sch.lv]-S.sch.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);
+  const sj=sj11(),arr=sj.map((n,i)=>cl(base+R(-8,8)+(i===1&&prof('en')>40?5:0),5,100)),avg=arr.reduce((a,b)=>a+b,0)/arr.length;
+  const lines=sj.map((n,i)=>[n,gs(S.sch.g,arr[i],S.sch.lv)]);S.sch.last={t:S.t,lines,avg,label:ov(S.sch.g,arr,S.sch.lv)+rank11(S.sch.g,avg,S.sch.lv),att:Math.round(100-S.sch.abs)};
+  S.fk='';let k,fx;if(avg>=80){k='m_good';S.good=S.t+1;fx=eff({par:4,me:4})}else if(avg>=62){k='m_ok';fx=eff({par:1})}else{k='m_bad';fx=eff({par:-5,me:-4})}
   push('mom',mix(k,famL(),0,isHome()));log('期末成績單',`${S.sch.name}，${S.sch.last.label}，出勤率 ${S.sch.last.att}%。${avg>=80?'這一季請家人買單，額度會提高。':''}`,fx);
 }
 function gsys(n){return/日本/.test(n)?'jp':/韓國|韓国|Korean/.test(n)?'kr':/華僑/.test(n)?'tw':'us'}
-function schoolList(){const lv=stg(),x=CITY();return[...(x[lv]||[]).map(n=>[n,'n']),...(lv==='h'?x.arts.map(n=>[n,'a']):[]),...(C().intl||[]).map(n=>[n,'i'])]}
+function schoolList(lv=stg()){const x=CITY();if(lv==='u')return uni11();return[...(x[lv]||[]).map(n=>[n,'n']),...(lv==='h'?x.arts.map(n=>[n,'a']):[]),...(C().intl||[]).map(n=>[n,'i'])]}
 function enroll(n,k){
   const lv=stg();if(k==='a'){const s=Math.max(S.da,S.vo,S.ac)+R(0,16);if(s<45){S.artFail=n;log('藝術學校實技考',`${n} 的實技考沒有通過。舞蹈、歌唱或演技任一項到 45 左右會比較有把握。`,eff({me:-4}));return after()}}
   if(k==='i'&&S.p.w==='poor')return toast('外僑學校學費超出家裡的能力');
@@ -1461,7 +1457,7 @@ const GSUB={1:['국어 國語','사회 社會','수학 數學','과학 科學','
 function gedTake(){
   const lv=S.edu+1,isK=S.loc.c==='KR',sj=isK?GSUB[lv]:SUBJ[C().g],keep=S.gsub[lv]||{};
   const rows=sj.map(n=>{const s=Math.round(cl(S.stu*.72+30-lv*3+R(-13,13)));keep[n]=Math.max(keep[n]||0,s>=60?s:0);return[n,Math.max(s,keep[n])]});S.gsub[lv]=keep;
-  const avg=rows.reduce((a,r)=>a+r[1],0)/rows.length,ok=avg>=60;if(ok){S.edu=lv;delete S.gsub[lv]}
+  const avg=rows.reduce((a,r)=>a+r[1],0)/rows.length,ok=avg>=60;if(ok){S.edu=lv;edh().push({n:C().ged,k:'G',lv:'emh'[lv-1],a:year()+'.'+mon(),b:' ',r:'合格'});delete S.gsub[lv]}
   const fx=eff({st:-10,me:ok?8:-5,par:ok?5:-1});log(C().ged+(ok?' 合格':' 未合格'),`${isK?GL[lv]:'同等學歷第 '+lv+' 級'}，平均 ${avg.toFixed(1)} 分，全科平均 60 分為合格。${ok?'你取得了同等學歷。':'60 分以上的科目已保留，下次可以直接併入計算。'}`,fx);
   dlg(`<h2>${esc(C().ged)}</h2><table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join('')}<tr><td>平均</td><td>${avg.toFixed(1)}</td></tr></table><p style="margin:12px 0">${ok?'合格！你取得同等學歷，可以重返校園或報考下一級。':'這次沒有過，60 分以上的科目已保留。'}</p><button class="btn pri" data-a="close">知道了</button>`);
 }
@@ -1487,13 +1483,13 @@ function acts(){
     if(S.deb){A('cb','💿','回歸活動',S.t-S.cbT<2?'下一季才能再回歸':'選概念、拍 MV、打歌',S.t-S.cbT<2);A('live','📡','開直播','漲粉，小心用字',S.once.live);A('sign','✍️','簽售會','人氣、簽售後記',S.once.sign);A('ad','💎','代言邀約',S.fan>=50000?'團體與個人高奢':'粉絲 5 千起',S.fan<5000||S.once.ad);if(S.fan>=35000)A('gig','🌏','世界巡演','含家鄉場',S.once.gig)}
     if((S.deb||a>=19)&&S.mo<800000)A('ask','🙏','向家人求助','依家境與父母支持',S.once.ask);
     if(a>=12&&S.loc.c!=='KR'&&(S.co_||S.par>=65&&S.p.w!=='poor'))A('move','✈️','搬到首爾','轉入韓國學校');
-    if(S.sch.st!=='wait'&&a>=8&&a<19)A('trans','🏫',S.sch.st==='in'?'轉學':'重返校園','選擇學校');
+    if(S.sch.st==='in'||S.sch.st==='out'&&S.edu<3&&stg()!=='pre'&&a<19||S.edu===3&&S.sch.st!=='wait')A('trans','🏫',S.sch.st==='in'?'轉學':S.edu>=3?'報考大學':'重返校園','自己選學校');
   }
   if(S.kidAg||a>=13)A('model','📸',a<13?'童模通告':'平面模特兒通告',S.om.model?'這個月已經試鏡過':'收入、魅力，每月一次',S.om.model);else A('agent','📇','找童模經紀人','開啟童模支線');
   A('home','🏠',S.abroad?'和家人視訊':'陪家人','父母支持、心理');A('rest','🛌','好好休息','體力');o.push(...moreA());const F1='arc cb live sign ad gig ask pitch'.split(' ');return[...o.filter(x=>F1.includes(x.id)),...o.filter(x=>!F1.includes(x.id))];
 }
 const FREE=new Set(['move','trans']);
-function act0(id,arg,free){
+function act0(id,arg,free,kd11){
   if(S.over)return;if(S.need.length)return toast('先處理上方的重要決定');
   if(!FREE.has(id)){if(S.ap<1)return toast('今天的行動用完了');if(S.st<12&&!['rest','home','hang','play'].includes(id)&&!(MORE[id]&&!(MORE[id][5].st<0)))return toast('體力不足，先休息一下')}
   if(id==='lang'&&!arg)return dlg(`<h2>想學哪一種語言？</h2>${LEARN().map(l=>`<button class="btn" data-a="act:lang|${l}">${LG[l]}<small>目前熟練度 ${Math.floor(prof(l))}</small></button>`).join('')}<button class="btn c" data-a="close">取消</button>`);
@@ -1503,7 +1499,7 @@ function act0(id,arg,free){
   if(id==='song')return arg?songDo(arg):songD();
   if(id==='ad')return arg?adGo(arg):adD();
   if(id==='move'&&!arg)return dlg(`<h2>搬到首爾</h2><p style="margin:8px 0">居住地會改成韓國首爾，商店、學校、教室和 NPC 語言都會跟著改變。</p><label class="fld"><span>想住在哪一區</span><input class="in" id="mv" placeholder="自由填寫"></label><button class="btn pri" data-a="move">搬過去</button><button class="btn c" data-a="close">先不要</button>`);
-  if(id==='trans'){const n={e:0,m:1,h:2}[stg()];if(S.edu<n)return toast('學歷還不夠，先通過檢定考');S.need.unshift('transfer');closeD();return render()}
+  if(id==='trans'){const n={e:0,m:1,h:2,u:3}[ent10().a.lv];if(S.edu<n&&S.sch.st!=='in')return toast('學歷還不夠，先通過檢定考');S.need.unshift('transfer');closeD();return render()}
   if(id==='gedt'){if(S.once.gedt||S.loc.c==='KR'&&![4,8].includes(mon()))return toast('韓國檢定考在 4 月和 8 月舉行');SC=0;S.once.gedt=1;S.ap--;gedTake();return after()}
   let e={},ttl='',txt='',who,x;const loc=C().l,k=S.st>35?1:.7,f=v=>v*k;
   switch(id){
@@ -1513,9 +1509,9 @@ function act0(id,arg,free){
   case'book':e={stu:5,ll:3,me:2};ttl='繪本時間';txt='你把故事改成了自己的結局。';break;
   case'lang':{const m={ko:'lk',en:'le',ja:'lj'}[arg];ttl='學習'+LG[arg];txt='你把新單字寫在便條紙上，貼滿書桌。';if(m)e={[m]:8,st:-4};else{const b=S.lang[arg]||0,v=8*GF*(perk('lang')||1)*(has('lang')?1.5:1)*(1-b/125);S.lang[arg]=cl(b+v);e={st:-4};S.tmpfx=[LG[arg],S.lang[arg]-b]}break}
   case'study':case'gedp':e={stu:8,st:-7,me:-2};ttl=id==='study'?'專心念書':'準備檢定考';txt=pick(['圖書館閉館音樂響起時，你剛好寫完最後一題。','你把錯題重算了三遍，終於懂了。','筆記本的邊角寫滿了提醒自己的話。']);break;
-  case'dance':case'vocal':{
-    if(S.co_)owe('les',CLASS);else if(!famPay()){if(S.mo<CLASS)return closeD(),toast('零用錢不夠付這堂課的學費');S.mo-=CLASS}
-    const d=id==='dance',sty=ootd().style==='s'?1.1:1;e=d?{da:f(3.9)*sty,ch:.4,st:-13}:{vo:f(3.9),me:1,st:-8};ttl=arg;S.cls++;txt=d?'鏡子裡的你，今天比上週更穩。':'錄音重播時，你第一次覺得自己的聲音不陌生。';who=d?'舞蹈老師':'歌唱老師';x=say(d?pick(['i_beat','i_good','i_rest']):'i_vocal',loc);break}
+  case'dance':case'vocal':{const Z=skd(id,S['k'+id]),CL=Math.round(CLASS*Z[2]);
+    if(S.co_)owe('les',CL);else if(!famPay()){if(S.mo<CL)return closeD(),toast('零用錢不夠付這堂課的學費');S.mo-=CL}stSet(id,arg,Z[0]);
+    const d=id==='dance',sty=ootd().style==='s'?1.1:1;e=d?{da:f(3.9)*sty*Z[3],ch:.4,st:-13}:{vo:f(3.9)*Z[3],me:1,st:-8};ttl=arg;S.cls++;txt=d?'鏡子裡的你，今天比上週更穩。':'錄音重播時，你第一次覺得自己的聲音不陌生。';who=d?'舞蹈老師':'歌唱老師';x=say(d?pick(['i_beat','i_good','i_rest']):'i_vocal',loc);break}
   case'street':e={da:f(1.8),vo:f(1.8),st:-9};ttl='自主練習';txt='你在大樓玻璃前跳到路燈亮起。';break;
   case'skip':e={da:f(4.2),vo:f(2.5),st:-10,abs:11,par:-3};ttl='請假去練習';txt='教室裡空著一個座位，練習室裡多了一個人。';break;
   case'song0':e={co:f(4.6),st:-5};ttl='寫歌編曲';txt='你刪掉了整段主歌，只留下四個音。';
@@ -1534,10 +1530,7 @@ function act0(id,arg,free){
   default:return MORE[id]?moreGo(id,free):extra(id,arg)}
   S.ap--;const fx=eff(e);if(S.tmpfx){fx.push(S.tmpfx);S.tmpfx=null}log(free?`「${free}」`:ttl,(free?ttl+'。':'')+txt,fx,who,x);closeD();after();
 }
-function studio(id){
-  const X=CITY(),l=X[id]||[],d=id==='dance';
-  dlg(`<h2>選擇${d?'舞蹈':'歌唱'}教室</h2><p class="dm sm">${esc(S.loc.city)}，${payer()}</p>${l.map((n,i)=>`<button class="btn" data-a="stu:${id}|${i}">${esc(n)}</button>`).join('')}${X.gen&&X.gen[id]?'<p class="sm dm" style="margin-top:8px">這座城市沒有收錄現實教室，名稱依當地命名規則產生。你也可以填入自己知道的教室。</p>':''}
-  <label class="fld" style="margin-top:12px"><span>自行輸入教室名稱</span><input class="in" id="stx" placeholder="教室名稱" value="${esc(S['x'+id]||'')}"></label><button class="btn pri" data-a="stux:${id}">去這間上課</button><button class="btn c" data-a="close">取消</button>`);
+function studio(id){dlg(`<h2>選擇${id==='dance'?'舞蹈教室':'聲樂學院'}</h2>${stBody(id)}<button class="btn c" data-a="close">取消</button>`)
 }
 /* ---------- 自由輸入 ---------- */
 const FR=[[/翹課|請假|逃課|蹺課/,'skip'],[/檢定考?|檢定/,'gedp'],[/韓文|韓語|한국어/,'lang','ko'],[/英文|英語/,'lang','en'],[/日文|日語/,'lang','ja'],[/寫歌|作曲|作詞|編曲|鋼琴|吉他/,'song'],[/徵選|試鏡|海選|audition/i,'aud'],[/回歸|打歌/,'cb'],[/直播/,'live'],[/簽售|簽名會/,'sign'],[/巡演|巡迴/,'gig'],[/選秀|生存戰/,'pitch'],[/rap|饒舌|嘻哈/i,'rap'],[/鏡頭|表情管理/,'cam'],[/童模|拍照|模特|型錄/,'model'],[/跳舞|舞蹈|練舞|街舞|dance/i,'dance'],[/唱|聲樂|發聲/,'vocal'],[/念書|讀書|唸書|功課|作業|複習|考試/,'study'],[/演戲|表演|台詞|戲劇/,'act'],[/朋友|同學|出去玩|逛夜市/,'hang'],[/爸|媽|家人|奶奶|爺爺|阿嬤|阿公|外婆|外公|弟|妹|哥|姊/,'home'],[/睡|休息|放鬆|躺/,'rest'],[/練習/,'street']];
@@ -1604,21 +1597,18 @@ function wardH(){
 /* ---------- 畫面 ---------- */
 function topH(){
   const l=S.sch.last,sc=S.sch,q=[...new Set([S.p.mo,...kinLangs(),'ko','en','ja',C().l,...Object.keys(S.lang).filter(k=>S.lang[k]>0)])];
-  const sch=sc.st==='in'?sc.name:age()>=19?(S.deb?S.deb.g:S.co_?cp().n+' 練習生':'成年'):sc.st==='out'?'在家自學':sc.st==='wait'?'等待入學':'學齡前';
+  const sch=sc.st==='in'?sc.name+' '+lab10():sc.st==='pre'?lab10():age()>=19?(S.deb?S.deb.g:S.co_?cp().n+' 練習生':'成年'):sc.st==='out'?'在家自學':sc.st==='wait'?'等待入學':'學齡前';
   return`<div class="card0"><div class="card1"><div class="idrow"><button class="age num" data-a="more" aria-label="展開狀態">${age()}<small>歲</small></button><button class="who" data-a="more" aria-expanded="${U.open}"><b>${esc(S.p.name)}${S.p.stage?'（'+esc(S.p.stage)+'）':''}</b><span class="num">${dMid()}</span><span>${esc(S.loc.city)}，${esc(sch)}${S.deb&&age()<19?'，'+esc(S.deb.g):''}</span></button><button class="icb" data-a="saves" aria-label="存檔與讀檔">💾</button></div>
   <div class="stats num"><div><small>資金</small>${fmtS(S.mo)}</div><div><small>體力</small>${Math.round(S.st)}<div class="bar"><i style="width:${S.st}%"></i></div></div><div><small>抗壓</small>${Math.round(S.me)}<div class="bar"><i style="width:${S.me}%"></i></div></div><div><small>粉絲</small>${S.fan.toLocaleString()}</div></div>
   <button class="lgs num" data-a="more" aria-label="語言熟練度">${q.slice(0,5).map(k=>`<span>${LG[k]} <b>${k===S.p.mo?'母語':Math.floor(prof(k))}</b></span>`).join('')}</button>
-  ${U.open?`<div class="more"><dl class="kv num">${kinRows()}<dt>國籍</dt><dd>${esc(S.p.nat)}</dd><dt>居住地</dt><dd>${esc(C().n)} ${esc(S.loc.city)} ${esc(S.loc.area)}</dd><dt>就讀學校</dt><dd>${esc(sch)}</dd><dt>最新成績</dt><dd>${l?esc(l.label):'尚無'}</dd><dt>出勤率</dt><dd>${sc.st==='in'?Math.round(100-sc.abs)+'%':'不適用'}</dd><dt>最高學歷</dt><dd>${['尚無','國小','國中','高中'][S.edu]}</dd><dt>所屬公司</dt><dd>${esc(S.co_)||(S.kidAg&&age()<13?'童模經紀約':'無')}</dd>${S.deb?`<dt>團體</dt><dd>${esc(S.deb.g)}（${S.deb.kind}）</dd>`:''}${isF()&&S.loc.c==='KR'?`<dt>簽證</dt><dd>${S.vis?esc(S.vis.k)+(S.vis.arc?'，已登錄':'，尚未登錄'):'尚未辦理'}</dd>`:''}${S.alw&&alwNow()?`<dt>每月零用錢</dt><dd>${fmt(alwNow())}</dd>`:''}<dt>結算債務</dt><dd>${fmt(S.debt)}</dd><dt>KOMCA 版權費累計</dt><dd>${fmt(S.roy)}</dd><dt>父母態度</dt><dd>${attd()} ${Math.round(S.par)}</dd></dl>${S.p.bio?`<div style="margin:10px 0 2px;font-weight:700;font-size:13px">角色其他設定</div><p class="sm" style="white-space:pre-wrap">${esc(S.p.bio)}</p>`:''}
+  ${U.open?`<div class="more"><dl class="kv num">${kinRows()}<dt>國籍</dt><dd>${esc(S.p.nat)}</dd><dt>居住地</dt><dd>${esc(C().n)} ${esc(S.loc.city)} ${esc(S.loc.area)}</dd><dt>就讀學校</dt><dd>${esc(sch)} <button class="tr" style="margin:4px 0 0" data-a="sch10">🏫 學校與學制</button></dd><dt>最新成績</dt><dd>${l?esc(l.label):'尚無'}</dd><dt>出勤率</dt><dd>${sc.st==='in'?Math.round(100-sc.abs)+'%':'不適用'}</dd><dt>最高學歷</dt><dd>${EDL[S.edu]}</dd><dt>所屬公司</dt><dd>${esc(S.co_)||(S.kidAg&&age()<13?'童模經紀約':'無')}</dd>${S.deb?`<dt>團體</dt><dd>${esc(S.deb.g)}（${S.deb.kind}）</dd>`:''}${isF()&&S.loc.c==='KR'?`<dt>簽證</dt><dd>${S.vis?esc(S.vis.k)+(S.vis.arc?'，已登錄':'，尚未登錄'):'尚未辦理'}</dd>`:''}${S.alw&&alwNow()?`<dt>每月零用錢</dt><dd>${fmt(alwNow())}</dd>`:''}<dt>結算債務</dt><dd>${fmt(S.debt)}</dd><dt>KOMCA 版權費累計</dt><dd>${fmt(S.roy)}</dd><dt>父母態度</dt><dd>${attd()} ${Math.round(S.par)}</dd></dl>${S.p.bio?`<div style="margin:10px 0 2px;font-weight:700;font-size:13px">角色其他設定</div><p class="sm" style="white-space:pre-wrap">${esc(S.p.bio)}</p>`:''}
   <div style="margin:10px 0 2px;font-weight:700;font-size:13px">能力</div>${[['舞蹈','da'],['歌唱','vo'],['Rap','ra'],['演技','ac'],['創作','co'],['魅力','ch'],['課業','stu'],['人緣','fr']].map(([n,k])=>`<div class="lg num"><span>${n}</span><div class="bar"><i style="width:${S[k]}%"></i></div><span style="text-align:right">${Math.round(S[k])}</span></div>`).join('')}
   <div style="margin:10px 0 2px;font-weight:700;font-size:13px">語言熟練度</div>${q.map(k=>`<div class="lg num"><span>${LG[k]}${k===S.p.mo?' 母語':''}</span><div class="bar"><i style="width:${prof(k)}%"></i></div><span style="text-align:right">${Math.floor(prof(k))}</span></div>`).join('')}
   <button class="btn c" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button></div>`:''}</div></div>`;
 }
 function needH(){
   const n=S.need[0],x=CITY();
-  if(n==='school'||n==='transfer'){const lv=stg(),ok=S.edu>={e:0,m:1,h:2}[lv],l=schoolList();
-    return`<div class="pn"><h2>${n==='transfer'?'選擇轉入的學校':'選擇'+STN[lv]}</h2><p class="dm sm" style="margin-top:4px">${esc(S.loc.city)}，評分制度為${GN[C().g]}。</p>${S.artFail?`<p class="sm" style="color:var(--no);margin-top:6px">${esc(S.artFail)} 實技考未通過，請改選其他學校或再考一次。</p>`:''}
-    ${ok?`${l.map(([s,k],i)=>`<button class="btn" data-a="enr:${i}">${esc(s)}${k==='a'?'<small>藝術學校，需要實技考</small>':k==='i'?'<small>外僑學校，'+GN[gsys(s)]+'，學費較高</small>':x.gen&&x.gen[lv]&&k==='n'?'<small>依當地命名規則產生</small>':''}</button>`).join('')}<label class="fld" style="margin:14px 0 0"><span>自行輸入學校名稱</span><input class="in" id="scx" placeholder="${l.length?'想念的其他學校':'輸入你所在城市的真實學校'}"></label><button class="btn c" data-a="enrx">就讀這間學校</button>`:`<p style="margin-top:10px">你還沒有取得上一階段學歷，需要先通過${esc(C().ged)}。</p>`}
-    <button class="btn c" data-a="home">${n==='transfer'?(S.sch.st==='in'?'留在原校':'先不入學'):'不入學，在家自學準備檢定考'}</button></div>`}
+  if(n==='school'||n==='transfer')return`<div class="pn">${pick10(n==='transfer')}<button class="btn c" data-a="home">${n==='transfer'?(S.sch.st==='in'?'留在原校':'先不入學'):''+(ent10().a.lv==='u'&&S.edu>=3?'先不讀大學，專心追夢':'不入學，在家自學準備檢定考')}</button></div>`;
   if(n==='att')return`<div class="pn"><h2>出席天數不足</h2><p style="margin-top:6px">這學年的出勤率是 ${Math.round(100-S.sch.abs)}%，低於三分之二。學校通知你無法直接升級。</p><button class="btn" data-a="att:make">參加暑期補課<small>體力 -25，補足出席天數</small></button><button class="btn" data-a="att:out">退學，改考檢定考<small>${esc(C().ged)}</small></button></div>`;
   if(n==='q')return qH();const nx=need2(n);if(nx)return nx;
 }
@@ -1662,7 +1652,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -2092,7 +2082,7 @@ QE.branch=d=>({t:d.f?'換一條路':'還要繼續等嗎？',p:S.hist.length?'舞
 const LV={teach:'da',prod:'co',actor:'ac',solo:'vo'};
 function endD(){
   const k=S.end||(S.deb?'idol':'plain'),e=ED[k],lv=LV[k]?S[LV[k]]:k==='mentor'?lg(S.fan)*17:k==='legend'?S.sp:60,add=lv>=75?'做到了頂尖。':lv>=50?'做得踏實。':'一切從頭學起。';
-  dlg(`<p class="dm sm">${esc(nm())}，${age()} 歲</p><h2 style="font-size:25px">${e[0]}</h2><p style="margin:10px 0">${e[1]}${['plain','idol','legend'].includes(k)?'':add}</p><table class="num"><tr><td>團體</td><td>${S.hist.length?esc(S.hist.join('、')):'未出道'}</td></tr><tr><td>獎項</td><td>${S.aw.length?S.aw.slice(-3).map(esc).join('、')+(S.aw.length>3?' 等 '+S.aw.length+' 座':''):'無'}</td></tr><tr><td>音樂節目第一名</td><td>${S.wins||0} 次</td></tr><tr><td>好友團</td><td>${Object.entries(S.bond).filter(x=>x[1]>=3).map(x=>esc(x[0])).slice(0,4).join('、')||'無'}</td></tr><tr><td>登記歌曲</td><td>${S.cat.length} 首</td></tr><tr><td>版權費累計</td><td>${fmt(S.roy)}</td></tr><tr><td>粉絲</td><td>${S.fan.toLocaleString()}</td></tr><tr><td>資金</td><td>${fmt(S.mo)}</td></tr><tr><td>最高學歷</td><td>${['尚無','國小','國中','高中'][S.edu]}</td></tr><tr><td>父母態度</td><td>${attd()}</td></tr><tr><td>衣櫃收藏</td><td>${S.ward.length} 件</td></tr></table><button class="btn pri" data-a="saves">💾 存檔或重新投胎</button><button class="btn c" data-a="close">關閉</button>`);
+  dlg(`<p class="dm sm">${esc(nm())}，${age()} 歲</p><h2 style="font-size:25px">${e[0]}</h2><p style="margin:10px 0">${e[1]}${['plain','idol','legend'].includes(k)?'':add}</p><table class="num"><tr><td>團體</td><td>${S.hist.length?esc(S.hist.join('、')):'未出道'}</td></tr><tr><td>獎項</td><td>${S.aw.length?S.aw.slice(-3).map(esc).join('、')+(S.aw.length>3?' 等 '+S.aw.length+' 座':''):'無'}</td></tr><tr><td>音樂節目第一名</td><td>${S.wins||0} 次</td></tr><tr><td>好友團</td><td>${Object.entries(S.bond).filter(x=>x[1]>=3).map(x=>esc(x[0])).slice(0,4).join('、')||'無'}</td></tr><tr><td>登記歌曲</td><td>${S.cat.length} 首</td></tr><tr><td>版權費累計</td><td>${fmt(S.roy)}</td></tr><tr><td>粉絲</td><td>${S.fan.toLocaleString()}</td></tr><tr><td>資金</td><td>${fmt(S.mo)}</td></tr><tr><td>最高學歷</td><td>${EDL[S.edu]}</td></tr><tr><td>父母態度</td><td>${attd()}</td></tr><tr><td>衣櫃收藏</td><td>${S.ward.length} 件</td></tr></table><button class="btn pri" data-a="saves">💾 存檔或重新投胎</button><button class="btn c" data-a="close">關閉</button>`);
 }
 
 /* ---------- 每季排程 ---------- */
@@ -2233,7 +2223,7 @@ function quarter4(){ /* 每季更新社群內容 */
 /* ---------- 設定 ---------- */
 const langList=()=>`<datalist id="lgs">${LALL.map(l=>`<option value="${LG[l]}">`).join('')}</datalist>`;
 function setD(){
-  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="tlsw">🌐 翻譯方式：${S.tl==='full'?'直接看完整翻譯':'先看聽懂多少，再看全文'}<small>點一下切換</small></button><button class="btn" data-a="apld">⚡ 每日行動次數：${(APL[S.apl]||APL.n)[0]}<small>${(APL[S.apl]||APL.n)[1]}</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
+  dlg(`<h2>設定</h2><button class="btn" data-a="kind">👨‍👩‍👧 家人設定<small>關係、名字、生日、職業、會說的語言、個性</small></button><button class="btn" data-a="cv11">📄 履歷表<small>學歷、考試、上過的教室</small></button><button class="btn" data-a="sch10">🏫 我的學校<small>${esc(S.sch.st==='in'?S.sch.name+'，'+lab10():lab10())}，看學制或換學校</small></button><button class="btn" data-a="tlsw">🌐 翻譯方式：${S.tl==='full'?'直接看完整翻譯':'先看聽懂多少，再看全文'}<small>點一下切換</small></button><button class="btn" data-a="apld">⚡ 每日行動次數：${(APL[S.apl]||APL.n)[0]}<small>${(APL[S.apl]||APL.n)[1]}</small></button><button class="btn" data-a="bio">📝 角色其他設定<small>${S.p.bio?'已寫 '+S.p.bio.length.toLocaleString()+' 字，點這裡修改':'自由填寫，不限字數'}</small></button><button class="btn" data-a="stage">${S.p.stage?'更改藝名':'取一個藝名'}</button><button class="btn" data-a="k5s">韓國內申：目前為 ${S.k5?'1～5':'1～9'} 級<small>點一下切換，下次成績單生效</small></button><button class="btn" data-a="saves">💾 存檔與存檔碼</button><button class="btn c" data-a="close">關閉</button>`);
 }
 
 /* ---------- 成年後的狗仔危機 ---------- */
@@ -2277,7 +2267,6 @@ const lab=x=>x.d!=null?dF(dOf(x.t,x.d)):`${Math.floor(x.t/4)} 歲${['春','夏',
 const mKey=()=>year()*12+mon();
 const HOL={'1-1':['元旦',''],'2-14':['情人節',''],'3-1':['三一節','KR'],'4-4':['兒童節','TW'],'4-5':['清明節','TW'],'5-5':['兒童節','KR JP'],'6-6':['顯忠日','KR'],'7-4':['獨立紀念日','US'],'7-14':['國慶日','FR'],'8-15':['光復節','KR'],'9-28':['教師節','TW'],'10-3':['開天節','KR'],'10-9':['韓文日','KR'],'10-10':['國慶日','TW'],'10-31':['萬聖夜',''],'12-24':['平安夜',''],'12-25':['聖誕節',''],'12-31':['跨年夜','']};
 const holi=()=>{const h=HOL[mon()+'-'+dOf().getUTCDate()];return h&&(!h[1]||h[1].includes(S.loc.c))?h[0]:''};
-const vac=()=>[1,7,8].includes(mon());
 const isSch=()=>S.sch.st==='in'&&dow()>0&&dow()<6&&!vac()&&!['元旦','聖誕節','國慶日'].includes(holi());
 const dayKind=()=>S.t%4===0&&S.d===0&&S.t>0?'你的生日':(S.kin.some(isKb)?kinName(S.kin.findIndex(isKb))+'的生日':'')||holi()||(isSch()?'上學日':dow()===0||dow()===6?'週末':S.sch.st==='in'?'寒暑假':age()<7?'在家的日子':S.deb?'行程日':'平日');
 
@@ -2398,10 +2387,11 @@ function rtD(){
   dlg(`<h2>日常安排</h2><p class="dm sm">快轉時會照這份安排輪流過日子。體力太低會自動休息。</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
 }
 function runRoutine(){ /* 照安排過完今天 */
-  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0;QUIET=1;S.ap=Math.min(S.ap,8);
+  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0,wq='';QUIET=1;S.ap=Math.min(S.ap,8);
   try{while(S.ap>0&&g++<14){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':l2[(S.dn+g)%l2.length]||'rest';
-    const arg=id==='dance'||id==='vocal'?S['x'+id]||CITY()[id][0]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
+    if((id==='dance'||id==='vocal')&&S['c'+id]!==S.loc.city){if(S['x'+id]&&!S['c'+id])S['c'+id]=S.loc.city;else{if(S['n'+id]!==S.loc.city&&!S.qq.some(q=>q.k==='stu11'&&q.d.id===id))wq=id;act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--;continue}}const arg=id==='dance'||id==='vocal'?S['x'+id]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
   }finally{QUIET=0}
+  if(wq&&!S.need.length)ask('stu11',{id:wq},1);
 }
 
 /* ---------- 過日子 ---------- */
@@ -2415,7 +2405,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -2475,7 +2465,7 @@ function plan(text,me){ /* 把「1. 爺爺…」這種分段設定讀成資料 *
   const kin=P0.map((p,i)=>{if(i===mi)return null;let r=p.r;const sib=/姐|姊|妹|哥|弟/.test(r);if(sib&&pl&&p.d&&pl.d&&dNum(p.d)!==dNum(pl.d)){const f=/姐|姊|妹/.test(r),yg=dNum(p.d)>dNum(pl.d);r=f?(yg?'妹妹':'姊姊'):(yg?'弟弟':'哥哥')}
     return{...kinBlank(),r,n:p.nick,...(p.d||{}),job:p.job||(brand&&brand.own===i?`${brand.n} 服裝店老闆`:sib?'學生':''),ls:p.ls,per:[p.per,p.mb,p.nat&&'國籍 '+p.nat,p.full&&'本名 '+p.full].filter(Boolean).join('，')}}).filter(Boolean);
   const al=pl&&/[^\n]*零用錢[^\n]*/.exec(pl.raw.t),mt=pl?get(pl.raw.t,'座右銘|口頭禪|信念'):'';
-  planC=[text,me,{kin,pl,brand,alw:al?moneyOf(al[0].replace(/^.*?零用錢/,'')):0,motto:mt,me:pl?pre+pl.raw.h+'\n'+pl.raw.t:text}];return planC[2];
+  planC=[text,me,{kin,pl,brand,alw:al?moneyOf(al[0].replace(/^.*?零用錢/,'')):0,motto:mt,sch:pl?get(pl.raw.t,'就讀學校|學校|就讀'):'',me:pl?pre+pl.raw.h+'\n'+pl.raw.t:text}];return planC[2];
 }
 const planMsg=p=>[p.kin.length?`${p.kin.length} 位家人`:'',p.brand?`家裡的店 ${p.brand.n}`:'',p.alw?'每月零用錢':'',p.motto?'座右銘':''].filter(Boolean).join('、');
 function fillF(ok){ /* 開局表單：自動填入 */
@@ -2521,7 +2511,7 @@ block:['🧱','堆積木','課業、創作','s',A3(3,7),{stu:4,co:2},['你蓋了
 show0:['🪞','對鏡子表演','表情管理、演技','p',A3(3,7),{ex:3,ac:2,ch:1},['你對鏡子鞠躬，鏡子也很有禮貌。','你拿髮梳當麥克風，謝幕謝了五次。','{k}在門縫偷看，忍著沒有拍手。']],
 help0:['🧺','幫忙小家事','家人支持','f',A3(3,7),{par:4,me:2},['你負責把襪子配對，有一隻至今單身。','你擦了桌子，也擦了椅子、地板和{k}的手機。','你把湯匙排成一列，像要出發去遠足。']],
 pals:['🛝','找小朋友玩','人緣','f',A3(3,7),{fr:5,me:4,st:-3},['你們決定輪流當隊長，每個人當了兩分鐘。','你把溜滑梯的位置讓給新來的孩子。','你們約好明天同一時間，雖然都不會看時鐘。']],
-hw:['📚','寫作業','課業','s',()=>age()>=7&&S.sch.st==='in',{stu:5,st:-2},['最後一題想了很久，答案其實寫在題目裡。','你寫完作業時，鉛筆短了一小截。','你把明天要交的東西先放進書包，難得沒有忘。']],
+hw:['📚','寫作業','課業','s',()=>S.sch.st==='in',{stu:5,st:-2},['最後一題想了很久，答案其實寫在題目裡。','你寫完作業時，鉛筆短了一小截。','你把明天要交的東西先放進書包，難得沒有忘。']],
 read:['📖','看課外書','課業、心情','s',A3(7),{stu:3,me:4},['書裡的人做了一個和你一樣的決定。','你在最喜歡的那一頁折了角，又小心地攤平。','你看到第九章，才發現水已經冷了。']],
 diary1:['✍️','寫日記','創作、心情','l',A3(7),{co:2.5,me:5},['你寫了三行，擦掉兩行，剩下的那行很誠實。','你把今天的一句話留給以後的自己。','寫到一半，筆沒水了，你換了一支不同顏色的。']],
 stretch:['🧘','拉筋暖身','舞蹈、體力','p',A3(7),{da:1.6,st:5},['指尖終於碰到了腳趾，再多一公分。','你一邊拉筋一邊數秒，數到二十時多撐了五秒。','肩膀鬆開的那一刻，你才知道原來那麼緊。']],
@@ -2730,14 +2720,14 @@ function row8(k,name,x=''){
 function statH(){
   const sec=(t,h,s='')=>`<div class="sec"><h3>${t}</h3>${s?`<span class="sm dm">${s}</span>`:''}</div><div class="pn">${h}</div>`,R1=ks=>ks.map(k=>row8(k,SKN[k])).join('');
   const sc=S.sch,l=sc.last,ls=[...new Set([S.p.mo,...Object.keys(S.lang).filter(x=>S.lang[x]>0),'ko','en'])].filter(x=>LG[x]).sort((a,b)=>(b===S.p.mo)-(a===S.p.mo)||(S.lang[b]||0)-(S.lang[a]||0));
-  let sj='';if(sc.st==='in'&&SUBJ[sc.g]){const base=S.stu*.68+34-({e:0,m:5,h:9}[sc.lv]||0)-sc.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);sj=`<table class="num" style="margin:4px 0 0"><tr><td class="dm">科目</td><td class="dm">上次成績</td><td class="dm">現在考大約</td></tr>${SUBJ[sc.g].map((n,i)=>{const p=l&&l.lines.find(x=>x[0]===n);return`<tr><td>${esc(n)}</td><td>${p?esc(p[1]):'尚無'}</td><td>${esc(gs(sc.g,cl(base+(i===1&&prof('en')>40?5:0),5,100),sc.lv))}</td></tr>`}).join('')}</table>`}
+  let sj='';if(sc.st==='in'&&SUBJ[sc.g]){const base=S.stu*.68+34-({e:0,m:5,h:9,u:9}[sc.lv]||0)-sc.abs*.25-(isF()&&S.loc.c==='KR'?Math.max(0,55-prof('ko'))*.35:0);sj=`<table class="num" style="margin:4px 0 0"><tr><td class="dm">科目</td><td class="dm">上次成績</td><td class="dm">現在考大約</td></tr>${sj11().map((n,i)=>{const p=l&&l.lines.find(x=>x[0]===n);return`<tr><td>${esc(n)}</td><td>${p?esc(p[1]):'尚無'}</td><td>${esc(gs(sc.g,cl(base+(i===1&&prof('en')>40?5:0),5,100),sc.lv))}</td></tr>`}).join('')}</table>`}
   else if(l)sj=`<table class="num" style="margin:4px 0 0">${l.lines.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table>`;
   return`<p class="dm sm" style="margin:2px 2px 4px">數值滿分 100，顯示到小數第二位。小線圖是最近 30 天的變化。</p>
   ${sec('舞台實力',R1(['da','vo','ra','ex','ac','ch']))}${sec('創作',R1(['co','ly','cp','ar'])+`<p class="sm dm" style="margin-top:8px">登記作品 ${S.songs||0} 首</p>`)}
-  ${sec('學業',row8('stu','課業')+sj+`<p class="sm dm" style="margin-top:8px">${sc.st==='in'?`${esc(sc.name)}，出勤率 ${(100-sc.abs).toFixed(1)}%`:'目前沒有在學校上課'}${l?`。上次總評 ${esc(l.label)}`:''}</p>`)}
+  ${sec('學業',row8('stu','課業')+sj+`<button class="btn" data-a="sch10">🏫 學校與學制<small>${esc(sc.st==='in'?sc.name+'，':'')}${esc(lab10())}</small></button>`+`<p class="sm dm" style="margin-top:8px">${sc.st==='in'?`${esc(sc.name)}，出勤率 ${(100-sc.abs).toFixed(1)}%`:'目前沒有在學校上課'}${l?`。上次總評 ${esc(l.label)}`:''}</p>`)}
   ${sec('語言',ls.map(x=>x===S.p.mo?`<div class="st8"><div class="s1"><b>${LG[x]}</b><span class="tagd">母語</span><strong class="num" style="margin-left:auto">100.00</strong></div><div class="bar"><i style="width:100%"></i></div></div>`:row8('@'+x,LG[x])).join(''),'25 以下大多看不懂，66 以上可以完整翻譯')}
   ${sec('身心與人際',R1(['st','me','fr','par',...(S.deb?['sp']:[])]))}
-  ${sec('其他',`<dl class="kv num"><dt>今日穿搭</dt><dd>${ootd().score} 分，${STY[ootd().style]}</dd><dt>粉絲</dt><dd>${S.fan.toLocaleString()}</dd><dt>資金</dt><dd>${fmt(S.mo)}</dd><dt>最高學歷</dt><dd>${['尚無','國小','國中','高中'][S.edu]}</dd></dl>`)}`;
+  ${sec('其他',`<dl class="kv num"><dt>今日穿搭</dt><dd>${ootd().score} 分，${STY[ootd().style]}</dd><dt>粉絲</dt><dd>${S.fan.toLocaleString()}</dd><dt>資金</dt><dd>${fmt(S.mo)}</dd><dt>最高學歷</dt><dd>${EDL[S.edu]}</dd></dl>`)}`;
 }
 function mig8(s){if(s.ex===undefined)s.ex=Math.round((s.ch*.55+s.ac*.35)*100)/100;if(!s.rc)s.rc={};if(!s.op)s.op=[];if(!s.sn||!s.sn.length){s.sn=[];snap8()}}
 
@@ -2793,6 +2783,281 @@ function fit9(rand){
   return b;
 }
 function best9(rand){const b=fit9(rand);if(!b)return;S.fit=b;after();toast(`換好了，穿搭 ${ootd().score} 分`)}
+/* ---------- 第十部：各國學制 ---------- */
+const rg=(p,a,b,q='')=>Array.from({length:b-a+1},(_,i)=>p+(a+i)+q),ZH6=['一','二','三','四','五','六'];
+/* s=開學月日 c=年齡基準日 a=第一個年級在基準日的足歲 v=放假月份 t=[階段,名稱,年級,續讀同校,畢業考試] */
+const SYS={
+TW:{s:[9,1],c:[9,1],a:6,v:[2,7,8],d:'6-3-3 制',p:['幼兒園小班','幼兒園中班','幼兒園大班'],t:[['e','國小',ZH6.map(x=>x+'年級')],['m','國中',['七年級','八年級','九年級'],0,'國中教育會考'],['h','高中',['高一','高二','高三'],0,'學科能力測驗']]},
+KR:{s:[3,2],c:[12,31],a:7,v:[1,2,8],d:'6-3-3 制，三月開學',p:['유치원 五歲班','유치원 六歲班','유치원 七歲班'],t:[['e','초등학교 小學',rg('',1,6,'학년')],['m','중학교 中學',rg('중',1,3)],['h','고등학교 高中',rg('고',1,3),0,'수능 大學修學能力試驗']]},
+JP:{s:[4,1],c:[4,1],a:6,v:[8],d:'6-3-3 制，四月開學',p:['年少','年中','年長'],t:[['e','小学校',rg('小',1,6)],['m','中学校',rg('中',1,3),0,'高校入試'],['h','高等学校',rg('高',1,3),0,'大学入学共通テスト']]},
+US:{s:[9,1],c:[9,1],a:5,v:[7,8],d:'K-12，多數為 5-3-4 制（各州不同）',p:['Preschool','Pre-K'],t:[['e','Elementary School',['Kindergarten',...rg('Grade ',1,5)]],['m','Middle School',rg('Grade ',6,8)],['h','High School',['9th Grade Freshman','10th Grade Sophomore','11th Grade Junior','12th Grade Senior'],0,'SAT／ACT']]},
+HK:{s:[9,1],c:[12,31],a:6,v:[7,8],d:'6-3-3 制',p:['K1','K2','K3'],t:[['e','小學',ZH6.map(x=>'小'+x)],['m','中學（初中）',['中一','中二','中三']],['h','中學（高中）',['中四','中五','中六'],1,'香港中學文憑考試 DSE']]},
+CN:{s:[9,1],c:[8,31],a:6,v:[2,7,8],d:'多數地區 6-3-3 制',p:['幼儿园小班','幼儿园中班','幼儿园大班'],t:[['e','小学',ZH6.map(x=>x+'年级')],['m','初中',['初一','初二','初三'],0,'中考'],['h','高中',['高一','高二','高三'],0,'高考']]},
+TH:{s:[5,16],c:[5,16],a:6,v:[4,10],d:'6-3-3 制，五月開學',p:['อนุบาล 1','อนุบาล 2','อนุบาล 3'],t:[['e','ประถมศึกษา 小學',rg('ป.',1,6)],['m','มัธยมต้น 初中',rg('ม.',1,3)],['h','มัธยมปลาย 高中',rg('ม.',4,6),1,'TGAT／A-Level']]},
+VN:{s:[9,5],c:[12,31],a:6,v:[6,7,8],d:'5-4-3 制',p:['Lớp mầm','Lớp chồi','Lớp lá'],t:[['e','Tiểu học 小學',rg('Lớp ',1,5)],['m','THCS 初中',rg('Lớp ',6,9),0,'高中入學考'],['h','THPT 高中',rg('Lớp ',10,12),0,'Thi tốt nghiệp THPT']]},
+SG:{s:[1,2],c:[12,31],a:7,v:[6,12],d:'小學 6 年、中學 4 年、初級學院 2 年，一月開學',p:['Nursery 2','K1','K2'],t:[['e','Primary School',rg('Primary ',1,6),0,'PSLE'],['m','Secondary School',rg('Secondary ',1,4),0,'SEC'],['h','Junior College',['JC 1','JC 2'],0,'A-Level']]},
+GB:{s:[9,1],c:[8,31],a:4,v:[8],d:'英格蘭：小學 7 年、中學 5 年、Sixth Form 2 年',p:['Nursery'],t:[['e','Primary School',['Reception',...rg('Year ',1,6)],0,'SATs'],['m','Secondary School',rg('Year ',7,11),0,'GCSE'],['h','Sixth Form',['Year 12','Year 13'],0,'A-Level']]},
+CA:{s:[9,3],c:[12,31],a:5,v:[7,8],d:'安大略省：小學到 8 年級，高中 9～12 年級',p:['Junior Kindergarten'],t:[['e','Elementary School',['Senior Kindergarten',...rg('Grade ',1,6)]],['m','Elementary（Grade 7–8）',rg('Grade ',7,8),1],['h','Secondary School',rg('Grade ',9,12),0,'OSSD']]},
+'CA|溫哥華':{s:[9,3],c:[12,31],a:5,v:[7,8],d:'卑詩省：小學到 7 年級，中學 8～12 年級',p:['Preschool'],t:[['e','Elementary School',['Kindergarten',...rg('Grade ',1,7)]],['m','Secondary School',rg('Grade ',8,10)],['h','Secondary School（高年級）',rg('Grade ',11,12),1,'Dogwood Diploma']]},
+'CA|蒙特婁':{s:[8,28],c:[9,30],a:6,v:[7],d:'魁北克省：小學 6 年、中學 5 年',p:['Maternelle 4 ans','Maternelle 5 ans'],t:[['e','École primaire',rg('',1,6,'e année')],['m','École secondaire',rg('Secondaire ',1,2)],['h','École secondaire（高年級）',rg('Secondaire ',3,5),1,'DES 中學文憑']]},
+AU:{s:[1,30],c:[7,31],a:5,v:[1],d:'新南威爾斯：K-6、7-10、11-12，一月底開學',p:['Preschool'],t:[['e','Primary School',['Kindergarten',...rg('Year ',1,6)]],['m','High School',rg('Year ',7,10)],['h','High School（Senior）',rg('Year ',11,12),1,'HSC']]},
+'AU|墨爾本':{s:[1,29],c:[4,30],a:5,v:[1],d:'維多利亞：F-6、7-10、11-12，一月底開學',p:['Kindergarten'],t:[['e','Primary School',['Foundation',...rg('Year ',1,6)]],['m','Secondary College',rg('Year ',7,10)],['h','Secondary College（Senior）',rg('Year ',11,12),1,'VCE']]},
+'AU|布里斯本':{s:[1,27],c:[6,30],a:5,v:[1],d:'昆士蘭：Prep-6、7-10、11-12，一月底開學',p:['Kindergarten'],t:[['e','State School',['Prep',...rg('Year ',1,6)]],['m','State High School',rg('Year ',7,10)],['h','State High School（Senior）',rg('Year ',11,12),1,'QCE']]},
+FR:{s:[9,1],c:[12,31],a:6,v:[7,8],d:'小學 5 年、collège 4 年、lycée 3 年',p:['Petite section','Moyenne section','Grande section'],t:[['e','École élémentaire',['CP','CE1','CE2','CM1','CM2']],['m','Collège',['6e','5e','4e','3e'],0,'Brevet'],['h','Lycée',['Seconde','Première','Terminale'],0,'Baccalauréat']]},
+MY:{s:[1,12],c:[12,31],a:7,v:[12],d:'小學 6 年、中學 5 年，一月開學',p:['Prasekolah 5 歲班','Prasekolah 6 歲班'],t:[['e','Sekolah Rendah 小學',rg('Tahun ',1,6)],['m','Sekolah Menengah 中學',rg('Tingkatan ',1,3)],['h','Sekolah Menengah 中學（高中）',rg('Tingkatan ',4,5),1,'SPM']]},
+DE:{s:[9,12],c:[9,30],a:6,v:[8],d:'巴伐利亞：Grundschule 4 年、Gymnasium 9 年',p:['Kindergarten','Kindergarten','Vorschule'],t:[['e','Grundschule',rg('',1,4,'. Klasse')],['m','Gymnasium／Realschule',rg('',5,10,'. Klasse')],['h','Oberstufe',rg('',11,13,'. Klasse'),1,'Abitur']]},
+'DE|柏林':{s:[9,1],c:[9,30],a:6,v:[8],d:'柏林：Grundschule 6 年、之後到 12 或 13 年級',p:['Kita','Kita','Kita'],t:[['e','Grundschule',rg('',1,6,'. Klasse')],['m','Gymnasium／ISS',rg('',7,10,'. Klasse'),0,'MSA'],['h','Oberstufe',rg('',11,12,'. Klasse'),1,'Abitur']]},
+ES:{s:[9,8],c:[12,31],a:6,v:[7,8],d:'Primaria 6 年、ESO 4 年、Bachillerato 2 年',p:['Infantil 3 años','Infantil 4 años','Infantil 5 años'],t:[['e','Educación Primaria',rg('',1,6,'.º de Primaria')],['m','ESO',rg('',1,4,'.º de ESO')],['h','Bachillerato',rg('',1,2,'.º de Bachillerato'),0,'PAU']]},
+IT:{s:[9,12],c:[12,31],a:6,v:[7,8],d:'5-3-5 制',p:['Infanzia 3 anni','Infanzia 4 anni','Infanzia 5 anni'],t:[['e','Scuola primaria',['Prima','Seconda','Terza','Quarta','Quinta'].map(x=>x+' elementare')],['m','Scuola media',['Prima','Seconda','Terza'].map(x=>x+' media'),0,'Esame di terza media'],['h','Scuola superiore／Liceo',['Prima','Seconda','Terza','Quarta','Quinta'].map(x=>x+' superiore'),0,'Esame di maturità']]},
+PT:{s:[9,12],c:[9,15],a:6,v:[7,8],d:'基礎教育 9 年（4-2-3）、中等教育 3 年',p:['Jardim de infância','Jardim de infância','Jardim de infância'],t:[['e','1.º Ciclo',rg('',1,4,'.º ano')],['m','2.º／3.º Ciclo',rg('',5,9,'.º ano')],['h','Ensino Secundário',rg('',10,12,'.º ano'),0,'Exames Nacionais']]},
+BR:{s:[2,3],c:[3,31],a:6,v:[1,7],d:'5-4-3 制，二月開學',p:['Maternal','Pré I','Pré II'],t:[['e','Ensino Fundamental I',rg('',1,5,'º ano')],['m','Ensino Fundamental II',rg('',6,9,'º ano')],['h','Ensino Médio',rg('',1,3,'ª série'),0,'ENEM']]},
+MX:{s:[8,31],c:[12,31],a:6,v:[8],d:'6-3-3 制',p:['1.º de preescolar','2.º de preescolar','3.º de preescolar'],t:[['e','Primaria',rg('',1,6,'.º de primaria')],['m','Secundaria',rg('',1,3,'.º de secundaria')],['h','Preparatoria',rg('',1,3,'.º de prepa'),0,'Certificado de Bachillerato']]},
+ID:{s:[7,14],c:[7,1],a:6,v:[6],d:'6-3-3 制，七月開學',p:['TK A','TK B'],t:[['e','SD 小學',rg('Kelas ',1,6)],['m','SMP 初中',rg('Kelas ',7,9)],['h','SMA 高中',rg('Kelas ',10,12),0,'UTBK']]},
+PH:{s:[6,15],c:[10,31],a:5,v:[4,5],d:'K-12（6-4-2），六月開學',p:['Nursery'],t:[['e','Elementary',['Kindergarten',...rg('Grade ',1,6)]],['m','Junior High School',rg('Grade ',7,10)],['h','Senior High School',rg('Grade ',11,12),0,'Senior High School Diploma']]},
+IN:{s:[4,1],c:[4,1],a:6,v:[5,6],d:'5-3-4 制，四月開學（各邦不同）',p:['Nursery','LKG','UKG'],t:[['e','Primary School',rg('Class ',1,5)],['m','Upper Primary',rg('Class ',6,8),1],['h','Secondary School',rg('Class ',9,12),1,'Class 12 Board Exams']]},
+AE:{s:[8,31],c:[12,31],a:6,v:[7,8],d:'Cycle 1～3（4-4-4），八月底開學',p:['KG1','KG2'],t:[['e','Cycle 1',rg('Grade ',1,4)],['m','Cycle 2',rg('Grade ',5,8)],['h','Cycle 3',rg('Grade ',9,12),0,'結業考試']]},
+NZ:{s:[2,3],c:[4,30],a:5,v:[1],d:'小學 Year 1-6、Intermediate 7-8、中學 9-13，二月開學',p:['Kindy','Kindy'],t:[['e','Primary School',rg('Year ',1,6)],['m','Intermediate',rg('Year ',7,8)],['h','College',rg('Year ',9,13),0,'NCEA']]},
+X:{s:[9,1],c:[9,1],a:6,v:[7,8],d:'標準 12 年國教，畢業後大學聯考',p:['幼兒園','幼兒園','幼兒園'],t:[['e','小學',rg('Grade ',1,6)],['m','初中',rg('Grade ',7,9)],['h','高中',rg('Grade ',10,12),0,'大學聯考']]}
+};
+const XMAS=/^(US|GB|CA|AU|FR|DE|ES|IT|PT|BR|MX|PH|NZ|SG|MY)/;
+const sysK=()=>S.sch.st==='in'&&S.sch.cs?S.sch.cs:SYS[S.loc.c+'|'+S.loc.city]?S.loc.c+'|'+S.loc.city:SYS[S.loc.c]?S.loc.c:'X';
+const sys10=()=>SYS[sysK()];
+function sy10(){const q=sys10(),x=dOf(),m=x.getUTCMonth()+1,d=x.getUTCDate(),y=x.getUTCFullYear();return m>q.s[0]||m===q.s[0]&&d>=q.s[1]?y:y-1}
+function gr10(y=sy10()){const q=sys10(),late=S.p.bm>q.c[0]||S.p.bm==q.c[0]&&S.p.bd>q.c[1];return y-S.p.by-(late?1:0)-q.a-(S.sch.st==='in'&&S.sch.of||0)} /* 0 = 小學第一個年級 */
+function at10(g){let n=0;const t=sys10().t;if(S.sch.st==='in'&&S.sch.kd==='j'&&sysK()==='TW'&&g>=9&&g<14)return{i:2,lv:'h',n:'五專',gn:'專'+ZH6[g-9],cont:false,ex:t[2][4],first:g===9,last:g===13};for(let i=0;i<t.length;i++){if(g<n+t[i][2].length)return{i,lv:t[i][0],n:t[i][1],gn:t[i][2][Math.max(0,g-n)],cont:!!t[i][3],ex:t[i][4],first:g===n,last:g===n+t[i][2].length-1};n+=t[i][2].length}return null}
+const stg=()=>{const g=gr10();if(g<0)return'pre';const a=at10(g);return a?a.lv:'h'};
+const eq10=g=>{const n=Math.min(6,sys10().a)+g-5;return n<0?'幼兒園中班':n<1?'幼兒園大班':n<=6?'小'+ZH6[n-1]:n<=9?'國'+ZH6[n-7]:n<=12?'高'+ZH6[n-10]:n<=16?'大'+ZH6[n-13]:'大學畢業後'};
+function lab10(){if(S.sch.st==='done')return S.edu>=4?'大學畢業':'高中畢業';if(S.sch.st==='out')return S.edu>=3?'高中同等學歷':'自學中';const g=gr10();if(g<0){const p=sys10().p;return p[p.length+g]||'還沒上學'}const a=at10(g);return a?a.gn:'已修完高中'}
+const start10=()=>{const q=sys10();let y=sy10();while(gr10(y)<0)y++;return`${y} 年 ${q.s[0]} 月`};
+const exN=e=>e==='SEC'&&year()<2027?'O-Level':e;
+const vac=()=>{const q=sys10(),d=dOf().getUTCDate(),m=mon();return q.v.includes(m)&&!(m===q.s[0]&&d>=q.s[1])||XMAS.test(sysK())&&(m===12&&d>=22||m===1&&d<=3)};
+const uf10=()=>sys10().t.slice(0,3).reduce((n,x)=>n+x[2].length,0); /* 大學第一年 */
+function ent10(){ /* 現在能入學的年級；晚讀大學從一年級開始 */
+  let g=Math.max(0,gr10()),of=S.sch.st==='in'?S.sch.of||0:0;if(S.sch.st!=='in'&&S.edu>=3){const f=uf10()+(S.j5?2:0);of=g-f;g=f}
+  return{g,of,a:at10(g)||{i:3,lv:'u',n:sys10().t[3][1],gn:'',last:false}}
+}
+function ex11e(g){const c=S.sch,a=at10(g);if(!a||!a.ex||!a.last)return null;const tw=sysK()==='TW'&&a.lv==='h';return{g,a,n:exN(tw&&c.kd==='j'?'二技統一入學測驗':tw&&c.kd==='t'?'統一入學測驗（統測）':a.ex)}}
+function up10(){ /* 新學年：升級、升學或畢業 */
+  const c=S.sch,g=gr10(),e0=c.st==='in'&&sys10().t[c.si]&&(c.xr!==g-1)?ex11e(g-1):null,n=at10(g),o=c.si;c.gi=g;c.abs=0;
+  if(c.st==='in'){
+    if(n&&n.i===o){log('新學年開始',`你升上 ${n.gn} 了（約等於台灣的${eq10(g)}）。`,[]);return}
+    if(e0&&!(n&&n.i===o))take11(e0,1);S.edu=Math.max(S.edu,{e:1,m:2,h:3,u:4}[c.lv]||0);
+    if(n&&n.cont){c.lv=n.lv;c.si=n.i;edIn(c.name,c.kd||'n',n.lv);log('升上'+n.n,`你留在 ${c.name} 繼續念 ${n.gn}（約等於台灣的${eq10(g)}）。`,[]);return}
+    edOut('畢業');if(c.kd==='j')S.j5=1;log(c.name+' 畢業','你把畢業證書放進資料夾，旁邊是第一天上學的照片。');
+    if(!n||c.lv==='u'){c.st='done';return}c.st='wait'}
+  if(n&&(n.lv==='u'?S.edu>=3:age()<19)&&!S.need.includes('school')){c.si=n.i;S.need.push('school')}
+}
+function sync10(){ /* 換了國家或學制，重新對照年級 */
+  const c=S.sch,g=gr10(),a=at10(g);c.sk=sysK();c.gi=g;if(!a||c.st==='in'&&c.lv!=='u'&&a.lv==='u'){if(c.st==='in'){edOut('畢業');c.st='done';S.edu=Math.max(3,S.edu);S.need=S.need.filter(x=>x!=='transfer')}return}c.si=a.i;if(c.st==='in'){c.lv=a.lv;S.edu=Math.max(S.edu,{e:0,m:1,h:2,u:3}[a.lv])}
+}
+function day10(){
+  const c=S.sch;if(c.sk!==sysK()&&c.gi!==undefined&&c.sk!==undefined)sync10();c.sk=sysK();const g=gr10();if(c.gi===undefined){c.gi=g;return}if(g===c.gi)return;if(g<c.gi){c.gi=g;return}
+  if(c.st==='done'||g<0){c.gi=g;return}if(S.need.includes('att')||S.need.includes('school')||S.need.includes('transfer')){return}
+  if(c.st==='in'&&100-c.abs<67){S.need.push('att');return}
+  const n=at10(g);if(c.st==='in'||c.gi<0||n&&n.i!==c.si||!n)up10();else c.gi=g;
+}
+function enr10(n,k,dp){
+  n=String(n||'').trim();if(!n)return toast('請先輸入學校名稱');if(guard(n))return;const E=ent10(),lv=E.a.lv,was=S.sch.st==='in',c0=S.sch,rej=c0.rej||[];
+  if(rej.includes(n))return toast('今年已經放榜，請選其他學校或明年再考');
+  if(k==='a'){const s=Math.max(S.da,S.vo,S.ac)+R(0,16);if(s<45&&age()>=13){S.artFail=n;c0.rej=[...rej,...(lv==='u'?[n]:[])];log('藝術學校實技考',`${n} 的實技考沒有通過。舞蹈、歌唱或演技任一項到 45 左右會比較有把握。`,eff({me:-4}));return after()}}
+  if(!was&&(lv==='u'&&k!=='a'&&k!=='f'&&(k==='v'||EL11.test(n))||lv==='h'&&sys10().t[1][4]&&EL11.test(n))){const s=(S.exs!=null?S.exs:S.stu*.72+16)+R(-4,9);if(s<(lv==='u'?70:66)){S.artFail='@'+n;c0.rej=[...rej,n];log('沒有錄取',`${n} 看的是升學考試成績，這次差了一點。`,eff({me:-5,par:-1}));return after()}}
+  const intl=k==='i'||k==='US'||k==='GB';if((intl||k==='v'&&lv!=='u')&&S.p.w==='poor')return toast('學費超出家裡的能力，可以選公立、藝術或技職學校');
+  const gg=k==='i'?gsys(n):k==='US'?'us':k==='GB'?'gb':C().g,cs=intl?({us:'US',gb:'GB',jp:'JP',kr:'KR',tw:'TW'}[gg]||'US'):'',old=c0.name;
+  S.sch={st:'in',name:n,lv,g:gg,abs:was?c0.abs:0,last:c0.last,arts:k==='a',kd:k,cs,of:E.of,xq:c0.xq,xr:c0.xr,xk:c0.xk};S.sch.sk=sysK();const g=gr10(),a=at10(Math.max(0,g))||E.a;if(lv!=='u'&&a.lv==='u'){Object.assign(S.sch,{lv:'h',si:2})}else{S.sch.lv=a.lv;S.sch.si=a.i}S.sch.gi=g;S.edu=Math.max(S.edu,{e:0,m:1,h:2,u:3}[S.sch.lv]);
+  S.need=S.need.filter(x=>x!=='school'&&x!=='transfer');S.artFail='';edIn(n,k,S.sch.lv);if(dp&&lv==='u'){edh().slice(-1)[0].dp=dp;S.sch.dp=dp}
+  log((was&&old!==n?'轉學到 ':'入學 ')+n,`${kl11(k,lv)}，${a.gn}${dp&&lv==='u'?'，'+dp:''}（約等於台灣的${eq10(Math.max(0,g))}）。評分制度：${gn11(gg,lv)}。`,eff(intl?{le:4,me:2}:lv==='u'?{me:4,par:k==='v'?8:4}:k==='a'?{me:4,par:S.par<50?-4:1}:{me:2}),'老師',say('t_new',intl&&(gg==='us'||gg==='gb')?'en':C().l));U.sheet=null;closeD();if(S.need[0]==='end')grad();after();
+}
+function pick10(tr){ /* 選學校的面板 */
+  const E=ent10(),lv=E.a.lv,g=E.g,a=E.a,x=CITY(),q=sys10(),ok=S.sch.st==='in'||S.edu>={e:0,m:1,h:2,u:3}[lv],l=schoolList(lv).filter(y=>!(x.gen&&x.gen[lv]&&y[1]==='n')),w=lv==='e'?plan(S.p.bio,S.p.name).sch:'',ex=lv!=='e'&&(S.xh||[]).slice(-1)[0],f=S.artFail||'',md=lv==='u'||lv==='h'&&q.t[1][4];
+  return`<h2>${tr&&S.sch.st==='in'?'換一間學校':'自己選 '+esc(a.n)}</h2><p class="dm sm" style="margin-top:4px">${esc(C().n)}${esc(S.loc.city)}，${q.d}。你會讀 <b>${esc(a.gn)}</b>，約等於台灣的${eq10(g)}。評分制度：${gn11(C().g,lv)}。${ex?`最近一次升學考試：${esc(ex.n)}，${esc(ex.v)}。`:''}</p>${f?`<p class="sm" style="color:var(--no);margin-top:6px">${f[0]==='@'?esc(f.slice(1))+' 沒有錄取，請選其他學校。':esc(f)+' 實技考未通過，請改選其他學校。'}</p>`:''}
+  ${ok?`<label class="fld" style="margin:14px 0 0"><span>自行輸入真實名稱</span><input class="in" id="scx" placeholder="輸入任何學校名稱" value="${esc(w||'')}"></label><select class="in" id="sck" aria-label="學校性質" style="margin-top:8px">${kinds11(lv).map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select>${lv==='u'?'<input class="in" id="scd" placeholder="科系，可以空白" aria-label="科系" style="margin-top:8px">':''}<button class="btn pri" data-a="enrx10">就讀這間學校</button>
+  ${l.length?`<p class="dm sm" style="margin:14px 2px 0;font-weight:700">或從現實學校清單選</p>${l.map(([n,k])=>`<button class="btn" data-a="enr10:${esc(k+'|'+n)}">${esc(n)}<small>${k==='a'?kl11(k,lv)+'，需要實技考':k==='i'?'外僑學校，'+GN[gsys(n)]+'，學費較高':(k==='v'&&lv==='u'||EL11.test(n))&&md?'升學名校，看考試成績':kl11(k,lv)}</small></button>`).join('')}`:`<p class="dm sm" style="margin-top:12px">這座城市還沒有收錄這個階段的學校，請在上面填入你知道的名稱。</p>`}`:`<p style="margin-top:10px">你還沒有取得上一階段學歷，需要先通過${esc(C().ged)}。</p>`}`;
+}
+function sch10(){ /* 我的學校 */
+  const q=sys10(),g=gr10(),c=S.sch,cur=at10(g);let n=0;
+  const rows=q.t.map((t,i)=>{const a0=q.a+n,f=n;n+=t[2].length;return`<tr${cur&&g>=0&&cur.i===i?' style="color:var(--ac);font-weight:700"':''}><td>${esc(t[1])}<br><span class="dm" style="font-weight:400">${t[2].map((x,j)=>f+j===g?`<b style="color:var(--ac)">${esc(x)}</b>`:esc(x)).join('、')}</span>${t[4]?`<br><span class="dm" style="font-weight:400">畢業考試：${esc(exN(t[4]))}</span>`:''}</td><td class="num" style="white-space:nowrap">${a0}～${a0+t[2].length-1} 歲</td></tr>`}).join('');
+  dlg(`<h2>我的學校</h2><dl class="kv" style="margin:10px 0"><dt>學校</dt><dd>${c.st==='in'?esc(c.name):g<0?'還沒上小學':c.st==='out'?'在家自學':c.st==='done'?'已完成學業':'等待入學'}</dd><dt>年級</dt><dd>${esc(lab10())}${g>=0&&cur?`（約等於台灣的${eq10(g)}）`:''}</dd>${g<0?`<dt>上小學</dt><dd>${start10()}，讀 ${esc(q.t[0][2][0])}</dd>`:''}<dt>開學</dt><dd>每年 ${q.s[0]} 月</dd><dt>今天</dt><dd>${dayKind()}</dd></dl><button class="btn" data-a="cv11">📄 看履歷表<small>學歷、考試成績、上過的教室</small></button><h3 style="margin-top:12px">${esc(C().n)}的學制</h3><p class="dm sm" style="margin:2px 0 6px">${q.d}</p><table>${rows}</table>
+  ${c.st==='in'||g>=0&&cur&&age()<19&&c.st!=='wait'&&c.st!=='done'?'<button class="btn pri" data-a="chg10">🏫 換一間學校</button>':''}${S.fa?'<button class="btn" data-a="fa11">期末考改回每次詢問</button>':''}${c.st==='in'?'<button class="btn" data-a="nm10">✏️ 只改學校名稱<small>成績和年級都保留</small></button>':''}<button class="btn c" data-a="close">關閉</button>`);
+}
+function nm10(){dlg(`<h2 style="margin-bottom:10px">改學校名稱</h2><input class="in" id="scn" value="${esc(S.sch.name)}"><button class="btn pri" data-a="nmok10">儲存</button><button class="btn c" data-a="close">取消</button>`)}
+function mig10(s){ /* 舊存檔換成當地學制 */
+  const c=s.sch;if(c.gi!==undefined)return;s.need=s.need.filter(x=>x!=='att');if(c.st==='in'&&c.g&&c.g!==C().g&&/日本|Japan|韓國|Korea|華僑|American|International|Foreign|Dulwich/i.test(c.name))c.cs={us:'US',jp:'JP',kr:'KR',tw:'TW'}[c.g]||'US';
+  const g=gr10(),a=g>=0?at10(g):null;c.gi=g;if(a&&a.lv==='u'&&age()>=19){if(c.st==='in'||c.st==='wait'){if(c.st==='in')mig11(s);c.st='done';s.edu=Math.max(3,s.edu);const e=s.edh&&s.edh.find(x=>!x.b);if(e){e.b=String(year());e.r='畢業'}}return}if(age()>=19||s.over){if(!a&&c.st==='in'){c.st='done';s.edu=3}return}
+  if(c.st==='in'){if(!a){c.st='done';s.edu=3;return}c.si=a.i;if(a.lv!==c.lv){const up={e:0,m:1,h:2,u:3};s.edu=Math.max(s.edu,up[a.lv]);if(up[a.lv]>up[c.lv]&&!a.cont&&!s.need.includes('school')){c.st='wait';s.need.push('school')}else c.lv=a.lv}}
+  else if(a){c.si=a.i;if(g>=0&&age()<7&&c.st!=='out'&&!s.need.includes('school'))s.need.push('school')}
+}
+/* 補上真實學校 */
+{const A=(k,c,o)=>{const q=CT[k]&&CT[k].ct[c];if(!q)return;for(const f in o)q[f]=[...new Set([...(q[f]||[]),...o[f]])]};
+A('FR','巴黎',{e:['École élémentaire Turgot','École polyvalente Milton','École élémentaire d’application Milton','École élémentaire de la Victoire'],m:['Collège Paul-Gauguin','Collège Jacques-Decour','Collège Lamartine','Collège Condorcet','Collège Jules-Ferry'],h:['Lycée Condorcet','Lycée Lamartine','Lycée Jacques-Decour','Lycée Jules-Ferry','Lycée Edgar-Quinet']});
+A('FR','里昂',{h:['Lycée du Parc']});A('FR','馬賽',{h:['Lycée Thiers']});A('DE','柏林',{m:['Französisches Gymnasium Berlin'],h:['Französisches Gymnasium Berlin']});A('DE','慕尼黑',{m:['Wilhelmsgymnasium München','Luitpold-Gymnasium München'],h:['Wilhelmsgymnasium München','Luitpold-Gymnasium München']});
+A('ES','馬德里',{m:['IES Ramiro de Maeztu','IES San Isidro'],h:['IES Ramiro de Maeztu','IES San Isidro']});A('ES','巴塞隆納',{m:['Institut Jaume Balmes','Institut Montserrat'],h:['Institut Jaume Balmes','Institut Montserrat']});A('IT','米蘭',{h:['Liceo Classico Giuseppe Parini','Liceo Classico Giovanni Berchet']});A('IT','羅馬',{h:['Liceo Classico Ennio Quirino Visconti','Liceo Classico Giulio Cesare']});
+A('PT','里斯本',{h:['Escola Secundária de Camões','Escola Secundária Pedro Nunes']});A('BR','聖保羅',{m:['Colégio Bandeirantes'],h:['Colégio Bandeirantes']});A('BR','里約熱內盧',{m:['Colégio Pedro II'],h:['Colégio Pedro II']});A('MX','墨西哥城',{h:['Escuela Nacional Preparatoria Plantel 6','CCH Plantel Sur']});
+A('ID','雅加達',{m:['SMP Negeri 115 Jakarta','SMP Negeri 19 Jakarta'],h:['SMA Negeri 8 Jakarta','SMA Negeri 28 Jakarta']});A('ID','泗水',{m:['SMP Negeri 1 Surabaya'],h:['SMA Negeri 5 Surabaya']});A('PH','馬尼拉',{m:['Manila Science High School'],h:['Manila Science High School']});A('IN','孟買',{e:['The Cathedral and John Connon School','Bombay Scottish School'],m:['The Cathedral and John Connon School','Bombay Scottish School'],h:['The Cathedral and John Connon School','Bombay Scottish School']});A('IN','德里',{e:['Delhi Public School, R.K. Puram','Modern School, Barakhamba Road'],m:['Delhi Public School, R.K. Puram','Modern School, Barakhamba Road'],h:['Delhi Public School, R.K. Puram','Modern School, Barakhamba Road']});
+A('NZ','奧克蘭',{h:['Mount Albert Grammar School','Western Springs College']});A('MY','新山',{m:['寬柔中學 Foon Yew High School'],h:['寬柔中學 Foon Yew High School']});A('MY','檳城',{m:['Penang Free School'],h:['Penang Free School']});A('TH','清邁',{m:['Yupparaj Wittayalai School'],h:['Yupparaj Wittayalai School']});A('VN','河內',{h:['Trường THPT Chu Văn An','Trường THPT Kim Liên']});
+A('JP','札幌',{h:['北海道札幌南高等学校']});A('JP','福岡',{h:['福岡県立修猷館高等学校']});A('CN','广州',{m:['执信中学'],h:['执信中学','广东实验中学']});A('CN','成都',{m:['成都七中初中学校'],h:['成都七中','成都石室中学']});A('US','芝加哥',{h:['Lane Tech College Prep','Whitney M. Young Magnet High School']});A('US','亞特蘭大',{h:['Midtown High School']});A('US','舊金山',{h:['Lowell High School']});A('AU','布里斯本',{m:['Brisbane State High School'],h:['Brisbane State High School']});A('GB','曼徹斯特',{m:['Parrs Wood High School'],h:['Parrs Wood Sixth Form']});
+}
+/* ---------- 第十一部：大學、升學考試、教室自選、學歷話題 ---------- */
+const KR10=n=>rg('',1,n,'학년');
+/* 大學階段：接在每個學制後面 */
+const UY={TW:['大學',['大一','大二','大三','大四']],KR:['대학교 大學',KR10(4)],JP:['大学',rg('大学',1,4,'年')],US:['College',['Freshman','Sophomore','Junior','Senior']],HK:['大學',rg('Year ',1,4)],CN:['大学',['大一','大二','大三','大四']],TH:['มหาวิทยาลัย 大學',rg('ปี ',1,4)],VN:['Đại học 大學',rg('Năm ',1,4)],SG:['University',rg('Year ',1,4)],GB:['University',rg('Year ',1,3)],CA:['University',rg('Year ',1,4)],'CA|蒙特婁':['CÉGEP＋Université',['CÉGEP 1','CÉGEP 2','Université 1','Université 2','Université 3']],AU:['University',rg('Year ',1,3)],FR:['Université',['L1','L2','L3']],MY:['Universiti 大學',['大學先修班','Tahun 1','Tahun 2','Tahun 3']],DE:['Universität',rg('Bachelor ',1,3,'. Jahr')],ES:['Universidad',rg('',1,4,'.º de Grado')],IT:['Università',rg('Laurea ',1,3,'º anno')],PT:['Universidade',rg('Licenciatura ',1,3,'.º ano')],BR:['Universidade',rg('',1,4,'º ano')],MX:['Universidad',rg('',1,4,'.º año')],ID:['Universitas',rg('Tahun ',1,4)],PH:['College',rg('Year ',1,4)],IN:['College',rg('Year ',1,3)],AE:['University',rg('Year ',1,4)],NZ:['University',rg('Year ',1,3)],X:['大學',rg('Year ',1,4)]};
+for(const k in SYS){const u=UY[k]||UY[k.split('|')[0]];SYS[k].t.push(['u',u[0],u[1]])}
+/* 現實大學參考清單：名稱|v 頂尖名校 p 一般 a 藝術 t 科技 f 網路大學 */
+const UNI={TW:'國立臺灣大學|v;國立政治大學|v;國立成功大學|v;國立臺灣師範大學|p;輔仁大學|p;淡江大學|p;國立臺北藝術大學|a;國立臺灣藝術大學|a;中國文化大學|p;國立臺灣科技大學|t;國立臺北科技大學|t',KR:'서울대학교|v;연세대학교|v;고려대학교|v;이화여자대학교|v;성균관대학교|v;한양대학교|p;건국대학교|p;동국대학교 연극학부|a;중앙대학교 공연영상창작학부|a;한국예술종합학교|a;서울예술대학교|a;글로벌사이버대학교|f',JP:'東京大学|v;京都大学|v;早稲田大学|v;慶應義塾大学|v;明治大学|p;日本大学 芸術学部|a;東京藝術大学|a',US:'Harvard University|v;Columbia University|v;Stanford University|v;UCLA|v;New York University|v;University of Southern California|p;NYU Tisch School of the Arts|a;The Juilliard School|a;Berklee College of Music|a;Santa Monica College|p',HK:'香港大學|v;香港中文大學|v;香港科技大學|v;香港浸會大學|p;香港理工大學|t;香港演藝學院|a',CN:'北京大学|v;清华大学|v;复旦大学|v;四川大学|p;中央戏剧学院|a;北京电影学院|a;上海音乐学院|a',TH:'จุฬาลงกรณ์มหาวิทยาลัย|v;มหาวิทยาลัยธรรมศาสตร์|v;มหาวิทยาลัยมหิดล|v;มหาวิทยาลัยกรุงเทพ|p;มหาวิทยาลัยศิลปากร|a',VN:'Đại học Quốc gia Hà Nội|v;Đại học Quốc gia TP.HCM|v;Đại học Ngoại thương|v;Nhạc viện TP.HCM|a;Học viện Âm nhạc Quốc gia Việt Nam|a',SG:'National University of Singapore|v;Nanyang Technological University|v;Singapore Management University|p;LASALLE College of the Arts|a;Nanyang Academy of Fine Arts|a;Singapore Polytechnic|t',GB:'University of Oxford|v;University of Cambridge|v;UCL|v;University of Manchester|p;Royal Academy of Music|a;RADA|a;London Contemporary Dance School|a',CA:'University of Toronto|v;University of British Columbia|v;McGill University|v;York University|p;Sheridan College|a',AU:'University of Sydney|v;University of Melbourne|v;University of Queensland|p;NIDA|a;WAAPA|a',FR:'Sciences Po|v;Sorbonne Université|v;Université Paris 1 Panthéon-Sorbonne|p;Université Paris Cité|p;Institut Français de la Mode|a;ESMOD Paris|a;CNSMD de Paris|a',MY:'Universiti Malaya|v;Universiti Sains Malaysia|p;Sunway University|p;ASWARA|a',DE:'LMU München|v;Humboldt-Universität zu Berlin|v;Freie Universität Berlin|p;Technische Universität München|t;Universität der Künste Berlin|a',ES:'Universitat de Barcelona|v;Universidad Autónoma de Madrid|v;Universidad Complutense de Madrid|p;RESAD|a',IT:'Università Bocconi|v;Sapienza Università di Roma|p;Politecnico di Milano|t;Conservatorio di Milano Giuseppe Verdi|a;Istituto Marangoni|a',PT:'Universidade de Lisboa|v;Universidade Nova de Lisboa|p',BR:'Universidade de São Paulo|v;UFRJ|v;PUC-Rio|p',MX:'UNAM|v;Tecnológico de Monterrey|v;Universidad Iberoamericana|p',ID:'Universitas Indonesia|v;Institut Teknologi Sepuluh Nopember|t;Institut Kesenian Jakarta|a',PH:'University of the Philippines Diliman|v;Ateneo de Manila University|v;De La Salle University|v;University of Santo Tomas|p',IN:'IIT Bombay|v;University of Delhi|p;University of Mumbai|p;National School of Drama|a',AE:'American University of Sharjah|v;American University in Dubai|p;Zayed University|p',NZ:'University of Auckland|v;Auckland University of Technology|p'};
+const uni11=()=>(UNI[S.loc.c]||'').split(';').filter(Boolean).map(x=>x.split('|'));
+const EL11=/建國高|第一女|高雄高級中學|高雄中學|臺中一中|台中一中|竹科|新竹高|新竹女|師大附中|開成|灘|筑波大学附属|日比谷|札幌南|修猷館|上海中学|人大附中|北京四中|华东师|复旦|成都七中|执信|Chu Văn An|Lê Hồng Phong|National Junior|Raffles|Hwa Chong|Nanyang|Henri-IV|Louis-le-Grand|경기고|Stuyvesant|Bronx Science|Lowell|서울대|연세|고려대|카이스트|KAIST|東京大|京都大|早稲田|慶應|臺灣大學|台灣大學|政治大學|成功大學|Harvard|Stanford|Yale|Columbia|Oxford|Cambridge|Sciences Po|Sorbonne|北京大|清华|清華/i;
+const KL={n:'公立普通學校',p:'公立普通學校',v:'私立名校',a:'演藝藝術學校',t:'高職／技術型學校',j:'五年制專科',i:'外僑學校',US:'國際學校（美式）',GB:'國際學校（英式）',f:'網路／遠距大學',o:'其他學校'},KU={n:'一般大學',p:'一般大學',v:'頂尖名校',a:'藝術大學／表演科系',t:'科技大學'};
+const kl11=(k,lv)=>(lv==='u'&&KU[k])||KL[k]||KL.p;
+function kinds11(lv){const l=lv==='u'?['p','v','a','t','f']:lv==='h'?['p','v','a','t',...(S.loc.c==='TW'?['j']:[]),'i','US','GB','o']:lv==='m'?['p','v','a','i','US','GB','o']:['p','v','i','US','GB','o'];return l.map(k=>[k,kl11(k,lv)+(k==='a'?'（有實技考）':k==='v'&&lv==='u'?'（看大考成績）':'')])}
+
+/* 學歷紀錄 */
+const edh=()=>S.edh||(S.edh=[]);
+function edIn(n,k,lv){edOut('轉出');edh().push({n,k,lv,a:year()+'.'+mon(),b:'',r:''})}
+function edOut(r){const e=edh().find(x=>!x.b);if(e){e.b=year()+'.'+mon();e.r=r}}
+const edNow=()=>edh().filter(x=>x.k!=='G').slice(-1)[0];
+function mig11(s){
+  if(!s.edh){s.edh=[];if(s.sch.st==='in'&&s.sch.name)s.edh.push({n:s.sch.name,k:s.sch.arts?'a':'n',lv:s.sch.lv,a:'',b:'',r:''})}
+  if(!s.xh)s.xh=[];if(!s.sth){s.sth=[];['dance','vocal'].forEach(d=>{if(s['x'+d])s.sth.push({d,n:s['x'+d],k:'0',c:0})})}
+}
+
+/* 考試 */
+const XM={國中教育會考:5,'學科能力測驗':1,'統一入學測驗（統測）':5,'二技統一入學測驗':5,'수능 大學修學能力試驗':11,高校入試:2,大学入学共通テスト:1,'SAT／ACT':12,'香港中學文憑考試 DSE':4,中考:6,高考:6,'TGAT／A-Level':12,高中入學考:6,'Thi tốt nghiệp THPT':6,PSLE:9,SEC:10,'O-Level':10,SATs:5,GCSE:5,Brevet:6,'Baccalauréat':6,SPM:11,HSC:10,VCE:11,QCE:10,NCEA:11,ENEM:11,UTBK:4,PAU:6,Abitur:4,MSA:5,'Esame di terza media':6,'Esame di maturità':6,'Class 12 Board Exams':2,'Exames Nacionais':6,大學聯考:6};
+function ex11(){const c=S.sch;if(c.st!=='in'||c.lv==='u')return null;const g=gr10(),a=at10(g);if(!a||!a.ex||!a.last)return null;const tw=sysK()==='TW'&&a.lv==='h',ex=tw&&c.kd==='j'?'二技統一入學測驗':tw&&c.kd==='t'?'統一入學測驗（統測）':a.ex==='A-Level'&&sysK()==='SG'?'A-Level':a.ex;
+  return{g,a,n:exN(ex),m:ex==='A-Level'?(sysK()==='SG'?11:5):XM[exN(ex)]||(sys10().s[0]+9)%12+1}}
+function xs11(n,s){ /* 換成當地看得懂的成績 */
+  const T=(...a)=>TH(s,a[0],a[1]),k=Math.max(0,Math.min(1,(s-20)/78)),P=(m,d=0)=>(k*m).toFixed(d);
+  if(/會考/.test(n)){const g=['國文','英語','數學','社會','自然'].map(x=>x+TH(s+R(-7,7),[93,87,78,70,62,45],['A++','A+','A','B++','B+','B','C']));return g.join('、')}
+  if(/學科能力/.test(n)){const g=[0,1,2,3].map(()=>Math.round(cl(k*15+R(-1.4,1.4),1,15)));return`國英數自／社四科 ${g.reduce((a,b)=>a+b)} 級分（${g.join('、')}）`}
+  if(/統測|統一入學/.test(n))return`五科加權 ${P(700)} 分（滿分 700）`;if(/분|수능/.test(n)){const g=['국어','수학','영어','탐구'].map(x=>x+' '+TH(s+R(-6,6),[96,89,83,76,67,57,47,37],[1,2,3,4,5,6,7,8,9])+'等級');return g.join('、')}
+  if(/高校入試/.test(n))return`偏差值 ${Math.round(34+k*41)}`;if(/共通/.test(n))return`${P(1000)}／1000 分，偏差值 ${Math.round(34+k*41)}`;
+  if(/SAT／/.test(n)){const v=Math.round((640+k*960)/10)*10;return`SAT ${v}，相當於 ACT ${Math.round(11+k*25)}`}
+  if(/DSE/.test(n))return`最佳五科 ${Math.round(5+k*30)} 分（滿分 35），平均等級 ${gs('hk',s)}`;if(n==='中考')return`${P(100)}% 得分率`;if(n==='高考')return`${P(750)}／750 分`;
+  if(/THPT|高中入學/.test(n))return`三科 ${P(30,2)}／30 分`;if(n==='PSLE')return`AL Score ${Math.round(32-k*28)}（4 分最佳）`;if(/SEC|O-Level/.test(n))return'平均 '+gs('sg',s);if(n==='SATs')return`標準分 ${Math.round(80+k*40)}（100 為達標）`;
+  if(n==='GCSE')return`平均 ${gs('gb',s)}（9 最高）`;if(n==='A-Level')return[0,1,2].map(()=>TH(s+R(-6,6),[93,84,74,64,54,44],['A*','A','B','C','D','E','U'])).join(' ');
+  if(/Brevet|Bacc|PT|Exames/.test(n)){const v=(6+k*14).toFixed(2);return`${v}／20${/Exames/.test(n)?'':'，'+(v>=16?'Mention très bien':v>=14?'Mention bien':v>=12?'Mention assez bien':v>=10?'及格':'未達 10 分')}`}
+  if(/Abitur|MSA/.test(n))return`平均 ${(4-k*3).toFixed(1)}（1.0 最佳）`;if(/maturità/.test(n))return`${Math.round(50+k*50)}／100`;if(/terza media/.test(n))return`${Math.round(5+k*5)}／10`;if(n==='PAU')return`${P(14,2)}／14`;
+  if(/HSC|VCE|QCE/.test(n))return`ATAR ${(35+k*64.95).toFixed(2)}`;if(n==='SPM')return T([90,80,70,65,60,55,50,45,40],['A+','A','A-','B+','B','C+','C','D','E','G'])+' 平均';if(n==='NCEA')return T([85,70,45],['Excellence','Merit','Achieved','Not Achieved']);
+  if(/ENEM|UTBK/.test(n))return`平均 ${Math.round(320+k*560)}／1000`;return`${P(100,1)} 分（滿分 100）`;
+}
+const big11=()=>{const e=ex11();return e&&S.sch.xr!==e.g?e:null};
+function take11(e,quiet){ /* 考試當天 */
+  const c=S.sch,k=c.xk||'b';c.xr=e.g;c.xk='';
+  if(k==='x'){S.exs=0;S.xh.push({n:e.n,v:'缺考',s:0,y:year()});log(e.n+' 缺考','考試那天早上，你走進練習室，把手機轉成靜音。',eff({par:-5}));return}
+  const s=cl(S.stu*.72+14-c.abs*.2+R(-8,8)+{a:13,b:4,c:-16}[k],3,100),v=xs11(e.n,s),i=s>=85?0:s>=68?1:s>=50?2:3;S.exs=s;S.xh.push({n:e.n,v,s,y:year()});
+  const tx=['成績出來了，比你預估的還高。你把手機螢幕給全家看了三遍。','穩穩通過。你走出考場時，手上都是鉛筆的灰。','低空飛過。你說結果不重要，但還是查了四次。','不太理想。你把成績單折得很小，家人說先吃飯。'][i],fx=eff({par:[7,3,-1,-6][i],me:[7,3,-1,-5][i]});
+  log(e.n+' 放榜',v+'。'+tx,fx);if(!quiet)ask('exr',{n:e.n,v,t:tx},1);
+}
+QE.exr=d=>({t:d.n+' 放榜',p:d.t,h:`<p style="margin:10px 0;font-weight:700;color:var(--ac)">${esc(d.v)}</p>`,o:[['收好成績單','升學時會用到這次成績',()=>{}]]});
+const prac11=()=>S.tm&&S.dn<=S.tm.u?{a:.6,b:1,c:1.3}[S.tm.k]||1:1,stu11x=()=>S.tm&&S.dn<=S.tm.u&&S.tm.k==='a'?1.3:1;
+function plan11(k,big){
+  S.tm={k,u:S.dn+(big?70:21)};
+  if(k==='a')return eff({stu:big?9:4,par:big?(S.par<65?9:5):3,me:big?-6:-3,st:-10});if(k==='b')return eff({stu:big?5:2,da:1.2,vo:1.2,st:big?-34:-20,me:-3});return eff({da:big?3.5:1.6,vo:big?3.5:1.6,ac:1,me:3,par:big?(S.par<50?-16:-10):-4});
+}
+function dream(){return S.co_?'練習生行程':S.deb?'團體行程':'舞蹈和歌唱練習'}
+QE.big=d=>({t:`距離 ${d.n} 只剩兩個月`,p:`${S.sch.name}的倒數日曆越撕越薄。同一段時間，${dream()}也沒有停。`,w:d.x&&d.w,x:d.x,o:[
+  ['全力衝刺升學考','課業大漲，家人放心；接下來 70 天練習成效剩六成',()=>{S.sch.xk='a';log(d.n+' 衝刺','你把練習服收進抽屜最下層，桌上換成一疊歷屆試題。',plan11('a',1));say11('ok')}],
+  ['兼顧練習與課業','兩邊都顧到，體力消耗加倍',()=>{S.sch.xk='b';log('兩邊都不想放','你在練習室的地板上背單字，在教室裡用腳尖數拍子。',plan11('b',1))}],
+  ['放棄升學考試，全力追夢','練習成效 1.3 倍；家人可能強烈反彈',()=>ask('bigx',d)]]});
+QE.bigx=d=>({t:'你打算怎麼做？',p:'說出口之後，家裡會安靜一陣子。',o:[
+  ['還是去考，但不準備','成績會不好看，學籍保留',()=>{S.sch.xk='c';log('裸考','你在准考證背面抄了一段歌詞。',plan11('c',1));say11('mad')}],
+  ['考試當天不去','紀錄會寫缺考，學籍保留',()=>{S.sch.xk='x';log('決定不考','你把准考證留在書桌上，沒有藏起來。',plan11('c',1));say11('mad')}],
+  ['轉到演藝學校或其他學校','重新選一間學校',()=>{plan11('c',1);S.need.unshift('transfer');say11('mad')}],
+  ['辦理休學','學歷中斷，之後要靠'+C().ged,()=>{plan11('c',1);drop11()}],['再想一下','回到上一步',()=>ask('big',d)]]});
+QE.fin11=d=>({t:'期末考週',p:`${S.sch.name}公布了期末考範圍。${dream()}排在同一週。`,o:[
+  ['全力衝刺期末考','成績大漲，三週內練習成效剩六成',()=>{S.fk='a';plan11('a')}],['兼顧練習與課業','體力消耗加倍',()=>{S.fk='b';plan11('b')}],['先顧練習','成績下滑，家人會念',()=>{S.fk='c';plan11('c')}],
+  ['以後期末考都照「兼顧」','不再詢問，可在「我的學校」改回來',()=>{S.fa='b';S.fk='b';plan11('b')}]]});
+QE.ast=()=>({t:'要不要再拚分科測驗？',p:'學測成績不夠理想的人，七月還有一次機會。',o:[['拚分科測驗','體力和心理會下降，成績可能更好',()=>{S.sch.xa=2;log('留下來念書','畢業典禮隔天，教室裡還有一半的人。',eff({stu:6,st:-20,me:-4}))}],['用學測成績申請','專心練習',()=>{S.sch.xa=3;eff({da:1.5,vo:1.5})}]]});
+function drop11(){const n=S.sch.name;edOut('休學');S.sch={...S.sch,st:'out',name:'',abs:0,xk:''};S.need=S.need.filter(x=>x!=='school'&&x!=='transfer'&&x!=='att');log('辦理休學',`你在 ${n} 的教務處簽了名。之後可以準備${C().ged}，也可以重返校園。`,eff({par:S.par<50?-12:-7,me:2}));say11('mad')}
+function fin11(){ /* 期末考 */
+  const k=S.fa||'';if(k){S.fk=k;plan11(k);return}ask('fin11',{},1);
+}
+function rank11(g,avg,lv){ /* 成績單上的名次 */
+  if(lv==='u')return'';if(g==='tw'||g==='cn'||g==='hk'){const n=30;return`，班排 ${Math.max(1,Math.min(n,Math.round(n-(cl(avg)-35)/62*(n-1))))}／${n}`}
+  if(g==='jp')return`，偏差值 ${Math.round(cl(50+(avg-60)*.55,28,78))}`;return'';
+}
+function day11(){
+  const c=S.sch;if(S.over)return;mig11(S);
+  const e=big11();
+  if(e){const d=(e.m-mon()+12)%12,dd=dOf().getUTCDate();
+    if(c.xq!==e.g&&(d===2||d===1)){c.xq=e.g;const x=W11(S.par<45?'m_push':'m_exam',{});ask('big',{n:e.n,x,w:'家人'},1)}
+    else if(d===0&&dd>=15&&c.xq===e.g)take11(e)}
+  if(c.st==='in'&&sysK()==='TW'&&c.xr===gr10()&&c.lv==='h'&&c.kd!=='t'&&c.kd!=='j'&&S.exs>0){
+    if(mon()===6&&!c.xa&&S.exs<80){c.xa=1;ask('ast',{},1)}else if(mon()===7&&c.xa===2&&dOf().getUTCDate()>=12){c.xa=3;const s=Math.max(S.exs,cl(S.stu*.72+20+R(-6,10))),v=`三科 ${Math.round(s*1.8)} 級分（滿分 180）`;S.exs=s;S.xh.push({n:'分科測驗',v,s,y:year()});log('分科測驗 放榜',v+'。你又查了一次，數字沒有變。',eff({me:4,par:3}))}}
+  if(c.st==='in'&&c.lv!=='e'&&S.t%2===1&&S.d===qLen()-21&&!(e&&c.xq===e.g))fin11();
+  if(c.st==='in'&&age()>=6&&Math.random()<(QUIET||AGG?.014:.05))chat11();
+  if(S.deb&&age()>=10){if(!S.dE)S.dE=S.dn+18;else if(S.dn>=S.dE){S.dE=S.dn+RI(90,200);S.dEn=(S.dEn||0)+1;if(S.dEn%2||S.need.length||!new11('v',per11()))buzz11();else ask('edv',{},1)}}
+}
+
+/* 會提到校名和教室的訊息：zh ko en ja fr it */
+const L11={
+friend:[['{s} 門口那間店要收了欸\n我們放學去吃最後一次','{s} 앞에 그 가게 닫는대\n끝나고 마지막으로 가자','that place by {s} is closing\nwe have to go one last time after class','{s} の前のあの店、閉まるって\n放課後最後に行こ','le resto devant {s} va fermer\non y va une dernière fois après les cours','chiude quel posto davanti a {s}\nci andiamo un’ultima volta dopo scuola'],
+['今天 {s} 廣播在找你\n你是不是又忘記交東西哈哈','오늘 {s} 방송에서 너 찾던데\n또 뭐 안 냈지ㅋㅋ','they called your name on the {s} speakers\nwhat did you forget this time lol','今日 {s} の放送で呼ばれてたよ\nまた何か出し忘れた？笑','ils t’ont appelé au micro à {s}\nt’as encore oublié quoi mdr','ti hanno chiamato all’altoparlante a {s}\ncosa hai dimenticato stavolta ahah'],
+['外校的問我是不是 {s} 的\n第一句就問認不認識你','다른 학교 애가 나 {s}냐고 묻더니\n바로 너 아냐고 함','someone from another school asked if I go to {s}\nthen immediately asked if I know you','他校の子に {s} ？って聞かれて\n次の一言が君のこと知ってる？だった','un mec d’un autre bahut m’a demandé si j’étais à {s}\net direct si je te connaissais','uno di un’altra scuola mi chiede se vado a {s}\ne subito dopo se ti conosco'],
+['你下課又要去 {d} 喔\n作業我先寫 你再抄…開玩笑的啦','너 끝나고 또 {d} 가?\n숙제 내가 먼저 할게 베껴… 농담','{d} again after class??\nI’ll do the homework first and you copy… kidding','放課後また {d} ？\n宿題先やっとくから写しな…冗談だよ','encore {d} après les cours ?\nje fais les devoirs et tu copies… je rigole','ancora {d} dopo scuola?\nfaccio i compiti e copi… scherzo']],
+fam:[['{s} 的老師打電話來\n我接起來心臟停一下\n結果是說你最近很乖','{s} 선생님한테 전화 왔어\n심장 내려앉는 줄\n요즘 잘한대','{s} called me\nmy heart stopped\nthey just said you’re doing well','{s} の先生から電話\n心臓止まるかと思った\n最近頑張ってるって','{s} a appelé\nj’ai eu une de ces peurs\nc’était pour dire que tout va bien','ha chiamato {s}\nmi è venuto un colpo\nera per dire che vai bene'],
+['{s} 的家長會是幾號\n我寫在月曆上了 結果月曆不見了','{s} 학부모 모임 며칠이더라\n달력에 적었는데 달력이 없어졌어','what day is the parents’ evening at {s}\nI wrote it on the calendar and lost the calendar','{s} の保護者会いつだっけ\nカレンダーに書いたのにカレンダーがない','c’est quand la réunion parents à {s}\nje l’ai noté sur le calendrier et j’ai perdu le calendrier','quand è la riunione genitori a {s}\nl’avevo scritto sul calendario e ho perso il calendario'],
+['從 {s} 直接去 {d} 嗎\n先吃點東西再跳 拜託','{s}에서 바로 {d} 가?\n뭐 좀 먹고 춰 제발','going straight from {s} to {d}?\neat something first please','{s} からそのまま {d} ？\nお願いだから何か食べてから踊って','tu vas direct de {s} à {d} ?\nmange un truc avant s’il te plaît','vai diretto da {s} a {d}?\nmangia qualcosa prima, ti prego'],
+['{v} 的老師說你有進步\n我假裝很冷靜 掛掉就跟全家講了','{v} 선생님이 너 늘었대\n침착한 척했는데 끊자마자 다 말했어','{v} said you’re improving\nI acted calm then told the whole family','{v} の先生が上達したって\n冷静なふりして切った瞬間みんなに言った','le prof de {v} dit que tu progresses\nj’ai fait genre calme puis je l’ai dit à toute la famille','a {v} dicono che migliori\nho fatto l’indifferente poi l’ho detto a tutti']],
+m_exam:[['考試快到了\n我不問 我只是問你要不要吃宵夜','시험 얼마 안 남았네\n안 물어볼게 야식만 물어볼게','exam’s coming up\nI’m not asking. just asking if you want a snack','もうすぐ試験だね\n何も聞かない、夜食いるかだけ聞く','l’examen approche\nje demande rien. juste si t’as faim','l’esame si avvicina\nnon chiedo niente. solo se vuoi mangiare'],['盡力就好\n真的 我這次沒有在講反話','최선만 다하면 돼\n진짜야 이번엔 진심','just do your best\nI actually mean it this time','できるだけでいいよ\n今回は本気で言ってる','fais de ton mieux\net là je le pense vraiment','fai del tuo meglio\nstavolta lo dico sul serio']],
+m_push:[['跳舞可以等 考試不會等你\n這兩個月先念書','춤은 나중에도 돼 시험은 안 기다려\n두 달만 공부해','dancing can wait, the exam won’t\ntwo months. just study','ダンスは待てるけど試験は待たないよ\n二ヶ月だけ勉強して','la danse peut attendre, pas l’examen\ndeux mois. tu bosses','il ballo può aspettare, l’esame no\ndue mesi. studia']],
+ok:[['看到你房間燈還亮著\n牛奶放門口了','방에 불 켜져 있네\n우유 문 앞에 뒀어','saw your light still on\nleft milk by the door','まだ電気ついてるね\nドアの前に牛乳置いといた','ta lumière est encore allumée\ny a du lait devant la porte','luce ancora accesa\nti ho lasciato il latte fuori dalla porta']],
+mad:[['你先不要跟我說話\n我現在會講出後悔的話','지금은 말 걸지 마\n후회할 말 할 것 같아','don’t talk to me right now\nI’ll say something I regret','今は話しかけないで\n後悔すること言いそうだから','me parle pas là tout de suite\nje vais dire un truc que je vais regretter','adesso non parlarmi\ndirei cose di cui mi pento'],['你以後不要跟我說早知道\n…飯在鍋子裡','나중에 후회한다고 하지 마\n…밥은 냄비에 있어','don’t come tell me you regret it later\n…dinner’s on the stove','後で後悔したって言わないでよ\n…ご飯は鍋にあるから','viens pas me dire après que tu regrettes\n…le dîner est dans la casserole','non venirmi a dire poi che ti penti\n…la cena è in pentola']]
+};
+function W11(k,v){const fr=k==='friend',l=fr?C().l:famL();let i=W6.indexOf(l);const A=L11[k].filter(r=>!(/\{d\}/.test(r[0])&&!v.d)&&!(/\{v\}/.test(r[0])&&!v.v)),r=pick(A);let L=l;if(i<0){if(l==='yue'){i=0;L='zh'}else{i=2;L='en'}}let o=sub(r[i],v);if(L==='zh'&&S.loc.c==='CN')o=simp(o);return ln(L,o,sub(r[0],v))}
+function chat11(){const v={s:S.sch.name,d:S.xdance||'',v:S.xvocal||''},fr=age()>=7&&Math.random()<.5,x=W11(fr?'friend':'fam',v),h=hsh(x.o);if(S.said.includes(h))return;S.said.push(h);push(fr?'friend':'mom',x)}
+function say11(k){push('mom',W11(k,{}))}
+
+/* 學歷人設 */
+function per11(){
+  const L=edh(),hi=L.filter(x=>x.k!=='G'&&(x.lv==='h'||x.lv==='u')),el=[...L].reverse().find(x=>EL11.test(x.n)||x.lv==='u'&&x.k==='v'),ar=[...L].reverse().find(x=>x.k==='a'),dr=[...L].reverse().find(x=>/休學|退學/.test(x.r)),gd=L.find(x=>x.k==='G'),it=[...L].reverse().find(x=>['US','GB','i'].includes(x.k)),bx=Math.max(0,...(S.xh||[]).map(x=>x.s||0)),last=edNow();
+  const k=gd&&S.sch.st!=='in'?'ged':el||bx>=85?'brain':ar?'arts':dr&&S.edu<3&&S.sch.st!=='in'?'drop':it?'intl':'plain',e={ged:dr||last,brain:el||last,arts:ar,drop:dr,intl:it,plain:hi.slice(-1)[0]||last}[k];
+  return{k,s:e&&e.n?[e.n,e.n]:['고등학교','高中'],t:{ged:'休學追夢，檢定考合格',brain:'名校高材生',arts:'演藝高中科班出身',drop:'休學追夢',intl:'國際學校出身',plain:'平凡校園出身'}[k]};
+}
+Object.assign(TT,{
+ed_brain:['pos',['{n} {s} 출신인 거 실화임?','{n} 是 {s} 的是真的假的'],['{s} 다니면서 데뷔한 {n} 뇌섹 그 자체','一邊念 {s} 一邊出道的 {n}，腦子也太好'],['{n} 성적표 썰 보는데 나랑 다른 종족','看到 {n} 的成績單傳聞，跟我不是同一個物種'],['{s} 동창인데 {n} 쉬는 시간에도 문제 풀었음','我是 {s} 同學，{n} 下課都在寫題目']],
+ed_arts:['pos',['{n} {s} 실기 영상 본 사람','有人看過 {n} 在 {s} 的實技影片嗎'],['역시 {s} 출신은 기본기가 다르네 {n}','果然 {s} 出身的基本功不一樣，{n}'],['{s} 졸업사진 {n} 지금이랑 똑같음','{s} 畢業照裡的 {n} 跟現在一模一樣'],['{s} 축제 때 {n} 무대 본 썰 푼다','來講一下我在 {s} 校慶看過 {n} 的舞台']],
+ed_ged:['neu',['{n} {s} 자퇴하고 검정고시 봤대','聽說 {n} 從 {s} 休學去考檢定考'],['자퇴하고 검정고시 붙은 {n} 난 오히려 멋있음','休學後考過檢定考的 {n}，我反而覺得很帥'],['{n} 검정고시 얘기할 때 덤덤해서 더 눈물남','{n} 講檢定考講得很平淡，反而更想哭'],['학교 중퇴는 좀 그렇지 않나 했는데 {n} 보고 생각 바뀜','本來覺得休學不太好，看到 {n} 之後改觀了']],
+ed_drop:['neg',['{n} 중졸이라는데 괜찮은 거임?','聽說 {n} 沒有高中學歷，這樣沒關係嗎'],['{s} 그만둔 {n} 솔직히 학업은 챙겼으면','從 {s} 離開的 {n}，老實說希望還是顧一下學業'],['{n} 자퇴 선택 이해 간다 vs 안 간다','{n} 選擇休學，能理解 vs 不能理解'],['학력으로 뭐라 하는 건 아닌데 {n} 검정고시는 봤으면','不是要拿學歷講什麼，但希望 {n} 去考檢定考']],
+ed_intl:['neu',['{n} {s} 다녔네 그래서 영어가','原來 {n} 念 {s}，難怪外語那樣'],['{s} 학비 검색해보고 옴 {n} 금수저임?','我去查了 {s} 的學費，{n} 是含金湯匙嗎'],['{n} {s} 시절 영어 발표 영상 떴다','{n} 在 {s} 時期的英文報告影片出來了']],
+ed_plain:['pos',['{n} {s} 다닐 때 급식 먹는 사진 떴는데 귀여움','{n} 在 {s} 吃營養午餐的照片流出，好可愛'],['우리 학교 {s} 출신 {n} 자랑해도 되냐','我們 {s} 出身的 {n}，可以炫耀一下嗎'],['{s} 선생님이 {n} 얘기하는 거 들었음 미담만 나옴','聽 {s} 的老師講 {n}，全是好話']]});
+const HT11={brain:['엄친아','高材生'],arts:['예고 출신','藝高出身'],ged:['검정고시','檢定考'],drop:['자퇴','休學'],intl:['국제학교','國際學校'],plain:['학창시절','學生時期']};
+const gn11=(g,lv)=>lv==='u'?({kr:'學分制 GPA 4.5',tw:'等第制 GPA 4.3',jp:'S・A・B・C・F',gb:'First／2:1／2:2／Third',sg:'GPA 5.0',us:'GPA 4.0'}[g]||GN[g]):GN[g];
+const new11=(w,p)=>{const k=w+p.k+hsh(p.s[0]);S.eS=S.eS||[];if(S.eS.includes(k))return false;S.eS.push(k);return true};
+function buzz11(){
+  const p=per11(),h=HT11[p.k];post('ed_'+p.k,{s:p.s});if(Math.random()<.6)post('ed_'+p.k,{s:p.s});hot(`${nm()} ${h[0]}`,`${nm()} ${h[1]}`);
+  if(new11('n',p))log('📰 韓媒報導',{brain:`〈${S.deb.g} ${nm()}，${p.s[1]} 出身的「高材生偶像」〉`,arts:`〈從 ${p.s[1]} 到音樂節目，${S.deb.g} ${nm()} 的科班之路〉`,ged:`〈${S.deb.g} ${nm()} 離開 ${p.s[1]} 後考過檢定考：「想對自己的選擇負責」〉`,drop:`〈${S.deb.g} ${nm()} 休學追夢，網友意見兩極〉`,intl:`〈${p.s[1]} 出身，${S.deb.g} ${nm()} 的多語能力受到關注〉`,plain:`〈${S.deb.g} ${nm()} 的學生時期照片公開，母校 ${p.s[1]} 成為話題〉`}[p.k],eff({fan:S.fan*({brain:.025,arts:.02,ged:.015,drop:-.008,intl:.012,plain:.01}[p.k])+50}));
+}
+QE.edv=()=>{const p=per11(),s=p.s[1],go=(t,e,tone)=>()=>{log('綜藝錄影',t,eff(e));post('ed_'+p.k,{s:p.s});hot(`${nm()} 예능`,`${nm()} 綜藝`)};
+  const Q={brain:[`主持人翻出你在 ${s} 的成績單，問你怎麼兼顧。`,[['現場解一題數學','看課業',go(S.stu>=55?'你三十秒解完，主持人把白板翻過來檢查了兩次。':'你算到一半開始唱歌，剪出來變成迷因。',S.stu>=55?{fan:S.fan*.04+300,me:4}:{fan:S.fan*.03+200,ch:1})],['說讀書是因為家人','父母支持上升',go('你說約好了，兩件事都不能半途而廢。家人在電視前面截圖。',{par:6,fan:S.fan*.015+100})],['轉移話題誇獎團員','團魂上升',go('你說隊友背舞步比你背單字快。',{sp:5,fan:S.fan*.01+80})]]],
+  arts:[`製作單位連線你在 ${s} 的學長姐。`,[['現場重跳實技考曲目','看舞蹈',go(S.da>=55?'音樂一下，學長姐在螢幕那頭站起來拍手。':'你忘了一段，笑著從頭再來。',{fan:S.fan*(S.da>=55?.045:.015)+200,da:1})],['爆料學校的規矩','人緣上升',go('你說走廊遇到學長姐要鞠躬九十度，全場笑翻。',{fr:3,fan:S.fan*.02+150})],['感謝老師','父母支持上升',go('你對著鏡頭喊了老師的名字。',{par:3,me:4,fan:S.fan*.01+80})]]],
+  ged:['主持人問，離開學校的時候不害怕嗎？',[['坦白說很害怕','心理上升，好感增加',go('你說那天走出校門，第一次覺得書包很輕。棚內安靜了三秒。',{me:5,fan:S.fan*.045+300})],['分享檢定考讀書方法','課業上升',go('你把便條紙背誦法教給主持人，隔天被轉發。',{stu:3,fan:S.fan*.02+150})],['開玩笑帶過','安全',go('你說至少不用排值日生。',{fan:S.fan*.01+60})]]],
+  drop:['主持人問到學歷，經紀人在鏡頭後面搖頭。',[['說會去考檢定考','父母支持上升',go('你當場答應明年報名，字幕打上「我們都看到了」。',{par:7,fan:S.fan*.03+200})],['說不後悔','意見兩極',go('留言分成兩派，熱度很高。',{fan:S.fan*.02+200,par:-4,me:2})],['請主持人換一題','安全',go('主持人很配合，這段沒有播出。',{me:-1})]]],
+  intl:[`主持人請你重現 ${s} 的自我介紹。`,[['用三種語言說一遍','看語言',go('你換到第三種語言時，主持人已經放棄跟上。',{fan:S.fan*.035+200,ch:1})],['聊文化衝擊','人緣上升',go('你說第一次在餐廳脫鞋時，襪子破了一個洞。',{fr:3,fan:S.fan*.02+120})],['低調帶過','安全',go('你說學校餐點很好吃，話題就結束了。',{fan:S.fan*.008+50})]]],
+  plain:[`節目找到你在 ${s} 的同學，要大家猜是誰。`,[['認出聲音，尖叫','好感增加',go('你還沒看到人就叫出綽號，兩個人在台上抱成一團。',{me:6,fan:S.fan*.03+200})],['自己先爆料糗事','魅力上升',go('你說運動會跑錯跑道，還拿到第二名。',{ch:1.5,fan:S.fan*.025+150})],['提醒對方嘴下留情','安全',go('同學說只能講三件，結果每一件都很溫柔。',{fr:3,fan:S.fan*.012+80})]]]}[p.k];
+  return{t:'校園主題的談話綜藝',p:Q[0],o:Q[1]}};
+
+/* 教室自選 */
+const SK11={dance:[['s','專業街舞工作室',1,1],['a','偶像培訓學院',1.4,1.12],['b','芭蕾／現代舞教室',1.2,1.06],['1','一對一舞蹈私塾',2.4,1.3],['c','社區教室／學校社團',.4,.82]],vocal:[['a','聲樂學院',1.3,1.1],['1','一對一聲樂私塾',2.4,1.3],['m','實用音樂補習班',1,1],['g','合唱團／教會唱詩班',.3,.8],['c','社區教室／學校社團',.4,.82]]};
+const skd=(d,k)=>SK11[d].find(x=>x[0]===k)||SK11[d][d==='dance'?0:2],stk=d=>skd(d,S['k'+d]);
+function stSet(d,n,k){S['x'+d]=n;S['k'+d]=skd(d,k)[0];S['c'+d]=S.loc.city;let e=(S.sth=S.sth||[]).find(x=>x.d===d&&x.n===n);if(!e){e={d,n,c:0,a:year()+'.'+mon()};S.sth.push(e)}e.k=S['k'+d];e.c++}
+function stBody(id){const X=CITY(),g=X.gen&&X.gen[id],l=g?[]:X[id]||[],d=id==='dance',cur=S['x'+id];
+  return`<p class="dm sm" style="margin-top:4px">${esc(C().n)}${esc(S.loc.city)}，${payer()}。去哪裡上課由你決定，之後的對話和履歷會記住這個名字。</p>${cur&&S['c'+id]===S.loc.city?`<button class="btn pri" data-a="stgo:${id}">照舊去 ${esc(cur)}<small>${esc(stk(id)[1])}</small></button>`:''}
+  <label class="fld" style="margin:14px 0 0"><span>自行輸入真實名稱</span><input class="in" id="stx" placeholder="輸入任何${d?'舞蹈教室':'聲樂學院'}名稱"></label><select class="in" id="stk" aria-label="教室性質" style="margin-top:8px">${SK11[id].map(k=>`<option value="${k[0]}">${k[1]}（學費 ${k[2]} 倍，成效 ${k[3]} 倍）</option>`).join('')}</select><button class="btn${cur&&S['c'+id]===S.loc.city?'':' pri'}" data-a="stux:${id}">去這間上課</button>
+  ${l.length?`<p class="dm sm" style="margin:14px 2px 0;font-weight:700">或從現實教室清單選</p>${l.map((n,i)=>`<button class="btn" data-a="stu:${id}|${i}">${esc(n)}</button>`).join('')}`:`<p class="dm sm" style="margin-top:12px">這座城市還沒有收錄${d?'舞蹈':'聲樂'}教室，請在上面填入你知道的名稱。</p>`}`}
+QE.stu11=d=>({t:`想去哪裡${d.id==='dance'?'學跳舞':'學唱歌'}？`,h:stBody(d.id),o:[['先不找教室，自己練','之後從行動按'+(d.id==='dance'?'「舞蹈教室」':'「歌唱教室」')+'再選',()=>{S['n'+d.id]=S.loc.city}]]});
+function st11(id,n,k){const q=S.qq[0],w=S.need[0]==='q'&&q&&q.k==='stu11';n=String(n||'').trim();if(!n)return toast('請輸入教室名稱');if(guard(n))return;if(w){popQ();stSet(id,n,k);log('決定教室',`之後的${id==='dance'?'舞蹈':'歌唱'}課都在 ${n} 上。`,[]);return after()}S['k'+id]=skd(id,k)[0];act(id,n)}
+
+/* 履歷表 */
+function cv11(){
+  const row=(a,b)=>`<tr><td class="num" style="white-space:nowrap;vertical-align:top">${a}</td><td>${b}</td></tr>`,p=S.deb||edh().length?per11():null;
+  dlg(`<h2>履歷表</h2><p class="dm sm" style="margin-top:4px">${esc(nm())}，${S.p.by} 年 ${S.p.bm} 月 ${S.p.bd} 日生，${age()} 歲。最高學歷：${EDL[S.edu]}${S.deb&&p?`。論壇標籤：${p.t}`:''}</p>
+  <h3 style="margin-top:14px">學歷</h3>${edh().length?`<table>${edh().map(e=>row(esc((e.a||'')+(e.b?'～'+e.b:e.k==='G'?'':'～')),`${esc(e.n)}<br><span class="dm sm">${e.k==='G'?'同等學歷':esc(kl11(e.k,e.lv))}${e.dp?'，'+esc(e.dp):''}${e.r?'，'+esc(e.r):e.k==='G'?'':'，在學中'}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有入學紀錄。</p>'}
+  <h3 style="margin-top:14px">升學考試</h3>${(S.xh||[]).length?`<table>${S.xh.map(e=>row(e.y,`${esc(e.n)}<br><span class="dm sm">${esc(e.v)}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有參加過。</p>'}
+  <h3 style="margin-top:14px">舞蹈與聲樂</h3>${(S.sth||[]).length?`<table>${S.sth.map(e=>row(e.d==='dance'?'舞蹈':'歌唱',`${esc(e.n)}<br><span class="dm sm">${esc(skd(e.d,e.k)[1])}${e.c?`，上過 ${e.c} 堂`:''}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有選過教室。</p>'}
+  ${S.co_||S.deb?`<h3 style="margin-top:14px">演藝經歷</h3><table>${S.co_?row('公司',esc(S.co_)):''}${S.deb?row('團體',esc(S.deb.g)):''}</table>`:''}<button class="btn c" data-a="close">關閉</button>`);
+}
+const EDL=['尚無','國小','國中','高中','大學'];
+{const A=(k,c,o)=>{const q=CT[k]&&CT[k].ct[c];if(q)for(const f in o)q[f]=[...new Set([...(q[f]||[]),...o[f]])]};
+A('FR','巴黎',{vocal:['Conservatoire Nadia et Lili Boulanger','Conservatoire à rayonnement régional de Paris']});A('FR','里昂',{vocal:['Conservatoire de Lyon']});A('FR','馬賽',{vocal:['Conservatoire Pierre Barbizet']});A('DE','慕尼黑',{dance:['Iwanson International'],vocal:['Münchner Singschul’']});A('IT','羅馬',{vocal:['Conservatorio Santa Cecilia']});A('IT','米蘭',{vocal:['Civica Scuola di Musica Claudio Abbado']});A('ES','巴塞隆納',{vocal:['Taller de Músics']});A('US','芝加哥',{vocal:['Old Town School of Folk Music']});A('US','舊金山',{vocal:['Community Music Center']});A('PT','里斯本',{vocal:['Hot Clube de Portugal']})}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -2800,10 +3065,10 @@ const AC={
 tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
-  stu(a){const[id,i]=a.split('|');act(id,CITY()[id][+i])},stux(id){const v=$('#stx').value.trim();if(!v)return toast('請輸入教室名稱');S['x'+id]=v;act(id,v)},
-  enr(i){const[n,k]=schoolList()[+i];enroll(n,k)},enrx(){const v=$('#scx').value.trim();if(!v)return toast('請輸入學校名稱');enroll(v,'n')},
-  home(){const n=S.need.shift();if(n!=='transfer'||S.sch.st!=='in'){S.sch={...S.sch,st:'out',name:'',abs:0};if(n==='school')log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}after()},
-  att(k){S.need.shift();if(k==='make'){S.sch.abs=0;log('暑期補課','整個暑假，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));grad()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
+  stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},sch10,nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
+  att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
   open:openS,shut(){U.sheet=null;render()},dist(v){U.dist=v==='net'||v==='own'?v:+v;U.br='';sheetR()},cat(v){U.cat=v;sheetR()},br(v){U.br=v;sheetR()},wmore(){U.wn=(U.wn||24)+48;sheetR()},best9(a){best9(a==='r')},wc(v){U.wn=24;U.wc=v;sheetR()},item:itemD,buy(a){const i=a.indexOf('|');buy(a.slice(0,i),a.slice(i+1))},
   wear(id){const i=IT[id];if(S.fit[i.c]===id)delete S.fit[i.c];else S.fit[i.c]=id;after()},wearnow(id){S.fit[IT[id].c]=id;closeD();toast('換好了，穿搭 '+ootd().score+' 分');after()},
