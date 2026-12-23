@@ -103,6 +103,8 @@ textarea.gr.bigT{min-height:220px}
 .tp23{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.tp23 span{padding:4px 10px;border-radius:99px;background:var(--s2);font-size:13px}.tp23 .ok{color:var(--ok)}.tp23 .on{background:var(--ac);color:#20141a}
 .tl23{margin:10px 0 0 6px;border-left:2px solid var(--s3)}.tl23 button{display:block;width:100%;text-align:left;padding:10px 0 10px 16px;position:relative}.tl23 button::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--ac)}.tl23 .num{display:block;font-size:12px;color:var(--dm)}.tl23 p{font-size:14px;margin-top:3px;color:var(--dm);white-space:pre-line}.tl23 .nt{color:var(--tx,inherit)}
 #dlg .pn{background:var(--s2)}
+
+.ly24{margin:16px 0;font-size:16px;line-height:1.75}.ly24 p{padding-left:12px;border-left:3px solid transparent}.ly24 small{display:block;font-size:12px;color:var(--dm);margin-top:6px}.nm24 button{min-height:44px;padding:6px 12px}
 </style>
 </head>
 <body>
@@ -1972,7 +1974,7 @@ function mact0(a){
 
 /* ---------- KOMCA 創作曲庫 ---------- */
 const ROLE={ly:['作詞','寫歌詞'],cp:['作曲','寫旋律'],ar:['編曲','做編曲']};
-const songName=()=>{for(let i=0;i<30;i++){const n=pick(SW[0])+pick(SW[1]);if(!S.cat.some(x=>x.n===n))return n}return'無題 '+(S.cat.length+1)};
+const songName=()=>{if(S.deb)return nm24();for(let i=0;i<30;i++){const n=pick(SW[0])+pick(SW[1]);if(!S.cat.some(x=>x.n===n))return n}return'無題 '+(S.cat.length+1)};
 function songD(){dlg(`<h2>創作進修</h2><p class="dm sm">三項都會影響你能分到多少版權費。</p>${Object.entries(ROLE).map(([k,r])=>`<button class="btn" data-a="act:song|${k}">${r[0]}<small>目前 ${sk18(k)}</small></button>`).join('')}<button class="btn c" data-a="close">取消</button>`)}
 function songDo(k){
   S.ap--;closeD();const v18=gain18(k,4.4*(has('ear')?1.6:1));const fx=eff({co:3.6,st:-5});fx.push([ROLE[k][0],v18]);let t=pick(['你刪掉整段主歌，只留下四個音。','錄音室的時鐘停在三點，你沒有發現。','你把同一句寫了九種說法，最後選了最短的。','老師聽完只說了一句，再放一次。','你在地鐵上錄下一段口哨，回家變成了前奏。']);
@@ -2421,7 +2423,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+(100-S.st)*.05+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();day23();day22();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();day23();day24();day22();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -4328,26 +4330,26 @@ function gate23(k,c){if(U.ok23===k){U.ok23=null;return true}if(S.st-c>=12||!S.mb
 /* ===== 回歸企劃會議 ===== */
 const BG23=[['省著用',-3,-8,'公司比較容易點頭'],['照預算',0,0,'標準規格'],['拍一支大的',7,16,'MV 更有話題，公司會皺眉']];
 cbD=function(){if(gate23('cb',34))mt23()};
-function mt23(){U.ok23=null;const w=w23(),b=CB.map((c,i)=>[i,S[c[1]]+Math.random()*S[c[1]]*.5]).sort((x,y)=>y[1]-x[1]);if(!w.pr||w.pr.t!==S.t)w.pr={t:S.t,c:b[RI(0,Math.min(2,b.length-1))][0],s:songName()};const p=w.pr;U.mt23=U.mt23&&U.mt23.t===S.t?U.mt23:{t:S.t,c:p.c,b:1,s:p.s,x:''};dm23()}
-function dm23(){const w=w23(),p=w.pr,u=U.mt23;dlg(`<h2>回歸企劃會議</h2><p class="sm dm" style="margin-top:4px">公司對你們的信任 ${Math.round(w.tr)}／100，會影響他們願不願意聽。</p><div class="pn" style="margin:12px 0"><b>公司的提案</b><p class="sm" style="margin-top:4px">${CB[p.c][0]}概念，主打歌《${esc(p.s)}》，照預算拍。</p></div>
+function mt23(){U.ok23=null;const w=w23(),b=CB.map((c,i)=>[i,S[c[1]]+Math.random()*S[c[1]]*.5]).sort((x,y)=>y[1]-x[1]);if(!w.pr||w.pr.t!==S.t)w.pr={t:S.t,c:b[RI(0,Math.min(2,b.length-1))][0],s:''};const p=w.pr;U.mt23=U.mt23&&U.mt23.t===S.t?U.mt23:{t:S.t,c:p.c,b:1,s:'',x:''};const o=un24().find(x=>x.ty===0)||un24()[0];!U.mt23.s&&o?pk24(o.id):dm23()}
+function dm23(){const w=w23(),p=w.pr,u=U.mt23;dlg(`<h2>回歸企劃會議</h2><p class="sm dm" style="margin-top:4px">公司對你們的信任 ${Math.round(w.tr)}／100，會影響他們願不願意聽。</p><div class="pn" style="margin:12px 0"><b>公司的提案</b><p class="sm" style="margin-top:4px">${CB[p.c][0]}概念，照預算拍。歌由你們決定。</p></div>
 <h3>你想要的方向</h3><div class="ch23">${CB.map((c,i)=>`<button class="${u.c===i?'on':''}" data-a="mc23:${i}">${c[0]}<small>${EN[c[1]]} ${is18(c[1])?sk18(c[1]):Math.floor(S[c[1]])}</small></button>`).join('')}</div>
-<label class="fld" style="margin-top:12px"><span>主打歌名</span><input class="in" id="m23s" value="${esc(u.s)}"></label><label class="fld"><span>這次的概念，自己寫</span><textarea class="in gr" rows="2" id="m23x" placeholder="可不填，例如 沒有月亮的週日">${esc(u.x)}</textarea></label>
+${sl24()}<label class="fld"><span>歌名</span><input class="in" id="m23s" value="${esc(u.s)}" placeholder="選上面的歌，或直接寫"></label><label class="fld"><span>這次的概念，自己寫</span><textarea class="in gr" rows="2" id="m23x" placeholder="可不填，例如 沒有月亮的週日">${esc(u.x)}</textarea></label>
 <h3>預算</h3><div class="ch23">${BG23.map((c,i)=>`<button class="${u.b===i?'on':''}" data-a="mb23:${i}">${c[0]}<small>${c[3]}</small></button>`).join('')}</div>${fc23(34,'拍 MV 和打歌')}
-<button class="btn pri" data-a="ms23">提出我的企劃</button><button class="btn" data-a="my23">照公司的提案做<small>信任上升</small></button><button class="btn c" data-a="close">改天再開會</button>`)}
+<button class="btn pri" data-a="ms23">提出我的企劃</button><button class="btn" data-a="my23">用我的歌，照公司的方向做<small>信任上升</small></button><button class="btn c" data-a="close">改天再開會</button>`)}
 const rd23=()=>{const u=U.mt23;if($('#m23s')){u.s=$('#m23s').value;u.x=$('#m23x').value}};
 function mc23(i){rd23();U.mt23.c=+i;kp23()}
 function mb23(i){rd23();U.mt23.b=+i;kp23()}
 function kp23(){const d=$('#dlg'),y=d.scrollTop,z=d.firstElementChild?d.firstElementChild.scrollTop:0;dm23();d.scrollTop=y;if(d.firstElementChild)d.firstElementChild.scrollTop=z}
-function df23(u,p){return(u.c!==p.c?18:0)+(u.s.trim()!==p.s?6:0)+BG23[u.b][2]}
-function my23(){const p=w23().pr;U.mt23={t:S.t,c:p.c,b:1,s:p.s,x:''};w23().tr=cl(w23().tr+4);cg23(U.mt23,-1)}
-function ms23(){rd23();const u=U.mt23,p=w23().pr;u.s=u.s.trim()||p.s;u.x=u.x.trim();if(guard(u.s+' '+u.x))return;const need=df23(u,p),r=w23().tr+Math.min(24,(S.wins||0)*4)+R(-14,14);closeD();if(need<=6||r>=48+need)return cg23(u,1);ask('mt23',{u:{...u},n:need});after()}
+function df23(u,p){return(u.c!==p.c?18:0)+BG23[u.b][2]}
+function my23(){rd23();const p=w23().pr,u=U.mt23;u.s=u.s.trim();if(!u.s)return toast('先決定主打歌名');if(guard(u.s+' '+u.x))return;U.mt23={t:S.t,c:p.c,b:1,s:u.s,x:u.x.trim()};w23().tr=cl(w23().tr+4);cg23(U.mt23,-1)}
+function ms23(){rd23();const u=U.mt23,p=w23().pr;u.s=u.s.trim();u.x=u.x.trim();if(!u.s)return toast('先決定主打歌名');if(guard(u.s+' '+u.x))return;const need=df23(u,p),r=w23().tr+Math.min(24,(S.wins||0)*4)+R(-14,14);closeD();if(need<=6||r>=48+need)return cg23(u,1);ask('mt23',{u:{...u},n:need});after()}
 /* 執行回歸：沿用原本的打歌流程 */
-function cg23(u,k){closeD();const m0=S.log[0];U.sn23=u.s;U.pb23=BG23[u.b][1]+(k===2?-2:0);U.cb19=u.x;try{extra('cb',String(u.c))}finally{U.sn23=null;U.pb23=0}
+function cg23(u,k){closeD();const m0=S.log[0];U.sn23=u.s;U.pb23=((w24().sg.find(x=>x.n===u.s)||{}).ly?3:0)+BG23[u.b][1]+(k===2?-2:0);U.cb19=u.x;try{extra('cb',String(u.c))}finally{U.sn23=null;U.pb23=0}
   if(S.log[0]!==m0&&k!==-1&&k!==0)S.log[0].txt+=' '+(k===1?'會議上，你的企劃一次就通過了。':k===2?'這是大家各退一步的版本。':'這是你爭取來的版本。');U.mt23=null;w23().pr=null;after()}
-QE.mt23=d=>{const u=d.u,p=w23().pr||{c:u.c,s:u.s},tr=w23().tr;return{t:'公司不太同意',p:`${u.c!==p.c?`「${CB[u.c][0]}風險太高了，我們比較看好${CB[p.c][0]}。」`:''}${u.b===2?'「這個預算可以拍兩支 MV。」':''}${u.s!==p.s?`「《${u.s}》這個歌名，會不會太難記？」`:''} 會議室的人都在看你。`,o:[
+QE.mt23=d=>{const u=d.u,p=w23().pr||{c:u.c,s:u.s},tr=w23().tr;return{t:'公司不太同意',p:`${u.c!==p.c?`「${CB[u.c][0]}風險太高了，我們比較看好${CB[p.c][0]}。」`:''}${u.b===2?'「這個預算可以拍兩支 MV。」':''} 會議室的人都在看你。`,o:[
   ['拿出成績說服',`信任 ${Math.round(tr)}，一位 ${S.wins||0} 次，粉絲 ${Math.round(S.fan).toLocaleString()}`,()=>{const ok=tr*.6+(S.wins||0)*6+lg(S.fan)*6+R(-10,14)>=52+d.n*.45;w23().tr=cl(tr+(ok?3:-2));log(ok?'數字說話了':'數字不夠大聲',ok?'你把直拍點閱和一位紀錄放在同一頁。代表看了很久，說：「就照你的。」':'你準備了十二頁，代表在第三頁打斷你，說下次再試。',eff({me:ok?5:-3}));cg23(ok?u:mx23(u,p),ok?3:2)}],
   ['全團站起來一起說',`看團魂 ${Math.round(S.sp)}`,()=>{const ok=S.sp+R(-15,15)>=48+d.n*.4;spUp(ok?6:3);allAff(3,-3);log(ok?`${S.mb.length+1} 個人同時舉手`:'大家都站起來了',ok?'沒有人事先約好，但所有人都站了起來。代表笑著把提案闔上。':'公司還是搖頭。走出會議室，隊友說至少我們一起站過。',eff({me:4}));cg23(ok?u:mx23(u,p),ok?3:2)}],
-  ['各退一步','保留你的歌名，方向照公司的',()=>{w23().tr=cl(tr+2);log('各退一步','歌名留下來了。你在會議紀錄的角落畫了一顆星星。',eff({me:1}));cg23(mx23(u,p),2)}],
+  ['各退一步','歌不變，方向和預算照公司的',()=>{w23().tr=cl(tr+2);log('各退一步','歌留下來了，一個字都沒改。你在會議紀錄的角落畫了一顆星星。',eff({me:1}));cg23(mx23(u,p),2)}],
   ['拍桌，今天就吵清楚','一定照你的做，信任 -14',()=>{w23().tr=cl(tr-14);log('會議室的門關得很大聲','你把每一個理由都說完了，手一直在抖。代表最後說：「成績不好的話，下次就聽我們的。」',eff({me:-5,ac:.6}));cg23(u,3)}]]}};
 const mx23=(u,p)=>({...u,c:p.c,b:Math.min(u.b,1)});
 {const a=wkEnd;wkEnd=function(d){a(d);if(!S.deb)return;const w=w23(),win=d.pop>=84;if(win)tl23(`音樂節目第 ${S.wins} 次一位`,`《${d.song}》，${MS[d.m][0]}`);w.tr=cl(w.tr+(win?9:d.pop>=70?3:-5))}}
@@ -4358,7 +4360,7 @@ const sl23=(lv,n)=>Math.min(100,S.fan*.024*(.85+S.ht/320)*(1-Math.max(0,n-3)*.03
 const cst23=(lv,rs)=>Math.round(LV23[lv][3]*(rs?.8:1));
 function gig23(){U.ok23=null;const w=w23();if(w.tour)return dlg(`<h2>${esc(w.tour.nm)}</h2>${tp23()}<button class="btn c" data-a="close">關閉</button>`);
   if(!U.g23)U.g23={lv:[3,2,1,0].find(i=>!lk23(i)),st:['首爾','釜山','大邱'],rs:true,nm:`${S.deb.g} TOUR 〈${/sunday/i.test(S.deb.g)?'SUNDAY ON':'FIRST PAGE'}〉${w.tn?' '+(w.tn+1):''}`,op:'',ed:'',cu:''};dg23()}
-function dg23(){const g=U.g23,n=g.st.length,c=cst23(g.lv,g.rs),songs=[...new Set([...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)])].slice(0,12);dlg(`<h2>規劃巡演</h2><p class="sm dm" style="margin-top:4px">從小場館開始，一階一階往上。</p><div class="ld23">${LV23.map((l,i)=>{const k=lk23(i);return`<button class="${g.lv===i?'on':''}" ${k?'disabled':''} data-a="gl23:${i}"><b>${k?'🔒 ':''}${l[0]}</b><span class="sm">${l[1].toLocaleString()} 席${w23().tv[i].n?`，開過 ${w23().tv[i].n} 輪`:''}</span>${k?`<small>${k}</small>`:`<small>預估售票 ${Math.round(sl23(i,n))}%</small>`}</button>`}).join('')}</div>
+function dg23(){const g=U.g23,n=g.st.length,c=cst23(g.lv,g.rs),songs=[...new Set([...w24().sg.map(x=>x.n).reverse(),...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)])].slice(0,40);dlg(`<h2>規劃巡演</h2><p class="sm dm" style="margin-top:4px">從小場館開始，一階一階往上。</p><div class="ld23">${LV23.map((l,i)=>{const k=lk23(i);return`<button class="${g.lv===i?'on':''}" ${k?'disabled':''} data-a="gl23:${i}"><b>${k?'🔒 ':''}${l[0]}</b><span class="sm">${l[1].toLocaleString()} 席${w23().tv[i].n?`，開過 ${w23().tv[i].n} 輪`:''}</span>${k?`<small>${k}</small>`:`<small>預估售票 ${Math.round(sl23(i,n))}%</small>`}</button>`}).join('')}</div>
 <label class="fld"><span>巡演名稱</span><input class="in" id="g23n" value="${esc(g.nm)}"></label>
 <h3>城市，選 1 到 6 站</h3><div class="ch23">${[...new Set([...CT23,...g.st,...(S.home?[S.home]:[])])].map(x=>`<button class="${g.st.includes(x)?'on':''}" data-a="gc23:${esc(x)}">${g.st.includes(x)?(g.st.indexOf(x)+1)+'. ':''}${esc(x)}${x===S.home?' 🏠':''}</button>`).join('')}</div><div style="display:flex;gap:8px;margin:8px 0 12px"><input class="in" id="g23c" placeholder="其他城市，自己寫"><button class="btn" style="width:80px;margin:0;flex:none" data-a="ga23">加入</button></div>
 <label class="fld"><span>開場曲</span><input class="in" id="g23o" list="gs23" value="${esc(g.op)}" placeholder="${esc(songs[0]||'自己寫歌名')}"></label><label class="fld"><span>最後一首</span><input class="in" id="g23e" list="gs23" value="${esc(g.ed)}" placeholder="${esc(songs[1]||songs[0]||'自己寫歌名')}"></label><datalist id="gs23">${songs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
@@ -4370,7 +4372,7 @@ function gl23(i){rg23();if(!lk23(+i))U.g23.lv=+i;kg23()}
 function gc23(c){rg23();const l=U.g23.st,i=l.indexOf(c);if(i>=0)l.splice(i,1);else if(l.length<6)l.push(c);else toast('一輪最多 6 站');kg23()}
 function ga23(){const c=$('#g23c').value.trim();if(!c)return toast('先寫城市名稱');if(guard(c))return;rg23();const l=U.g23.st;if(!l.includes(c)){if(l.length>=6)return toast('一輪最多 6 站');l.push(c)}kg23()}
 function gr23(){rg23();U.g23.rs=!U.g23.rs;kg23()}
-function gg23(){rg23();const g=U.g23,w=w23(),s=[...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)];if(!g.st.length||S.ap<1)return toast(g.st.length?'今天的行動用完了':'至少選一站');g.nm=g.nm.trim()||`${S.deb.g} TOUR`;g.op=g.op.trim()||s[0]||'出道曲';g.ed=g.ed.trim()||s[1]||s[0]||'出道曲';if(guard(g.nm+' '+g.op+' '+g.ed))return;closeD();S.ap--;SC=0;
+function gg23(){rg23();const g=U.g23,w=w23(),s=[...w24().sg.filter(x=>x.rl).map(x=>x.n),...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)];if(!g.st.length||S.ap<1)return toast(g.st.length?'今天的行動用完了':'至少選一站');g.nm=g.nm.trim()||`${S.deb.g} TOUR`;g.op=g.op.trim()||s[0]||'出道曲';g.ed=g.ed.trim()||s[1]||s[0]||'出道曲';if(guard(g.nm+' '+g.op+' '+g.ed))return;closeD();S.ap--;SC=0;
   w.tour={lv:g.lv,st:g.st.slice(),rs:g.rs,nm:g.nm,op:g.op,ed:g.ed,i:0,nx:S.dn+3,sl:[],q:[]};w.tn++;U.g23=null;hot(`${S.deb.g} 투어 티켓팅`,`${S.deb.g} 巡演搶票`);log('巡演公布',`《${w.tour.nm}》，${LV23[g.lv][0]}，${g.st.length} 站：${g.st.join('、')}。${fn12()} 已經在算請假天數了。`,eff({fan:S.fan*.004+200,me:5}));tl23(`公布《${w.tour.nm}》`,`${LV23[g.lv][0]}，${g.st.join('、')}`);after()}
 const tp23=()=>{const t=w23().tour;return`<div class="tp23">${t.st.map((c,i)=>`<span class="${i<t.i?'ok':i===t.i?'on':''}">${i<t.i?'✓ ':''}${esc(c)}</span>`).join('')}</div><p class="sm dm">${LV23[t.lv][0]}，${t.i<t.st.length?`下一站${esc(t.st[t.i])}，${Math.max(0,t.nx-S.dn)===0?'就是今天':`還有 ${t.nx-S.dn} 天`}`:'全部唱完了'}</p>`};
 function box23(){if(!S.deb||S.over)return'';const t=w23().tour;return`${t?`<div class="pn"><b>🎫 ${esc(t.nm)}</b>${tp23()}${S.st<cst23(t.lv,t.rs)+15?`<p class="sm" style="color:var(--no);margin-top:6px">體力 ${Math.floor(S.st)}，唱一場要 ${cst23(t.lv,t.rs)}，今天先休息比較好。</p>`:''}</div>`:''}<button class="btn" data-a="hi23">📖 ${esc(S.deb.g)} 大事記<small>${w23().tl.length} 件事，可以自己加註解</small></button>`}
@@ -4393,6 +4395,69 @@ QE.fn23=()=>{const w=w23(),t=w.tour;if(!t)return{t:'巡演結束了',p:'',o:[['�
   const fin=(ttl,tx,e)=>()=>{const v=w.tv[t.lv],n0=[0,1,2,3].filter(i=>!lk23(i)).length;v.r=Math.max(v.r,r);v.n+=t.st.length>=3?1:0;w.tr=cl(w.tr+(r>=85?6:2));w.tour=null;const up=[0,1,2,3].filter(i=>!lk23(i)).length>n0;log(ttl,tx+(up?` 公司說，下一次可以去${LV23[[3,2,1,0].find(i=>!lk23(i))][0]}了。`:''),eff(e));tl23(`《${t.nm}》全部結束`,`${t.st.length} 站，平均售票 ${Math.round(r)}%。`)};
   return{t:`《${t.nm}》落幕`,p:`${t.st.length} 站，平均售票 ${Math.round(r)}%，平均評價 ${Math.round(q)}。${t.st.length<3?'（滿 3 站才算完成一階）':''}`,o:[['和全團一起把海報簽滿','團魂大幅上升',()=>{spUp(10);allAff(5,-5);fin('最後一張海報','海報上的名字疊在一起，最後一個角落留給工作人員。',{me:10})()}],['留在空場館多坐十分鐘','心理恢復',fin('空場館','燈一排一排關掉。你坐在舞台邊緣，等到最後一盞。',{me:18,co:1})],[`把最後一站拍成影片送給${fn12()}`,'漲粉',fin('送給沒能來的人','影片的標題是：「給今天沒有搶到票的你」。',{me:6,fan:S.fan*.015+800})]]}};
 function day23(){if(!S.deb||S.over)return;const w=w23(),t=w.tour;if(!t||S.dn<t.nx||S.need.length||S.ev||S.fs&&S.fs.hv)return;ask('st23',{r:cl(sl23(t.lv,t.st.length)*R(.93,1.07)*(t.st[t.i]===S.home?1.15:1),8)})}
+/* ---------- 第二十四部：作品集，歌名、歌詞、專輯都由玩家寫 ---------- */
+/* S.w24：sg 歌曲 [{id,n,al,ty,k,ly,by,co,kl,st,rl}]、al 專輯介紹 {名稱:文字}、id 流水號、nq 下次粉絲引用歌詞的日子 */
+const TY24=['主打歌','收錄曲','粉絲歌','小分隊','Solo'];
+function w24(){const w=S.w24||(S.w24={});if(!w.sg){Object.assign(w,{sg:[],al:{},id:1,nq:S.dn+3});if(S.deb){const add=(n,y,ty)=>{if(n&&n!=='舊作合輯'&&!w.sg.some(x=>x.n===n))w.sg.push(new24({n,ty,rl:y||'已發行'},w))};
+  S.mel.slice().reverse().forEach(m=>m.g===S.deb.g&&add(m.n,String(m.y||''),0));S.cat.slice().reverse().forEach(c=>c.t>=S.deb.t0&&add(c.n,'',1));if(S.w23)S.w23.pr=null}}return w}
+const new24=(o,w)=>({id:w.id++,n:'',al:'',ty:1,k:0,ly:'',by:'',co:'',kl:'',st:'',rl:'',...o});
+const mig24=s=>{if(!s.deb)return;const o=S;S=s;try{w24()}finally{S=o}};
+{const a=load;load=function(o){a(o);if(S===o){mig24(S);render()}}}
+const un24=()=>w24().sg.filter(x=>!x.rl&&x.n);
+/* 出道後不再替玩家亂取歌名 */
+function nm24(){const l=un24().find(x=>!S.cat.some(c=>c.n===x.n));if(l)return l.n;const w=w24();let i=1;while(w.sg.some(x=>x.n==='未命名的歌 '+i))i++;w.sg.push(new24({n:'未命名的歌 '+i,ty:1},w));return'未命名的歌 '+i}
+/* 歌詞：行首寫名字加冒號，就是那個人的部分 */
+const who24=()=>[{n:nm(),c:hx19(pi19().co)},...S.mb.map(m=>({n:m.n,c:hx19(m.co)}))];
+const pl24=t=>{const c=who24();return String(t||'').split('\n').map(l=>{const m=l.match(/^\s*([^:：]{1,40})[:：]\s*(.*)$/);if(!m)return{t:l};const ns=m[1].split(/[、,，&＆]/).map(x=>x.trim()),f=ns.map(n=>/^(全團|全員|大家|all)$/i.test(n)?{n:'全團',c:'',a:1}:c.find(x=>x.n===n));return f.every(Boolean)?{t:m[2],w:f}:{t:l}})};
+const lyH24=t=>{let p='';return pl24(t).map(l=>{const k=l.w?l.w.map(x=>x.n).join('、'):'',h=!l.t.trim()&&!k?'<br>':`<p style="${l.w?`border-color:${l.w[0].a?'var(--tx)':l.w[0].c||'var(--dm)'}`:''}">${k&&k!==p?`<small>${esc(k)}</small>`:''}${esc(l.t)}</p>`;p=k;return h}).join('')};
+const cn24=t=>{const m={};pl24(t).forEach(l=>l.w&&l.t.trim()&&l.w.forEach(x=>m[x.n]=(m[x.n]||0)+1));return who24().map(x=>[x.n,(m[x.n]||0)+(m['全團']||0)])};
+const kl24=s=>s.kl||(pl24(s.ly).map(l=>l.t.trim()).filter(x=>x&&!/^[\[（(【]/.test(x))[Math.max(0,s.id%4)]||'');
+
+function sg24(){const w=w24(),g={};w.sg.slice().reverse().forEach(s=>(g[s.al||'']=g[s.al||'']||[]).push(s));const ks=Object.keys(g).sort((a,b)=>(a==='')-(b===''));
+  dlg(`<h2>${esc(S.deb.g)} 作品集</h2><p class="sm dm" style="margin:4px 0 12px">歌名、歌詞、專輯，全部由你寫。寫好的歌，回歸和巡演都能直接選。</p><button class="btn pri" data-a="ed24:n">✏️ 寫一首新歌</button>${ks.map(k=>`<div class="sec"><h3>${k?`💿 ${esc(k)}`:'還沒放進專輯'}</h3>${k?`<button class="tr" style="margin:0" data-a="al24:${w.sg.find(s=>s.al===k).id}">專輯介紹</button>`:''}</div>${k&&w.al[k]?`<p class="sm dm" style="white-space:pre-line;margin-bottom:8px">${esc(w.al[k])}</p>`:''}${g[k].map(s=>{const m=S.mel.find(x=>x.n===s.n);return`<button class="row" data-a="vw24:${s.id}"><span class="av">${['🎤','🎵','💌','👯','🌟'][s.ty]||'🎵'}</span><div><b>${esc(s.n)}</b><p>${TY24[s.ty]}，${s.rl?'已發行':'還沒發行'}${m&&m.b<900?`，MelOn 最高 ${m.b}`:''}${s.ly?'':'，還沒寫歌詞'}</p></div></button>`}).join('')}`).join('')||'<p class="dm sm" style="margin-top:14px">還沒有歌。第一首想叫什麼？</p>'}<button class="btn c" data-a="close">關閉</button>`)}
+const fd24=i=>w24().sg.find(x=>x.id===+i);
+function vw24(i){const s=fd24(i);if(!s)return sg24();const m=S.mel.find(x=>x.n===s.n),c=s.ly?cn24(s.ly):[],on=c.some(x=>x[1]);dlg(`<h2>${esc(s.n)}</h2><p class="sm dm" style="margin-top:4px">${[s.al&&`《${esc(s.al)}》`,TY24[s.ty],CB[s.k][0],s.rl?`發行 ${esc(s.rl)}`:'還沒發行',m&&m.b<900&&`MelOn 最高 ${m.b}`].filter(Boolean).join('，')}</p>${s.by||s.co?`<p class="sm" style="margin-top:6px">${[s.by&&'作詞 '+esc(s.by),s.co&&'作曲 '+esc(s.co)].filter(Boolean).join('　')}</p>`:''}${s.st?`<p style="margin-top:12px;white-space:pre-line">${esc(s.st)}</p>`:''}${s.ly?`<div class="ly24">${lyH24(s.ly)}</div>`:'<p class="dm sm" style="margin:16px 0">還沒有歌詞。</p>'}${on?`<p class="sm dm num">分詞：${c.map(x=>`${esc(x[0])} ${x[1]} 句`).join('、')}</p>`:''}${s.cm?`<div class="sec"><h3>${esc(fn12())} 的反應</h3></div><div class="cm">${s.cm.map((x,k)=>bub('留言 '+(k+1),x)).join('')}</div>`:''}<button class="btn pri" data-a="ed24:${s.id}">編輯</button><button class="btn c" data-a="sg24">返回作品集</button>`)}
+/* 編輯器：草稿會留著 */
+function ed24(i,bk){const w=w24();if(i!=null){const s=i==='n'?null:fd24(i);if(!(U.e24&&U.e24.id===(s?s.id:0)))U.e24=s?{...s}:{...new24({ty:un24().length?1:0},{id:0}),id:0,by:nm(),co:''}}if(bk)U.b24=bk;const e=U.e24,al=[...new Set(w.sg.map(x=>x.al).filter(Boolean))];
+  dlg(`<h2>${e.id?'編輯歌曲':'寫一首新歌'}</h2><label class="fld" style="margin-top:12px"><span>歌名</span><input class="in" id="e24n" value="${esc(e.n)}" placeholder="想叫什麼都可以"></label><label class="fld"><span>專輯</span><input class="in" id="e24a" list="al24l" value="${esc(e.al)}" placeholder="可不填，寫新名字就是新專輯"></label><datalist id="al24l">${al.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+<div class="ch23">${TY24.map((x,k)=>`<button class="${e.ty===k?'on':''}" data-a="ty24:${k}">${x}</button>`).join('')}</div>
+<h3 style="margin-top:14px">曲風方向</h3><div class="ch23" style="margin-bottom:14px">${CB.map((x,k)=>`<button class="${e.k===k?'on':''}" data-a="kd24:${k}">${x[0]}</button>`).join('')}</div>
+<label class="fld"><span>歌詞</span><textarea class="in" rows="10" id="e24l" placeholder="想寫多長都可以，什麼語言都可以">${esc(e.ly)}</textarea></label><p class="sm dm" style="margin:-4px 0 6px">分詞：點名字，會加在游標那一行的最前面。合唱可以自己寫成「${esc(S.mb.slice(0,2).map(m=>m.n).join('、')||'名字')}：」。</p><div class="ch23 nm24">${[...who24(),{n:'全團',c:''}].map(x=>`<button data-a="in24:${esc(x.n)}">${x.c?dot19(x.c):''}${esc(x.n)}</button>`).join('')}</div>
+<label class="fld" style="margin-top:14px"><span>最想讓大家記得的一句</span><input class="in" id="e24k" value="${esc(e.kl)}" placeholder="可不填，粉絲會一直引用它"></label><label class="fld"><span>這首歌在說什麼</span><textarea class="in gr" rows="2" id="e24s" placeholder="可不填">${esc(e.st)}</textarea></label><label class="fld"><span>作詞</span><input class="in" id="e24b" value="${esc(e.by)}"></label><label class="fld"><span>作曲</span><input class="in" id="e24c" value="${esc(e.co)}"></label>
+<button class="btn pri" data-a="sv24">儲存</button>${e.id&&!e.rl?`<button class="btn" data-a="dl24:${e.id}">刪除這首歌</button>`:''}<button class="btn c" data-a="bk24">先放著，草稿會留下來</button>`)}
+const F24={e24n:'n',e24a:'al',e24l:'ly',e24k:'kl',e24s:'st',e24b:'by',e24c:'co'};
+document.addEventListener('input',e=>{const k=F24[e.target.id];if(k&&U.e24)U.e24[k]=e.target.value;if(e.target.id==='al24t')U.al24=e.target.value});
+const rk24=()=>{const d=$('#dlg'),y=d.scrollTop,z=d.firstElementChild?d.firstElementChild.scrollTop:0;ed24();d.scrollTop=y;if(d.firstElementChild)d.firstElementChild.scrollTop=z};
+function ty24(k){U.e24.ty=+k;rk24()}
+function kd24(k){U.e24.k=+k;rk24()}
+function in24(n){const t=$('#e24l'),v=t.value,p=t.selectionStart||0,b=v.lastIndexOf('\n',p-1)+1;let e=v.indexOf('\n',b);if(e<0)e=v.length;const l=v.slice(b,e),q=pl24(l)[0],r=n+'：'+(q.w?q.t:l);t.value=v.slice(0,b)+r+v.slice(e);U.e24.ly=t.value;t.focus();t.selectionStart=t.selectionEnd=b+r.length}
+function bk24(){const b=U.b24;U.b24=null;b==='mt'?dm23():sg24()}
+/* 改名時，榜單、版權、巡演、大事記一起改 */
+function rn24(a,b){if(!a||a===b)return;[...S.mel,...S.cat].forEach(x=>{if(x.n===a)x.n=b});const t=S.w23&&S.w23.tour;if(t){if(t.op===a)t.op=b;if(t.ed===a)t.ed=b}const f=x=>String(x||'').replaceAll(`《${a}》`,`《${b}》`);if(S.w23)S.w23.tl.forEach(x=>{x.h=f(x.h);x.t=f(x.t)});S.log.forEach(l=>{l.ttl=f(l.ttl);l.txt=f(l.txt)});S.qq.forEach(q=>{if(q.d&&q.d.song===a)q.d.song=b;if(q.d&&q.d.n===a)q.d.n=b});S.posts.forEach(p=>{if(p.g)p.g=p.g.replaceAll('直拍，'+a,'直拍，'+b)})}
+function sv24(){const w=w24(),e=U.e24;for(const k of ['n','al','kl','by','co'])e[k]=String(e[k]||'').trim();if(!e.n)return toast('先取一個歌名');if(w.sg.some(x=>x.n===e.n&&x.id!==e.id))return toast('已經有同名的歌了');if(guard([e.n,e.al,e.ly,e.kl,e.st].join('\n')))return;
+  if(e.id){const s=fd24(e.id);rn24(s.n,e.n);const h=e.ly!==s.ly||e.kl!==s.kl;Object.assign(s,e);if(s.rl&&h&&s.ly)s.cm=cm24(s)}else{w.sg.push(new24({...e,id:w.id++},{id:0}));if(!w.dn||w.dn!==S.dn){w.dn=S.dn;const o=SC;SC=1;GF=grow()*2;log(`寫完了《${e.n}》`,e.ly?'你把歌詞從頭念了一遍，然後傳到團體群組。已讀的數字慢慢變多。':'歌名先決定了，歌詞還在路上。',eff({co:1.5,me:2}));SC=o}}
+  U.e24=null;save('auto');render();toast(`《${e.n}》存好了`);if(U.b24==='mt'){U.b24=null;return pk24(w.sg.find(x=>x.n===e.n).id)}U.b24=null;vw24(w.sg.find(x=>x.n===e.n).id)}
+function dl24(i){const w=w24();w.sg=w.sg.filter(x=>x.id!==+i);U.e24=null;save('auto');bk24()}
+function al24(i){const s=fd24(i);if(!s)return;U.al24=w24().al[s.al]||'';dlg(`<h2>💿 ${esc(s.al)}</h2><label class="fld" style="margin-top:12px"><span>專輯介紹</span><textarea class="in gr" rows="5" id="al24t" placeholder="概念、故事、想說的話">${esc(U.al24)}</textarea></label><p class="sm dm">收錄 ${w24().sg.filter(x=>x.al===s.al).length} 首</p><button class="btn pri" data-a="as24:${s.id}">儲存</button><button class="btn c" data-a="sg24">返回作品集</button>`)}
+function as24(i){const s=fd24(i),t=String(U.al24||'').trim();if(guard(t))return;w24().al[s.al]=t;save('auto');sg24()}
+
+/* 粉絲讀歌詞 */
+const CM24=[['‘{q}’ 여기서 울었어','「{q}」聽到這裡我哭了'],['‘{q}’ 이 가사 프사로 해 놨다','我把「{q}」設成大頭貼了'],['가사 다 읽고 다시 들으니까 다른 노래 같아','讀完歌詞再聽一次，好像是另一首歌'],['{b} 작사 진짜 잘한다','{b} 真的很會寫詞'],['‘{q}’ 부분 떼창 연습하고 있을게','「{q}」這段大合唱我先練起來'],['{n} 듣고 버스에서 두 정거장 지나침','聽《{n}》聽到公車坐過兩站'],['‘{q}’ 이거 누구한테 하는 말이야','「{q}」這句是對誰說的'],['{n} 가사집 필사하는 중','正在手抄《{n}》的歌詞'],['‘{q}’ 한 줄로 하루 버팀','靠「{q}」這一句撐過今天'],['엄마가 {n} 가사 좋대','我媽說《{n}》的歌詞很好']];
+const FO24=[['{g} {n} 가사 제대로 읽어 본 사람','有人認真讀過 {g}《{n}》的歌詞嗎'],['‘{q}’ 이거 쓴 사람 누구야','「{q}」這句是誰寫的'],['{g} {n} 가사 해석 같이 하자','一起來解讀 {g}《{n}》的歌詞'],['요즘 내 상태메시지: ‘{q}’','我最近的狀態消息：「{q}」']];
+const fl24=(t,s)=>t.replaceAll('{q}',cut19(kl24(s),40)).replaceAll('{n}',s.n).replaceAll('{b}',s.by||S.deb.g).replaceAll('{g}',S.deb.g);
+function cm24(s){return[0,1,2].map(()=>fresh(kl24(s)?CM24:CM24.filter(x=>!/\{q\}/.test(x[0])),'cm24')).map(x=>ln('ko',fl24(x[0],s),fl24(x[1],s)))}
+function fo24(s){const x=pick(kl24(s)?FO24:[FO24[0],FO24[2]]);S.forum.unshift({t:S.t,src:'Theqoo',x:ln('ko',fl24(x[0],s),fl24(x[1],s)),cm:cm24(s),me:1,v:RI(3e4,4e5)});S.forum.length=Math.min(S.forum.length,12)}
+function rl24(n){const w=w24();let s=w.sg.find(x=>x.n===n);if(!s)w.sg.push(s=new24({n,ty:0},w));const f=!s.rl,d=dF(dOf());[s,...(s.al?w.sg.filter(x=>x.al===s.al&&!x.rl):[])].forEach(x=>{if(!x.rl)x.rl=d;if(x.ly&&!x.cm)x.cm=cm24(x)});s.ty=s.ty===1?0:s.ty;if(f&&s.ly)fo24(s)}
+{const a=extra;extra=function(id,arg){a(id,arg);if(id==='cb'&&S.deb){const q=S.qq.find(x=>x.k==='sal');if(q){rl24(q.d.song);after()}}}}
+{const a=wkEnd;wkEnd=function(d){a(d);const u=new Set();S.cat=S.cat.filter(x=>!u.has(x.n)&&u.add(x.n))}}
+function day24(){if(!S.deb||S.over)return;const w=w24();if(S.dn<w.nq)return;w.nq=S.dn+RI(4,9);const l=w.sg.filter(x=>x.rl&&x.ly);if(l.length)fo24(pick(l))}
+
+/* 企劃會議選歌 */
+function pk24(i){const s=fd24(i),u=U.mt23;if(!s||!u)return;u.s=s.n;u.c=s.k;if(!String(u.x||'').trim()&&s.st)u.x=s.st;dm23()}
+const sl24=()=>{const l=un24(),u=U.mt23;return`<h3 style="margin-top:14px">主打歌</h3><div class="ch23" style="margin-bottom:8px">${l.map(s=>`<button class="${u.s===s.n?'on':''}" data-a="pk24:${s.id}">${esc(s.n)}<small>${s.al?esc(s.al):TY24[s.ty]}${s.ly?'':'，還沒寫詞'}</small></button>`).join('')}<button data-a="nw24">✏️ 寫一首新歌</button></div>`};
+function nw24(){rd23();ed24('n','mt')}
+{const a=box23;box23=function(){const h=a();return h?h+`<button class="btn" data-a="sg24">🎵 ${esc(S.deb.g)} 作品集<small>${w24().sg.length} 首歌，歌名和歌詞都由你寫</small></button>`:h}}
+{const a=songD;songD=function(){a();if(S.deb){const b=$('#dlg .c');if(b)b.insertAdjacentHTML('beforebegin','<button class="btn pri" data-a="sg24">🎵 寫團體的歌<small>不花行動次數</small></button>')}}}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -4401,7 +4466,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,hi23,he23,hs23,hx23,mc23,mb23,ms23,my23,gl23,gc23,ga23,gr23,gg23,ch22,un22,ug22,us22,ur22,sg22,sd22,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,sg24,vw24,ed24,ty24,kd24,in24,bk24,sv24,dl24,al24,as24,pk24,nw24,hi23,he23,hs23,hx23,mc23,mb23,ms23,my23,gl23,gc23,ga23,gr23,gg23,ch22,un22,ug22,us22,ur22,sg22,sd22,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
