@@ -2390,11 +2390,11 @@ const rtAuto=w=>{const a=age(),p=S.st<50?['rest']:[];return a<3?['play','lull','
 const rtOf=(w,A)=>{const ok=new Set((A||acts()).map(x=>x.id)),l=(S.rt[w]||[]).filter(x=>ok.has(x));return l.length?l:rtAuto(w).filter(x=>ok.has(x))};
 function rtD(){
   const A=acts(),L=A.filter(x=>(RTN0.includes(x.id)||MORE[x.id])),row=(w,t)=>{const on=rtOf(w,A);return`<h3 style="margin-top:14px">${t}</h3><div class="chips w" style="margin:6px 0 0;padding:0">${L.map(x=>`<button class="chip ${on.includes(x.id)?'on':''}" data-a="rt:${w}|${x.id}">${x.i} ${x.n}</button>`).join('')}</div>`};
-  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時會照這份安排輪流過日子。體力太低會自動休息。</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
+  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時勾幾項，一天就做幾項，最多做到你設定的每日行動次數（目前${S.apl==='x'?'不限':'上學日最多 '+10*(APL[S.apl]||APL.n)[2]+' 次、假日更多'}）。勾少於 8 項會重複做，體力太低會自動休息。</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
 }
 function runRoutine(){ /* 照安排過完今天 */
-  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0,wq='';QUIET=1;S.ap=Math.min(S.ap,8);
-  try{while(S.ap>0&&g++<14){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':l2[(S.dn+g)%l2.length]||'rest';
+  const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0,wq='';QUIET=1;const cap=Math.max(8,Math.min(l.length,apMax()));S.ap=Math.min(S.ap,cap);
+  try{while(S.ap>0&&g++<cap+6){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':(g<=l.length&&l1.includes(l[(S.dn+g)%l.length])?l[(S.dn+g)%l.length]:l2[(S.dn+g)%l2.length])||'rest';
     if((id==='dance'||id==='vocal')&&S['c'+id]!==S.loc.city){if(S['x'+id]&&!S['c'+id])S['c'+id]=S.loc.city;else{if(S['n'+id]!==S.loc.city&&!S.qq.some(q=>q.k==='stu11'&&q.d.id===id))wq=id;act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--;continue}}const arg=id==='dance'||id==='vocal'?S['x'+id]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
   }finally{QUIET=0}
   if(wq&&!S.need.length)ask('stu11',{id:wq},1);
@@ -2610,7 +2610,7 @@ msgs:['🫧','構思下次舞台的小心思','魅力、創作','p',()=>!!S.deb,
 const APL={n:['一般','上學日 10 次、假日 16 次',1],h:['很多','上學日 20 次、假日 32 次',2],x:['不限次數','做到體力用完為止',0]};
 const apMax=()=>{const k=(APL[S.apl]||APL.n)[2],b=age()<3?8:age()<7?10:isSch()?10:S.deb?12:16;return k?b*k:999};
 const lim1=id=>{const m=MORE[id][7];return m&&(m.mo&&m.mo[0]>0||m.fan)?1:3};
-function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">次數越多，同一季後面做的練習進步會越小，體力也要顧。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
+function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">快轉時，日常安排勾幾項就做幾項，最多做到這裡的次數。體力低於 24 會自動先休息。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
 function aplSet(k){const used=Math.max(0,apMax()-S.ap);S.apl=k;S.ap=Math.max(0,apMax()-used);closeD();toast('每日行動改為：'+APL[k][0]);after()}
 /* ---------- 第八部：真人聊天引擎 ---------- */
 PF.splice(0,PF.length,['',''],['방금 ','剛剛 '],['ㅋㅋㅋㅋ ','哈哈哈哈 '],['헐 ','天啊 '],['잡담) ','閒聊｜'],['스퀘어) ','廣場｜'],['근데 ','話說 '],['아니 ','不是啊 '],['새벽감성) ','半夜感性｜'],['뒷북인데 ','我知道我很慢但 ']);
