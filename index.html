@@ -3997,6 +3997,16 @@ const MA21=[
 [['이유가 필요해? / 촛불도 샀어','需要理由嗎 / 我連蠟燭都買了'],['딸기 위에 있는 거 네 거야','有草莓的那塊是你的']],
 [['잊어 줘 제발 / 밥 살게','拜託忘掉 / 我請你吃飯'],['그래도 왼쪽은 되잖아 오른쪽이 문제지','至少左眼會啊 是右眼的問題']]];
 const MI21={deny:[['범인들은 다 그렇게 말해','犯人都這樣說'],['그럼 누군데 / 나 지금 너 쳐다보고 있어','不然是誰 / 我現在正看著你']],want:[['줄 서 / 너 두 번째야','排隊 / 你第二個'],['알았어 반 나눠 줄게','好啦分你一半']],del:[['늦었어 / 이미 좋아요 만 개','來不及了 / 已經一萬個讚'],['지우면 뭐 해 줄 건데','刪掉的話你要給我什麼']],give:[['원본으로 보내 줄게 / 톡 봐','傳原檔給你 / 看訊息'],['워터마크 넣어서 줄게ㅋㅋ','我加浮水印再給你哈哈']],laugh:[['웃지 마 나 심각해ㅋㅋㅋ','不要笑 我很認真哈哈哈'],['너 웃는 소리 여기까지 들려','你的笑聲我這邊都聽得到']],love:[['갑자기? / …나도','突然？ / …我也是'],['이런 건 톡으로 해 부끄럽게','這種話私訊講啦 害羞']]};
+/* 對粉絲說想念、叫粉絲名：華 韓 英 日 法 義 西 泰 越 葡；{fd} 粉絲名 */
+const LM21=['zh','ko','en','ja','fr','it','es','th','vi','pt'];
+const MS21=[
+['我們也想你 / 而且是每天','우리도 보고 싶었어 / 매일매일','we miss you too / every single day','私たちも会いたいよ / 毎日ね','toi aussi tu nous manques / tous les jours','ci manchi anche tu / ogni giorno','nosotros también te extrañamos / todos los días','พวกเราก็คิดถึงนะ / คิดถึงทุกวันเลย','tụi mình cũng nhớ bạn / ngày nào cũng nhớ','a gente também sente sua falta / todo dia'],
+['睡前看到這句 / 我今天會睡得很好','자기 전에 이거 봤으니까 / 오늘 잘 자겠다','reading this before bed / I’m going to sleep so well','寝る前にこれ見ちゃった / 今日はよく眠れる','lire ça avant de dormir / je vais trop bien dormir','leggere questo prima di dormire / stanotte dormo benissimo','leer esto antes de dormir / hoy voy a dormir muy bien','เห็นประโยคนี้ก่อนนอน / คืนนี้หลับสบายแน่','đọc câu này trước khi ngủ / tối nay ngủ ngon rồi','ler isso antes de dormir / hoje vou dormir muito bem'],
+['那就快點見面 / 我票都準備好了','그럼 빨리 만나자 / 난 티켓 준비 끝','then let’s meet soon / I’m ready for tickets','じゃあ早く会おう / チケットの準備できてる','alors on se voit vite / les billets, je m’en occupe','allora vediamoci presto / io per i biglietti ci sono','entonces veámonos pronto / de las entradas me encargo yo','งั้นรีบมาเจอกันนะ / เตรียมกดบัตรแล้ว','vậy gặp nhau sớm nha / mình sẵn sàng săn vé rồi','então vamos nos ver logo / dos ingressos eu cuido']];
+const CF21=[
+['{fd}在這裡！！','{fd} 여기 있어요!!','{fd} is right here!!','{fd}ここにいるよ！！','{fd} présent !!','{fd} presente!!','¡¡{fd} aquí!!','{fd} อยู่ตรงนี้!!','{fd} ở đây nè!!','{fd} aqui!!'],
+['你叫我們{fd}的時候 / 我都會心跳一下','{fd}라고 불러 줄 때마다 / 심장이 한 번씩 뛰어','every time you call us {fd} / my heart skips','{fd}って呼ばれるたびに / どきっとする','à chaque fois que tu nous appelles {fd} / mon cœur fait un bond','ogni volta che ci chiami {fd} / mi salta il cuore','cada vez que nos llamas {fd} / me da un vuelco el corazón','ทุกครั้งที่เรียกว่า {fd} / ใจเต้นเลย','mỗi lần gọi tụi mình là {fd} / tim đập nhanh luôn','toda vez que você chama a gente de {fd} / meu coração pula']];
+const LV21=['我們也愛你 / 今天也辛苦了','우리도 사랑해 / 오늘도 수고했어','we love you too / you worked hard today','私たちも大好き / 今日もおつかれさま','nous aussi on t’aime / bravo pour aujourd’hui','anche noi ti vogliamo bene / ottimo lavoro oggi','nosotros también te queremos / buen trabajo hoy','พวกเราก็รักนะ / วันนี้ก็เหนื่อยแล้วนะ','tụi mình cũng thương bạn / hôm nay vất vả rồi','a gente também te ama / bom trabalho hoje'];
 /* ---------- 第二十一部：聽得懂再回話 ---------- */
 const cor21=t=>{const o={};for(const l of t.trim().split('\n')){const i=l.indexOf('=');(o[l.slice(0,i)]=o[l.slice(0,i)]||[]).push(l.slice(i+1).split('|'))}return o};
 const G21=cor21(T21G),F21=cor21(T21F),FD=FD21.split('\n').map(l=>l.split(' ').map(x=>x.replace(/_/g,' ')));
@@ -4010,7 +4020,7 @@ const TP21=[
 ['home',/想家|想回家|回家|想你|想念|好久不見|視訊|miss (you|home)|보고 ?싶|집에 가|会いたい|帰りたい|me manque|rentrer|mi manc|tornare a casa/i],
 ['nervous',/緊張|害怕|好怕|擔心|怕(自己|會|我)|nervous|scared|worried|떨려|긴장|무서|걱정|緊張|怖い|不安|stress|le trac|peur|ansia|paura/i],
 ['stage',/回歸|新歌|打歌|出道|音樂節目|巡演|演唱會|舞台|表演|公演|首播|\bmv\b|comeback|concert|on stage|tour\b|debut|컴백|무대|콘서트|데뷔|カムバ|ステージ|ライブ|デビュー|scène|concerto|palco/i],
-['practice',/練習|練舞|練唱|彩排|排練|編舞|跳舞|副歌|高音|practi[cs]|rehears|choreo|dance|연습|안무|춤|ダンス|振り付け|répèt|répét|danse|prove|ballare/i],
+['practice',/練習|練到|練了|練得|練舞|練唱|彩排|排練|編舞|跳舞|副歌|高音|practi[cs]|rehears|choreo|dance|연습|안무|춤|ダンス|振り付け|répèt|répét|danse|prove|ballare/i],
 ['music',/音樂|歌單|這首|那首|聽歌|唱歌|旋律|專輯|作曲|寫歌|bgm|\bsongs?\b|music|playlist|album|노래|음악|曲|歌って|chanson|musique|canzone|musica/i],
 ['clothes',/衣服|穿搭|穿什麼|外套|鞋子|裙子|褲子|造型|髮型|頭髮|瀏海|染髮|妝|outfit|clothes|hair|jacket|shoes|옷|머리|코디|服|髪|コーデ|tenue|vêtement|cheveux|vestit|capelli/i],
 ['photo',/照片|自拍|拍照|影片|直拍|相機|photo|selfie|picture|video|사진|셀카|영상|写真|自撮り|動画|foto/i],
@@ -4052,8 +4062,8 @@ function read21(t){
   t=String(t||'');const f=food21(t),tp=TP21.filter(x=>x[1].test(t)).map(x=>x[0]),q=(QT21.find(x=>x[1].test(t))||[''])[0],n=t.replace(EM21,'').trim();
   if(f&&!tp.includes('food'))tp.push('food');const emo=ITN.filter(x=>/^(mad|sorry|thx|love|laugh|sad|tired)$/.test(x[0])&&x[1].test(t)).map(x=>x[0]);
   const s=n.length<=9,no=s&&/^(不(是|要|行|用|會|想|可以)?|沒有?|別|no\b|nope|아니|싫|いや|無理|non\b)/i.test(n),yes=!no&&s&&/^(好|嗯|對|是|可以|行|收到|知道|有|會|當然|ok|yes|yeah|sure|응|네|어\b|알았|ㅇㅋ|うん|はい|いいよ|oui|ouais|d'accord|sì|va bene)/i.test(n);
-  const cl=n.split(/[，。,.!！?？~～\n;；…]+/).map(x=>x.trim()).filter(x=>[...x].length>=2),b=cl.sort((a,c)=>[...c].length-[...a].length)[0]||n,c=[...b];
-  return{t,f,tp,q,emo,yes,no,cut:/^[\x00-\u024f\s’]+$/.test(b)?(b.length>34?b.slice(0,34).replace(/\s\S*$/,'')+'…':b):c.length>16?c.slice(0,16).join('')+'…':b,em:(t.match(EM21)||[]).filter(x=>!/^[\d#*]$/.test(x)).slice(-1)[0]||''}}
+  const cl=n.split(/[，。,.!！?？~～\n;；…]+|\s+(?:或|or|\/)\s+/).map(x=>x.trim()).filter(x=>[...x].length>=2),b=cl.sort((a,c)=>[...c].length-[...a].length)[0]||n,c=[...b];
+  return{t,f,tp,q,emo,yes,no,cut:/^[\x00-\u024f\s’]+$/.test(b)?(b.length>34?b.slice(0,34).replace(/\s\S*$/,'')+'…':b):c.length>16?(c.slice(0,16).join('').replace(/\s\S*$/,'')||c.slice(0,16).join(''))+'…':b,em:(t.match(EM21)||[]).filter(x=>!/^[\d#*]$/.test(x)).slice(-1)[0]||''}}
 const L21=l=>{const i=W6.indexOf(l);return i>=0?i:-1};
 function line21(P,k,l,r,tag){ /* 取一行並填入食物、引用 */
   const i=L21(l),e=fresh(P[k],'21'+tag+k),z=(s,j)=>s.replaceAll('{x}',r.f?r.f[j]:'').replaceAll('{q}',r.cut);let o=z(e[i],i);if(l==='zh'&&S.loc.c==='CN'&&tag==='g')o=simp(o);return[o,z(e[0],0)]}
@@ -4084,16 +4094,26 @@ const kl21=(w,l)=>{if(l==='yue'||l==='nan'||l==='hak')return'zh';if(L21(l)>=0)re
     else{const lz=last?read21(last.x.z):null,ask=last&&/[?？]|嗎|呢$|誰|什麼|哪|幾/.test(last.x.z);p.push([...r.cut].length<2?'ans':ask&&!(S.chat[w]||[]).slice(-3,-1).some(x=>x.me)&&Math.random()<.45?'ans':'echo')}}
   return join21(p.map(q=>line21(G21,q,l,r,'g')),l,r)}}
 
+/* 對粉絲說想念、說愛、叫粉絲名 */
+const MR21=/想你|想念|想妳|想大家|想見|好久不見|보고 ?싶|그리웠|miss (you|u|y'?all|them)|会いたい|逢いたい|(tu|vous) me manqu|mi manc|te extra|los extra|คิดถึง|nhớ (bạn|mọi)|saudade/i,LR21=/愛你|愛大家|喜歡你|最愛|사랑해|좋아해|love (you|u|y'?all)|大好き|愛してる|je (t'|t’|vous )aime|ti amo|vi amo|te amo|รัก/i;
+const fd21=t=>{const f=f12(),T=t.toLowerCase().replace(/\s/g,'');if(!f||!f.n)return'';if(T.includes(f.n.toLowerCase().replace(/\s/g,'')))return f.n;const m=t.match(/([가-힣A-Za-z]{2,})들/);return m?m[1]:''};
+function warm21(t,l,skip){ /* 回傳 [原文, 華] 或 null */
+  const i=LM21.indexOf(l);if(i<0)return null;const fd=fd21(t),miss=MR21.test(t),lv=LR21.test(t),A=[],z=s=>s.replaceAll('{fd}',fd);if(!fd&&!miss&&!lv)return null;
+  if(fd&&!skip){const e=fresh(CF21,'cf21');A.push([z(e[i]),z(e[0])])}if(miss){const e=fresh(MS21.filter((_,j)=>j!==1||/睡|晚安|자기|잘 자|sleep|night|寝|おやすみ/i.test(t+(S.fq&&S.fq.a===t?S.fq.x.z:''))),'ms21');A.push([e[i],e[0]])}else if(lv)A.push([LV21[i],LV21[0]]);
+  else if(fd&&!skip&&L21(l)>=0){const r=read21(t),k=plan21(F21,r,1)[0];if(k&&k!=='ques')A.push(line21(F21,k,l,r,'f'))}
+  return A.length?A:null}
 /* 粉絲：先看懂貼文再留言 */
 const FL21=['ko','ko','ko','en','en','ja','ja','zh','zh','fr','it'];
 function fan21(t,l,used){
-  const r=read21(t);l=l||pick(FL21);let p=plan21(F21,r,1);const p0=p[0];if(used){p=p.filter(k=>!used.has(k));if(!p.length&&used.size)p=used.has('gen')?['gen']:p0&&F21[p0].length>1&&!used.has('+'+p0)?(used.add('+'+p0),[p0]):['gen']}if(!p.length)p=['echo'];if([...r.cut].length<2&&p[0]==='echo')p=['gen'];p=p.slice(0,Math.random()<.35?2:1);if(used)p.forEach(k=>used.add(k));
+  const r=read21(t);l=l||pick(FL21);if(!used||!used.has('warm2')){const w=warm21(t,l,used&&used.has('warm1'));if(w){if(used)used.add(used.has('warm1')?'warm2':'warm1');return join21(w,l,r)}}let p=plan21(F21,r,1);if(MR21.test(t)&&!/家/.test(t))p=p.filter(k=>k!=='home');const p0=p[0];if(used){p=p.filter(k=>!used.has(k));if(!p.length&&used.size)p=used.has('gen')?['gen']:p0&&F21[p0].length>1&&!used.has('+'+p0)?(used.add('+'+p0),[p0]):['gen']}if(!p.length)p=['echo'];if([...r.cut].length<2&&p[0]==='echo')p=['gen'];p=p.slice(0,Math.random()<.35?2:1);if(used)p.forEach(k=>used.add(k));
   return join21(p.map(k=>line21(F21,k,l,r,'f')),l,r)}
 function fans21(t,n,l){const u=new Set(),ls=new Set(),o=[];for(let i=0;i<n;i++){let g=l;if(!l){let j=0;do g=pick(FL21);while(ls.has(g)&&j++<8);ls.add(g)}o.push(fan21(t,g,u))}return o}
 {const a=ownGo;ownGo=function(){const s=String(U.own8||'').trim(),n0=(S.op||[])[0],p=U.app;a();const x=(S.op||[])[0];if(!x||x===n0||x.s!==s)return;if(x.c.length||S.fan>50){x.c=fans21(s,S.fan>5000?3:2,{wb:'zh',xhs:'zh'}[p]);save('auto');render()}}}
 /* 粉絲提問：同一位粉絲、同一個語言、同一件事接下去 */
 {const a=nq20;nq20=function(){a();S.fq.i=FQ20.findIndex(f=>f[2].replace('{f}',pi19().fo||'麵包')===S.fq.x.z)}}
-{const a=fa20;fa20=function(t){const q=S.fq;a(t);if(!q||!q.a||q.r21)return;q.r21=1;const s=q.a,pre=q.i!=null&&q.i>=0?FR21[q.i]:null,r=read21(s),l=q.x.l,own=q.r.includes(s),A=[];
+{const a=fa20;fa20=function(t){const q=S.fq;a(t);if(!q||!q.a||q.r21)return;q.r21=1;const s=q.a,pre=q.i!=null&&q.i>=0?FR21[q.i]:null,r=read21(s),l=q.x.l,own=q.r.includes(s),A=[],W=own?null:warm21(s,l);
+  if(W){q.c=join21(W,l,r);save('auto');render();return}
+  {const k=['sick','sad','home','nervous','tired'].find(x=>r.tp.includes(x)||r.emo.includes(x));if(!own&&k&&F21[k]&&L21(l)>=0&&!MR21.test(s)){q.c=join21([line21(F21,k,l,r,'f')],l,r);save('auto');render();return}}
   if(!own&&[...r.cut].length>=3&&L21(l)>=0&&(Math.random()<.6||!pre)){const Q={ko:`"${r.cut}"래ㅋㅋㅋ`,en:`"${r.cut}" lol`,ja:`「${r.cut}」って笑`,zh:`「${r.cut}」哈哈哈`,fr:`« ${r.cut} » mdr`,it:`«${r.cut}» ahah`}[l];A.push([Q,`「${r.cut}」哈哈哈`])}
   if(pre)A.push(fresh(pre,'fr21'+q.i));else if(!A.length){q.c=fan21(s,L21(l)>=0?l:'en');save('auto');render();return}
   q.c=join21(A,l,r);save('auto');render()}}
