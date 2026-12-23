@@ -97,6 +97,12 @@ textarea.gr.bigT{min-height:220px}
 
 .wk22{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 8px}.wk22>div{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;border-radius:12px;min-width:0}.wk22>.on{background:var(--s2)}.wk22 b{font-size:13px}.wk22 span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-size:16px}.wk22 .e{background:none;opacity:.4}.wk22 small{font-size:10.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk22{display:flex;align-items:center;gap:10px;padding:7px 4px;min-height:44px}.rk22>b{width:26px;text-align:center;flex:none}.rk22>div{flex:1;min-width:0}.rk22 small{display:block;font-size:12px;color:var(--dm)}.rk22.me{background:var(--s2);border-radius:12px;color:var(--ac)}.rk22 .up{color:var(--ok)}.rk22 .dn{color:var(--no)}
+
+.ch23{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ch23 button{min-height:44px;padding:8px 14px;border-radius:14px;background:var(--s2);text-align:left}.ch23 small{display:block;font-size:12px;color:var(--dm)}.ch23 .on{background:var(--ac);color:#20141a}.ch23 .on small{color:inherit}
+.ld23{display:grid;gap:6px;margin:12px 0}.ld23 button{display:grid;gap:2px;text-align:left;padding:11px 14px;border-radius:14px;background:var(--s2)}.ld23 button:nth-child(1){margin-right:27%}.ld23 button:nth-child(2){margin-right:18%}.ld23 button:nth-child(3){margin-right:9%}.ld23 small{font-size:12px;color:var(--dm)}.ld23 .on{box-shadow:0 0 0 2px var(--ac)}.ld23 :disabled{opacity:.6}
+.tp23{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}.tp23 span{padding:4px 10px;border-radius:99px;background:var(--s2);font-size:13px}.tp23 .ok{color:var(--ok)}.tp23 .on{background:var(--ac);color:#20141a}
+.tl23{margin:10px 0 0 6px;border-left:2px solid var(--s3)}.tl23 button{display:block;width:100%;text-align:left;padding:10px 0 10px 16px;position:relative}.tl23 button::before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--ac)}.tl23 .num{display:block;font-size:12px;color:var(--dm)}.tl23 p{font-size:14px;margin-top:3px;color:var(--dm);white-space:pre-line}.tl23 .nt{color:var(--tx,inherit)}
+#dlg .pn{background:var(--s2)}
 </style>
 </head>
 <body>
@@ -1488,7 +1494,7 @@ function acts(){
     if(a>=11&&!S.co_)A('aud','🏢','公司徵選','HYBE、SM、JYP、YG 與中小型');
     if(S.vis&&!S.vis.arc)A('arc','🪪','辦外國人登錄證','入境 90 天內要辦');
     if(S.co_&&!S.deb&&a>=15&&S.showN<2)A('pitch','📺','爭取選秀出演','向公司毛遂自薦',S.once.pitch);
-    if(S.deb){A('cb','💿','回歸活動',S.t-S.cbT<2?'下一季才能再回歸':'選概念、拍 MV、打歌',S.t-S.cbT<2);A('gv','🎬','自製團綜',cd12()?`活動期還有 ${cd12()} 天`:(S.om.gv||0)>=2?'這個月拍滿兩集了':`空白期熱度 ${Math.round(S.ht)}`,cd12()||(S.om.gv||0)>=2);A('live','📡','開直播','漲粉，小心用字',S.once.live);A('sign','✍️','簽售會','人氣、簽售後記',S.once.sign);A('ad','💎','代言邀約',S.fan>=50000?'團體與個人高奢':'粉絲 5 千起',S.fan<5000||S.once.ad);if(S.fan>=35000)A('gig','🌏','世界巡演','含家鄉場',S.once.gig)}
+    if(S.deb){A('cb','💿','回歸活動',S.t-S.cbT<2?'下一季才能再回歸':'選概念、拍 MV、打歌',S.t-S.cbT<2);A('gv','🎬','自製團綜',cd12()?`活動期還有 ${cd12()} 天`:(S.om.gv||0)>=2?'這個月拍滿兩集了':`空白期熱度 ${Math.round(S.ht)}`,cd12()||(S.om.gv||0)>=2);A('live','📡','開直播','漲粉，小心用字',S.once.live);A('sign','✍️','簽售會','人氣、簽售後記',S.once.sign);A('ad','💎','代言邀約',S.fan>=50000?'團體與個人高奢':'粉絲 5 千起',S.fan<5000||S.once.ad);if(S.fan>=5000)A('gig','🎫','巡演',S.w23&&S.w23.tour?'進行中，查看下一站':'從 Livehouse 唱到巨蛋')}
     if((S.deb||a>=19)&&S.mo<800000)A('ask','🙏','向家人求助','依家境與父母支持',S.once.ask);
     if(a>=12&&S.loc.c!=='KR'&&(S.co_||S.par>=65&&S.p.w!=='poor'))A('move','✈️','搬到首爾','轉入韓國學校');
     if(S.sch.st==='in'||S.sch.st==='out'&&S.edu<3&&stg()!=='pre'&&a<19||S.edu===3&&S.sch.st!=='wait')A('trans','🏫',S.sch.st==='in'?'轉學':S.edu>=3?'報考大學':'重返校園','自己選學校');
@@ -1503,7 +1509,7 @@ function act0(id,arg,free,kd11){
   if(id==='lang'&&!arg)return dlg(`<h2>想學哪一種語言？</h2>${LEARN().map(l=>`<button class="btn" data-a="act:lang|${l}">${LG[l]}<small>目前 ${sk18('@'+l)}，聽懂約 ${Math.floor(prof(l))}%</small></button>`).join('')}<button class="btn c" data-a="close">取消</button>`);
   if((id==='dance'||id==='vocal')&&!arg)return studio(id);
   if(id==='aud')return openS('aud');
-  if(id==='cb'&&!arg)return cbD();if(id==='gv'&&!arg)return gvD();
+  if(id==='cb'&&!arg)return cbD();if(id==='gig'&&!arg)return S.w23&&S.w23.tour?gig23():gate23('gig',24)&&gig23();if(id==='gv'&&!arg)return gvD();
   if(id==='song')return arg?songDo(arg):songD();
   if(id==='ad')return arg?adGo(arg):adD();
   if(id==='move'&&!arg)return dlg(`<h2>搬到首爾</h2><p style="margin:8px 0">居住地會改成韓國首爾，商店、學校、教室和 NPC 語言都會跟著改變。</p><label class="fld"><span>想住在哪一區</span><input class="in" id="mv" placeholder="自由填寫"></label><button class="btn pri" data-a="move">搬過去</button><button class="btn c" data-a="close">先不要</button>`);
@@ -1626,7 +1632,7 @@ function schedH(){
   else if(S.need.length)m=needH();
   else if(S.ev){const e=EV.find(x=>x[0]===S.ev.id);m=`<div class="pn"><h2>${e[3]}</h2><p style="margin-top:6px">${esc(e[4].replace('{city}',S.loc.city))}</p>${S.ev.x?bub(WH[S.ev.w],S.ev.x):''}${e[6].map((o,i)=>`<button class="btn" data-a="ev:${i}">${esc(o[0])}</button>`).join('')}</div>`}
   const lock=S.need.length||S.over;
-  return`${S.over?'':dayH()}${m}${box17()}${S.need.length?"":star22()}${box20()}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
+  return`${S.over?'':dayH()}${m}${box17()}${S.need.length?"":star22()}${box23()}${box20()}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
@@ -1761,8 +1767,8 @@ function extra(id,arg){
   else if(id==='ask'){const v=Math.round({poor:150000,ok:900000,rich:9e6}[S.p.w]*S.par/70);log('向家人求助','家人沒有多問，只說記得吃飯。',eff({mo:v,me:4}),'家人',say('m_eat',famL()))}
   else if(id==='cb'){
     const c=CB[+arg],own=c[1]==='co';owe('mv',{big:0,mid:22e6,small:14e6}[T]);S.cbT=S.t;
-    const pop=S[c[1]]*.42+S.ch*.13+S.ex*.06+S.ac*.03+lg(S.fan)*8+(S.sp-50)*.12+{big:11,mid:4,small:-4}[T]+R(-9,9),m=RI(0,5),song=songName();addForum(FORUM2.cb,{g:S.deb.g});hot(S.deb.g+' 컴백',S.deb.g+' 回歸');
-    log(`${S.deb.g} 回歸《${song}》`,`${c[0]}概念，MV 拍了兩天一夜。${S.sp>=65?'團魂讓刀群舞整齊到像同一個人。':S.sp<40?'分組練習時，大家的話很少。':''}`,eff({st:-8,ch:1}));mig12(S);ask('sal',{pop:pop+(S.ht-45)*.06,m,own,song,c:c[0],k:c[1],lk:lk0(c[0])})}
+    const pop=S[c[1]]*.42+S.ch*.13+S.ex*.06+S.ac*.03+lg(S.fan)*8+(S.sp-50)*.12+{big:11,mid:4,small:-4}[T]+R(-9,9),m=RI(0,5),song=U.sn23||songName();addForum(FORUM2.cb,{g:S.deb.g});hot(S.deb.g+' 컴백',S.deb.g+' 回歸');
+    log(`${S.deb.g} 回歸《${song}》`,`${c[0]}概念，MV 拍了兩天一夜。${S.sp>=65?'團魂讓刀群舞整齊到像同一個人。':S.sp<40?'分組練習時，大家的話很少。':''}`,eff({st:-8,ch:1}));mig12(S);ask('sal',{pop:pop+(S.ht-45)*.06+(U.pb23||0),m,own,song,c:c[0],k:c[1],lk:lk0(c[0])})}
   else if(id==='gv')gvGo(+arg);
   else if(id==='live'){log('開了一場直播','你關掉大燈，只留一盞小檯燈，和大家聊了四十分鐘。',eff({fan:400+S.fan*R(.004,.014),me:2,lk:1.5,st:-5}));crisis('直播')}
   else if(id==='sign'){const x=fan('warm'),txt=`${dF(dOf())} 簽售：${pick(['有人帶了你第一支影片的截圖來。','第七位粉絲緊張到把自己的名字寫錯。','一位粉絲問你最近睡得好不好，你愣了一下才回答。','有人送你一張手畫的小卡，背面寫滿了字。'])}`;S.sign.unshift({txt,x});S.sign.length=Math.min(S.sign.length,8);S.rev+=S.fan*25;log('簽售會',txt,eff({fan:300+S.fan*.006,me:5,fr:2,st:-8,lk:1}),'粉絲',x);crisis('簽售會')}
@@ -2415,7 +2421,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+(100-S.st)*.05+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();day22();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();day23();day22();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -4289,6 +4295,104 @@ function day22(){
   if(S.dn>=w.nb&&bust22())return;
   if(S.dn>=w.ni){w.ni=S.dn+RI(6,12);return ask('iv22',{i:fresh(IV22.map((_,i)=>i),'iv22')})}
   if(S.dn>=w.ne){w.ne=S.dn+RI(8,15);const l=UN22.filter(u=>out16(u[0]));if(l.length&&Math.random()<.6){const u=fresh(l,'uu22'),m=pick(um22(u[0]));return ask('ue22',{i:fresh(UE22.map((_,i)=>i).filter(i=>i!==4||/minseo|民서|민서|珉舒/i.test(nm()+S.p.name)),'ue22'),u:u[0],a:m[0],p:(m[1]||'').split('，').pop()})}const s=on22();if(s.length)return ask('fr22',{i:pick(s).i})}}
+/* ---------- 第二十三部：體力預告、回歸企劃會議、巡演階梯、大事記 ---------- */
+/* S.w23：tr 公司信任、tl 大事記、tv 各階梯完成紀錄 [{n,r}]、tour 進行中的巡演 */
+const LV23=[['Livehouse',1500,1,9],['劇院',4000,2,11],['體育館',12000,3,14],['巨蛋',45000,4,18]];
+const CT23=['首爾','釜山','大邱','仁川','光州','大田','東京','大阪','台北市','高雄市','曼谷','香港','新加坡','巴黎','倫敦','紐約','洛杉磯'];
+function w23(){const w=S.w23||(S.w23={});if(!w.tl){Object.assign(w,{tr:50+Math.min(20,(S.wins||0)*5),tl:[],tv:[0,1,2,3].map(()=>({n:0,r:0})),tour:null,tn:0});
+  if(S.deb){w.tl.push({dt:dF(dOf(S.deb.t0,0)),h:`${S.deb.g} 出道`,t:'一切從這裡開始。',n:''});if(f12())w.tl.push({dt:'',h:`粉絲名是 ${fn12()}`,t:'從此有了一個可以喊的名字。',n:''});if(S.wins)w.tl.push({dt:'',h:`音樂節目第一名，累計 ${S.wins} 次`,t:'開始寫大事記之前就拿到的獎盃。',n:''})}}return w}
+const mig23=s=>{if(!s.deb)return;const o=S;S=s;try{w23()}finally{S=o}};
+{const a=load;load=function(o){a(o);if(S===o){mig23(S);render()}}}
+
+/* ===== 大事記 ===== */
+function tl23(h,t){if(!S.deb||QUIET)return;const w=w23();w.tl.push({dt:dF(dOf()),h,t:t||'',n:''});if(w.tl.length>160)w.tl=[...w.tl.slice(0,12),...w.tl.slice(-140)]}
+const TL23=[[/^.+ 回歸《.+》$/],[/^世界巡演$/],[/^回家的那一場$/],[/^粉絲把謎題拼完了$/],[/^正式世界觀公開$/],[/^休養的日子$|^手寫信$|^宿舍看護$/,'第一次好好休養']];
+{const a=log;log=function(ttl,txt,fx,who,l){a(ttl,txt,fx,who,l);if(QUIET||!S||!S.deb)return;const m=TL23.find(x=>x[0].test(ttl));if(m)tl23(m[1]||ttl,cut19(txt,90))}}
+{const a=awEnd;awEnd=function(d,v){a(d,v);const l=S.log[0];if(l&&/賞|獎/.test(l.txt))tl23('年末舞台與頒獎典禮',cut19(l.txt,90))}}
+{const a=en22;en22=function(d,t){a(d,t);const l=S.log.find(x=>x.ttl==='安可舞台');if(l)tl23('安可舞台',l.txt)}}
+function hi23(i){const w=w23();U.hi23=null;const l=w.tl.map((x,k)=>[x,k]).reverse();dlg(`<h2>${esc(S.deb.g)} 大事記</h2><p class="sm dm" style="margin:4px 0 12px">重要的日子會自己寫進來。點一下可以加上你的註解。</p><button class="btn" data-a="he23:n">✏️ 自己寫一件事</button><div class="tl23">${l.map(([x,k])=>`<button data-a="he23:${k}"><span class="num">${esc(x.dt||'更早以前')}</span><b>${esc(x.h)}</b>${x.t?`<p>${esc(x.t)}</p>`:''}${x.n?`<p class="nt">✏️ ${esc(x.n)}</p>`:''}</button>`).join('')||'<p class="dm sm">還沒有紀錄。</p>'}</div><button class="btn c" data-a="close">關閉</button>`)}
+function he23(k){const w=w23(),x=k==='n'?{dt:dF(dOf()),h:'',t:'',n:''}:w.tl[+k];if(!x)return;dlg(`<h2>${k==='n'?'自己寫一件事':'編輯這一天'}</h2><label class="fld"><span>日期</span><input class="in" id="h23d" value="${esc(x.dt)}"></label><label class="fld"><span>發生了什麼</span><input class="in" id="h23h" value="${esc(x.h)}"></label><label class="fld"><span>你的註解</span><textarea class="in gr" rows="3" id="h23n" placeholder="寫什麼都可以">${esc(x.n)}</textarea></label><button class="btn pri" data-a="hs23:${k}">儲存</button>${k==='n'?'':`<button class="btn" data-a="hx23:${k}">刪除這一筆</button>`}<button class="btn c" data-a="hi23">返回大事記</button>`)}
+function hs23(k){const w=w23(),h=$('#h23h').value.trim(),n=$('#h23n').value.trim(),dt=$('#h23d').value.trim();if(!h)return toast('先寫發生了什麼');if(guard(h+' '+n))return;if(k==='n')w.tl.push({dt,h,t:'',n});else Object.assign(w.tl[+k],{dt,h,n});save('auto');hi23();toast('寫進大事記了')}
+function hx23(k){w23().tl.splice(+k,1);save('auto');hi23()}
+
+/* ===== 體力預告 ===== */
+const fc23=(c,why)=>{const a=Math.floor(S.st),b=Math.max(0,a-c),bad=b<20;return`<div class="pn" style="margin:12px 0;${bad?'box-shadow:0 0 0 2px var(--no)':''}"><b>體力預告</b><div class="bar" style="height:8px;margin:8px 0"><i style="width:${b}%"></i></div><p class="sm num">現在 ${a}，${why}後預計剩 ${b}</p>${bad?`<p class="sm" style="color:var(--no);margin-top:4px">${S.mb.length?esc(S.mb.slice().sort((x,y)=>y.af-x.af)[0].n)+'：先睡一覺再說。':'建議先休息。'}</p>`:''}</div>`};
+QE.bk23=d=>{const m=S.mb[d.m]||{n:'隊友'};return{t:`${m.n} 把企劃書抽走了`,p:`${d.k==='cb'?'回歸':'巡演'}需要大約 ${d.c} 點體力，你現在只有 ${Math.floor(S.st)}。`,w:m.n,x:d.x,o:[
+  ['聽話，先休息再談','體力 +45，今天不排行程',()=>{if(S.mb[d.m])aff(d.m,5,-4);log(d.k==='cb'?'企劃書晚一天再看':'巡演晚一點再談',`${m.n} 把企劃書墊在枕頭下面，說這樣你就偷看不到了。`,eff({st:45,me:6}))}],
+  ['開一半的會，其他的交給隊友','體力 +18，團魂上升',()=>{spUp(4);allAff(2,-2);eff({st:18});go23(d.k)}],
+  ['我撐得住','直接進會議，之後可能累倒',()=>{if(S.w22)S.w22.hd++;if(S.mb[d.m])aff(d.m,-2,2);go23(d.k)}]]}};
+const BK23=[['이거 내일 봐도 돼 / 지금은 자','這個明天看也可以 / 現在去睡'],['체력 먼저 계산하고 와 / 나 진심이야','先算好體力再來 / 我是認真的'],['무대에서 쓰러지면 나 진짜 화낼 거야','你在舞台上倒下的話 我真的會生氣']];
+const go23=k=>{U.ok23=k;k==='cb'?mt23():gig23()};
+function gate23(k,c){if(U.ok23===k){U.ok23=null;return true}if(S.st-c>=12||!S.mb.length)return true;const m=S.mb.map((q,i)=>[i,q.af+Math.random()*30]).sort((a,b)=>b[1]-a[1])[0][0],t=fresh(BK23,'bk23');ask('bk23',{k,c,m,x:ln('ko',t[0],t[1])});closeD();after();return false}
+
+/* ===== 回歸企劃會議 ===== */
+const BG23=[['省著用',-3,-8,'公司比較容易點頭'],['照預算',0,0,'標準規格'],['拍一支大的',7,16,'MV 更有話題，公司會皺眉']];
+cbD=function(){if(gate23('cb',34))mt23()};
+function mt23(){U.ok23=null;const w=w23(),b=CB.map((c,i)=>[i,S[c[1]]+Math.random()*S[c[1]]*.5]).sort((x,y)=>y[1]-x[1]);if(!w.pr||w.pr.t!==S.t)w.pr={t:S.t,c:b[RI(0,Math.min(2,b.length-1))][0],s:songName()};const p=w.pr;U.mt23=U.mt23&&U.mt23.t===S.t?U.mt23:{t:S.t,c:p.c,b:1,s:p.s,x:''};dm23()}
+function dm23(){const w=w23(),p=w.pr,u=U.mt23;dlg(`<h2>回歸企劃會議</h2><p class="sm dm" style="margin-top:4px">公司對你們的信任 ${Math.round(w.tr)}／100，會影響他們願不願意聽。</p><div class="pn" style="margin:12px 0"><b>公司的提案</b><p class="sm" style="margin-top:4px">${CB[p.c][0]}概念，主打歌《${esc(p.s)}》，照預算拍。</p></div>
+<h3>你想要的方向</h3><div class="ch23">${CB.map((c,i)=>`<button class="${u.c===i?'on':''}" data-a="mc23:${i}">${c[0]}<small>${EN[c[1]]} ${is18(c[1])?sk18(c[1]):Math.floor(S[c[1]])}</small></button>`).join('')}</div>
+<label class="fld" style="margin-top:12px"><span>主打歌名</span><input class="in" id="m23s" value="${esc(u.s)}"></label><label class="fld"><span>這次的概念，自己寫</span><textarea class="in gr" rows="2" id="m23x" placeholder="可不填，例如 沒有月亮的週日">${esc(u.x)}</textarea></label>
+<h3>預算</h3><div class="ch23">${BG23.map((c,i)=>`<button class="${u.b===i?'on':''}" data-a="mb23:${i}">${c[0]}<small>${c[3]}</small></button>`).join('')}</div>${fc23(34,'拍 MV 和打歌')}
+<button class="btn pri" data-a="ms23">提出我的企劃</button><button class="btn" data-a="my23">照公司的提案做<small>信任上升</small></button><button class="btn c" data-a="close">改天再開會</button>`)}
+const rd23=()=>{const u=U.mt23;if($('#m23s')){u.s=$('#m23s').value;u.x=$('#m23x').value}};
+function mc23(i){rd23();U.mt23.c=+i;kp23()}
+function mb23(i){rd23();U.mt23.b=+i;kp23()}
+function kp23(){const d=$('#dlg'),y=d.scrollTop,z=d.firstElementChild?d.firstElementChild.scrollTop:0;dm23();d.scrollTop=y;if(d.firstElementChild)d.firstElementChild.scrollTop=z}
+function df23(u,p){return(u.c!==p.c?18:0)+(u.s.trim()!==p.s?6:0)+BG23[u.b][2]}
+function my23(){const p=w23().pr;U.mt23={t:S.t,c:p.c,b:1,s:p.s,x:''};w23().tr=cl(w23().tr+4);cg23(U.mt23,-1)}
+function ms23(){rd23();const u=U.mt23,p=w23().pr;u.s=u.s.trim()||p.s;u.x=u.x.trim();if(guard(u.s+' '+u.x))return;const need=df23(u,p),r=w23().tr+Math.min(24,(S.wins||0)*4)+R(-14,14);closeD();if(need<=6||r>=48+need)return cg23(u,1);ask('mt23',{u:{...u},n:need});after()}
+/* 執行回歸：沿用原本的打歌流程 */
+function cg23(u,k){closeD();const m0=S.log[0];U.sn23=u.s;U.pb23=BG23[u.b][1]+(k===2?-2:0);U.cb19=u.x;try{extra('cb',String(u.c))}finally{U.sn23=null;U.pb23=0}
+  if(S.log[0]!==m0&&k!==-1&&k!==0)S.log[0].txt+=' '+(k===1?'會議上，你的企劃一次就通過了。':k===2?'這是大家各退一步的版本。':'這是你爭取來的版本。');U.mt23=null;w23().pr=null;after()}
+QE.mt23=d=>{const u=d.u,p=w23().pr||{c:u.c,s:u.s},tr=w23().tr;return{t:'公司不太同意',p:`${u.c!==p.c?`「${CB[u.c][0]}風險太高了，我們比較看好${CB[p.c][0]}。」`:''}${u.b===2?'「這個預算可以拍兩支 MV。」':''}${u.s!==p.s?`「《${u.s}》這個歌名，會不會太難記？」`:''} 會議室的人都在看你。`,o:[
+  ['拿出成績說服',`信任 ${Math.round(tr)}，一位 ${S.wins||0} 次，粉絲 ${Math.round(S.fan).toLocaleString()}`,()=>{const ok=tr*.6+(S.wins||0)*6+lg(S.fan)*6+R(-10,14)>=52+d.n*.45;w23().tr=cl(tr+(ok?3:-2));log(ok?'數字說話了':'數字不夠大聲',ok?'你把直拍點閱和一位紀錄放在同一頁。代表看了很久，說：「就照你的。」':'你準備了十二頁，代表在第三頁打斷你，說下次再試。',eff({me:ok?5:-3}));cg23(ok?u:mx23(u,p),ok?3:2)}],
+  ['全團站起來一起說',`看團魂 ${Math.round(S.sp)}`,()=>{const ok=S.sp+R(-15,15)>=48+d.n*.4;spUp(ok?6:3);allAff(3,-3);log(ok?`${S.mb.length+1} 個人同時舉手`:'大家都站起來了',ok?'沒有人事先約好，但所有人都站了起來。代表笑著把提案闔上。':'公司還是搖頭。走出會議室，隊友說至少我們一起站過。',eff({me:4}));cg23(ok?u:mx23(u,p),ok?3:2)}],
+  ['各退一步','保留你的歌名，方向照公司的',()=>{w23().tr=cl(tr+2);log('各退一步','歌名留下來了。你在會議紀錄的角落畫了一顆星星。',eff({me:1}));cg23(mx23(u,p),2)}],
+  ['拍桌，今天就吵清楚','一定照你的做，信任 -14',()=>{w23().tr=cl(tr-14);log('會議室的門關得很大聲','你把每一個理由都說完了，手一直在抖。代表最後說：「成績不好的話，下次就聽我們的。」',eff({me:-5,ac:.6}));cg23(u,3)}]]}};
+const mx23=(u,p)=>({...u,c:p.c,b:Math.min(u.b,1)});
+{const a=wkEnd;wkEnd=function(d){a(d);if(!S.deb)return;const w=w23(),win=d.pop>=84;if(win)tl23(`音樂節目第 ${S.wins} 次一位`,`《${d.song}》，${MS[d.m][0]}`);w.tr=cl(w.tr+(win?9:d.pop>=70?3:-5))}}
+
+/* ===== 巡演階梯 ===== */
+const lk23=i=>{const v=w23().tv;return i===0?'':i===1?(v[0].n?'':'先完成一輪 Livehouse 巡演'):i===2?(v[1].n?v[1].r>=85?'':`劇院平均售票率要 85%，目前 ${Math.round(v[1].r)}%`:'先完成一輪劇院巡演'):(v[2].n?(S.wins||0)>=3?'':`音樂節目一位要 3 次，目前 ${S.wins||0} 次`:'先完成一輪體育館巡演')};
+const sl23=(lv,n)=>Math.min(100,S.fan*.024*(.85+S.ht/320)*(1-Math.max(0,n-3)*.03)/LV23[lv][1]*100);
+const cst23=(lv,rs)=>Math.round(LV23[lv][3]*(rs?.8:1));
+function gig23(){U.ok23=null;const w=w23();if(w.tour)return dlg(`<h2>${esc(w.tour.nm)}</h2>${tp23()}<button class="btn c" data-a="close">關閉</button>`);
+  if(!U.g23)U.g23={lv:[3,2,1,0].find(i=>!lk23(i)),st:['首爾','釜山','大邱'],rs:true,nm:`${S.deb.g} TOUR 〈${/sunday/i.test(S.deb.g)?'SUNDAY ON':'FIRST PAGE'}〉${w.tn?' '+(w.tn+1):''}`,op:'',ed:'',cu:''};dg23()}
+function dg23(){const g=U.g23,n=g.st.length,c=cst23(g.lv,g.rs),songs=[...new Set([...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)])].slice(0,12);dlg(`<h2>規劃巡演</h2><p class="sm dm" style="margin-top:4px">從小場館開始，一階一階往上。</p><div class="ld23">${LV23.map((l,i)=>{const k=lk23(i);return`<button class="${g.lv===i?'on':''}" ${k?'disabled':''} data-a="gl23:${i}"><b>${k?'🔒 ':''}${l[0]}</b><span class="sm">${l[1].toLocaleString()} 席${w23().tv[i].n?`，開過 ${w23().tv[i].n} 輪`:''}</span>${k?`<small>${k}</small>`:`<small>預估售票 ${Math.round(sl23(i,n))}%</small>`}</button>`}).join('')}</div>
+<label class="fld"><span>巡演名稱</span><input class="in" id="g23n" value="${esc(g.nm)}"></label>
+<h3>城市，選 1 到 6 站</h3><div class="ch23">${[...new Set([...CT23,...g.st,...(S.home?[S.home]:[])])].map(x=>`<button class="${g.st.includes(x)?'on':''}" data-a="gc23:${esc(x)}">${g.st.includes(x)?(g.st.indexOf(x)+1)+'. ':''}${esc(x)}${x===S.home?' 🏠':''}</button>`).join('')}</div><div style="display:flex;gap:8px;margin:8px 0 12px"><input class="in" id="g23c" placeholder="其他城市，自己寫"><button class="btn" style="width:80px;margin:0;flex:none" data-a="ga23">加入</button></div>
+<label class="fld"><span>開場曲</span><input class="in" id="g23o" list="gs23" value="${esc(g.op)}" placeholder="${esc(songs[0]||'自己寫歌名')}"></label><label class="fld"><span>最後一首</span><input class="in" id="g23e" list="gs23" value="${esc(g.ed)}" placeholder="${esc(songs[1]||songs[0]||'自己寫歌名')}"></label><datalist id="gs23">${songs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+<button class="btn" data-a="gr23">${g.rs?'✅':'⬜️'} 站與站之間安排休息日<small>間隔 5 天，體力少扣兩成。不安排則間隔 2 天</small></button>${fc23(c,'每唱一場')}
+<button class="btn pri" data-a="gg23" ${n?'':'disabled'}>公布巡演</button>${S.fan>=35000&&!S.once.gig?'<button class="btn" data-a="act:gig|w">🌏 改走快速世界巡演<small>一次結算，含家鄉場</small></button>':''}<button class="btn c" data-a="close">之後再說</button>`)}
+const rg23=()=>{const g=U.g23;if($('#g23n')){g.nm=$('#g23n').value;g.op=$('#g23o').value;g.ed=$('#g23e').value}};
+const kg23=()=>{const d=$('#dlg'),y=d.scrollTop,z=d.firstElementChild?d.firstElementChild.scrollTop:0;dg23();d.scrollTop=y;if(d.firstElementChild)d.firstElementChild.scrollTop=z};
+function gl23(i){rg23();if(!lk23(+i))U.g23.lv=+i;kg23()}
+function gc23(c){rg23();const l=U.g23.st,i=l.indexOf(c);if(i>=0)l.splice(i,1);else if(l.length<6)l.push(c);else toast('一輪最多 6 站');kg23()}
+function ga23(){const c=$('#g23c').value.trim();if(!c)return toast('先寫城市名稱');if(guard(c))return;rg23();const l=U.g23.st;if(!l.includes(c)){if(l.length>=6)return toast('一輪最多 6 站');l.push(c)}kg23()}
+function gr23(){rg23();U.g23.rs=!U.g23.rs;kg23()}
+function gg23(){rg23();const g=U.g23,w=w23(),s=[...S.mel.map(x=>x.n),...S.cat.map(x=>x.n)];if(!g.st.length||S.ap<1)return toast(g.st.length?'今天的行動用完了':'至少選一站');g.nm=g.nm.trim()||`${S.deb.g} TOUR`;g.op=g.op.trim()||s[0]||'出道曲';g.ed=g.ed.trim()||s[1]||s[0]||'出道曲';if(guard(g.nm+' '+g.op+' '+g.ed))return;closeD();S.ap--;SC=0;
+  w.tour={lv:g.lv,st:g.st.slice(),rs:g.rs,nm:g.nm,op:g.op,ed:g.ed,i:0,nx:S.dn+3,sl:[],q:[]};w.tn++;U.g23=null;hot(`${S.deb.g} 투어 티켓팅`,`${S.deb.g} 巡演搶票`);log('巡演公布',`《${w.tour.nm}》，${LV23[g.lv][0]}，${g.st.length} 站：${g.st.join('、')}。${fn12()} 已經在算請假天數了。`,eff({fan:S.fan*.004+200,me:5}));tl23(`公布《${w.tour.nm}》`,`${LV23[g.lv][0]}，${g.st.join('、')}`);after()}
+const tp23=()=>{const t=w23().tour;return`<div class="tp23">${t.st.map((c,i)=>`<span class="${i<t.i?'ok':i===t.i?'on':''}">${i<t.i?'✓ ':''}${esc(c)}</span>`).join('')}</div><p class="sm dm">${LV23[t.lv][0]}，${t.i<t.st.length?`下一站${esc(t.st[t.i])}，${Math.max(0,t.nx-S.dn)===0?'就是今天':`還有 ${t.nx-S.dn} 天`}`:'全部唱完了'}</p>`};
+function box23(){if(!S.deb||S.over)return'';const t=w23().tour;return`${t?`<div class="pn"><b>🎫 ${esc(t.nm)}</b>${tp23()}${S.st<cst23(t.lv,t.rs)+15?`<p class="sm" style="color:var(--no);margin-top:6px">體力 ${Math.floor(S.st)}，唱一場要 ${cst23(t.lv,t.rs)}，今天先休息比較好。</p>`:''}</div>`:''}<button class="btn" data-a="hi23">📖 ${esc(S.deb.g)} 大事記<small>${w23().tl.length} 件事，可以自己加註解</small></button>`}
+/* 每一站 */
+QE.st23=d=>{const t=w23().tour;if(!t)return{t:'巡演結束了',p:'',o:[['好','',()=>{}]]};const c=t.st[t.i],k=cst23(t.lv,t.rs),low=S.st<k+8;
+  if(!d.a)return{t:`${c}，開演前十分鐘`,p:`${LV23[t.lv][1].toLocaleString()} 個座位，賣出 ${Math.round(d.r)}%。${d.r>=99?'加開的視野不良席也滿了。':d.r>=80?'只剩最後面幾排還空著。':'空位用布幕蓋起來，但你數得出來有幾排。'}第一首是《${t.op}》。`,h:low?`<p class="sm" style="color:var(--no);margin-top:8px">體力 ${Math.floor(S.st)}，全力唱完要 ${Math.round(k*1.35)}。</p>`:'',o:[
+    ['全力唱完每一首',`體力 -${Math.round(k*1.35)}，評價最高`,()=>{d.a=1;d.k=Math.round(k*1.35);d.q=S.vo*.3+S.da*.3+S.st*.25+22;ask('st23',d)}],
+    ['和隊友分配體力',`體力 -${k}，團魂上升`,()=>{spUp(3);allAff(2,-2);d.a=1;d.k=k;d.q=S.vo*.25+S.da*.2+S.sp*.35+22;ask('st23',d)}],
+    ['坐在椅子上，唱一場安靜的',`體力 -${Math.round(k*.45)}，看歌唱`,()=>{d.a=1;d.k=Math.round(k*.45);d.q=S.vo*.6+30;d.ch=1;ask('st23',d)}],
+    ['延期三天，先休息','體力 +30，掉一點粉絲',()=>{t.nx=S.dn+3;log(`${c}場延期`,`公告只有兩行。留言最多的一句是：「健康比較重要，票我們會留著。」`,eff({st:30,me:3,fan:-S.fan*.002}))}]]};
+  return{t:`${c}，最後一首《${t.ed}》之前`,p:`${d.ch?'椅子圍成半圓，燈調得很暗。':'耳機裡只剩自己的呼吸聲。'}全場安靜下來，輪到你對${fn12()}說話。`,h:`<textarea class="in gr" rows="3" id="s23t" style="margin-top:10px" placeholder="想說什麼都可以，留白就用眼神">${esc(U.s23t||'')}</textarea>`,o:[['說完，唱最後一首','寫下的話會留在大事記',()=>sg23(d)]]}};
+document.addEventListener('input',e=>{if(e.target.id==='s23t')U.s23t=e.target.value});
+const EX23=['散場後，場館外還有人在合唱副歌。','有人把手燈忘在座位上，燈一直亮著。','你回到後台，發現鞋帶從第三首就鬆了。','隊友在回程的車上睡成一排，頭全部倒向同一邊。','工作人員說，今天的安靜是他聽過最大聲的。','安可結束後，沒有人往出口走。'];
+function sg23(d){const w=w23(),t=w.tour,c=t.st[t.i],v=String(U.s23t||'').trim();if(v&&guard(v))return ask('st23',d);U.s23t='';const q=cl(d.q+(v?5:0)+R(-6,8)),L=LV23[t.lv],sold=Math.round(L[1]*d.r/100);S.rev+=sold*1500;let ex='';
+  if(v){const r=fans21(v,3);own22(v,r,.35);ex=`你說：「${cut19(v,80)}」`}
+  t.sl.push(d.r);t.q.push(q);t.i++;t.nx=S.dn+(t.rs?5:2);S.ht=Math.min(100,S.ht+4);
+  const g=q>=78?'傳說場':q>=60?'好評如潮':q>=45?'溫暖的一場':'有點吃力的一場';log(`《${t.nm}》${c}`,`${g}，${sold.toLocaleString()} 人。${ex}${fresh(EX23,'ex23')}${c===S.home?'這裡是你的家鄉，連散場的廣播聽起來都很熟。':''}`,eff({st:-d.k,me:6,fan:S.fan*.003*L[2]*(q/60)+sold*.25,vo:.5}));tl23(`《${t.nm}》${c}`,`${g}。${ex}`);
+  if(t.i>=t.st.length)ask('fn23',{},1)}
+QE.fn23=()=>{const w=w23(),t=w.tour;if(!t)return{t:'巡演結束了',p:'',o:[['好','',()=>{}]]};const r=t.sl.reduce((a,b)=>a+b,0)/t.sl.length,q=t.q.reduce((a,b)=>a+b,0)/t.q.length;
+  const fin=(ttl,tx,e)=>()=>{const v=w.tv[t.lv],n0=[0,1,2,3].filter(i=>!lk23(i)).length;v.r=Math.max(v.r,r);v.n+=t.st.length>=3?1:0;w.tr=cl(w.tr+(r>=85?6:2));w.tour=null;const up=[0,1,2,3].filter(i=>!lk23(i)).length>n0;log(ttl,tx+(up?` 公司說，下一次可以去${LV23[[3,2,1,0].find(i=>!lk23(i))][0]}了。`:''),eff(e));tl23(`《${t.nm}》全部結束`,`${t.st.length} 站，平均售票 ${Math.round(r)}%。`)};
+  return{t:`《${t.nm}》落幕`,p:`${t.st.length} 站，平均售票 ${Math.round(r)}%，平均評價 ${Math.round(q)}。${t.st.length<3?'（滿 3 站才算完成一階）':''}`,o:[['和全團一起把海報簽滿','團魂大幅上升',()=>{spUp(10);allAff(5,-5);fin('最後一張海報','海報上的名字疊在一起，最後一個角落留給工作人員。',{me:10})()}],['留在空場館多坐十分鐘','心理恢復',fin('空場館','燈一排一排關掉。你坐在舞台邊緣，等到最後一盞。',{me:18,co:1})],[`把最後一站拍成影片送給${fn12()}`,'漲粉',fin('送給沒能來的人','影片的標題是：「給今天沒有搶到票的你」。',{me:6,fan:S.fan*.015+800})]]}};
+function day23(){if(!S.deb||S.over)return;const w=w23(),t=w.tour;if(!t||S.dn<t.nx||S.need.length||S.ev||S.fs&&S.fs.hv)return;ask('st23',{r:cl(sl23(t.lv,t.st.length)*R(.93,1.07)*(t.st[t.i]===S.home?1.15:1),8)})}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -4297,7 +4401,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,ch22,un22,ug22,us22,ur22,sg22,sd22,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,hi23,he23,hs23,hx23,mc23,mb23,ms23,my23,gl23,gc23,ga23,gr23,gg23,ch22,un22,ug22,us22,ur22,sg22,sd22,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
