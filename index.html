@@ -1363,7 +1363,7 @@ function birth(){
   S={v:1,nid:1,t:0,ap:1,p:{name:F.name.trim(),stage:'',by:y,bm,bd,bio:F.bio.trim(),nat:F.nat.trim(),mo:F.mo,w:F.w,tr:[...F.tr]},
    loc:{c:F.ct,cn:F.cn.trim(),l:F.cl,city:F.ct==='X'||F.city==='X'?F.cityx.trim():F.city,area:F.area.trim()},
    par:+F.att,st:80,me:75,ch:20+(F.tr.includes('camera')?12:0),da:3,vo:3,ac:2,co:0,stu:15,fr:10,mo:0,fan:0,lang:{},debt:0,co_:'',strike:0,songs:0,roy:0,kom:0,abroad:false,
-   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);S.sch.gi=gr10();S.sch.sk=sysK();mig12(S);mig18(S);
+   sch:{st:'pre',name:'',g:'',abs:0,last:null},edu:0,gsub:{},kidAg:0,amb:{},pr:{},famBuy:0,good:0,ward:[],fit:{},chat:{},un:{},ord:[],posts:[],dm:[],forum:[],hot:[],log:[],seen:{},ev:null,need:[],selfie:0,chal:0,k5:false,over:false};mig(S);mig3(S);S.fl=undefined;S.hc=S.loc.c;mig4(S);S.kin=F.kin;mig5(S);kinApply(F.kin);bioSet();mig8(S);mig9(S);S.sch.gi=gr10();S.sch.sk=sysK();mig12(S);mig18(S);mig15(S);
   dress();S.fit=fit9()||S.fit;startTurn();trigEv();S.ap=apMax();S.diary='你來到這個世界的第一天。';F=blank();draft(1);U.tab='s';U.open=false;save('auto');render();
 }
 function dress(){const k=age()<13?1:0;S.fit={};for(const it of ITEMS)if(it.p===0&&it.kid===k){gain(it);S.fit[it.c]=it.id}}
@@ -1603,7 +1603,7 @@ function wardH(){
 function topH(){
   const l=S.sch.last,sc=S.sch,q=[...new Set([S.p.mo,...kinLangs(),'ko','en','ja',C().l,...Object.keys(S.lang).filter(k=>S.lang[k]>0)])];
   const sch=sc.st==='in'?sc.name+' '+lab10():sc.st==='pre'?lab10():age()>=19?(S.deb?S.deb.g:S.co_?cp().n+' 練習生':'成年'):sc.st==='out'?'在家自學':sc.st==='wait'?'等待入學':'學齡前';
-  return`<div class="card0"><div class="card1"><div class="idrow"><button class="age num" data-a="more" aria-label="展開狀態">${age()}<small>歲</small></button><button class="who" data-a="more" aria-expanded="${U.open}"><b>${esc(S.p.name)}${S.p.stage?'（'+esc(S.p.stage)+'）':''}</b><span class="num">${dMid()}</span><span>${esc(S.loc.city)}，${esc(sch)}${S.deb&&age()<19?'，'+esc(S.deb.g):''}</span></button><button class="icb" data-a="saves" aria-label="存檔與讀檔">💾</button></div>
+  return`<div class="card0"><div class="card1"><div class="idrow"><button class="age num" data-a="more" aria-label="展開狀態">${age()}<small>歲</small></button><button class="who" data-a="more" aria-expanded="${U.open}"><b>${esc(S.p.name)}${S.p.stage?'（'+esc(S.p.stage)+'）':''}</b><span class="num">${dMid()}</span><span>${S.fs&&S.fs.hv?esc(hn15())+'（回家 '+left15()+' 天）':esc(S.loc.city)}，${esc(sch)}${S.deb&&age()<19?'，'+esc(S.deb.g):''}</span></button><button class="icb" data-a="saves" aria-label="存檔與讀檔">💾</button></div>
   <div class="stats num"><div><small>資金</small>${fmtS(S.mo)}</div><div><small>體力</small>${Math.round(S.st)}<div class="bar"><i style="width:${S.st}%"></i></div></div><div><small>抗壓</small>${Math.round(S.me)}<div class="bar"><i style="width:${S.me}%"></i></div></div><div><small>粉絲</small>${S.fan.toLocaleString()}</div></div>
   <button class="lgs num" data-a="more" aria-label="語言熟練度">${q.slice(0,5).map(k=>`<span>${LG[k]} <b>${k===S.p.mo?'母語':Math.floor(prof(k))}</b></span>`).join('')}</button>
   ${U.open?`<div class="more"><dl class="kv num">${kinRows()}<dt>國籍</dt><dd>${esc(S.p.nat)}</dd><dt>居住地</dt><dd>${esc(C().n)} ${esc(S.loc.city)} ${esc(S.loc.area)}</dd><dt>就讀學校</dt><dd>${esc(sch)} <button class="tr" style="margin:4px 0 0" data-a="sch10">🏫 學校與學制</button></dd><dt>最新成績</dt><dd>${l?esc(l.label):'尚無'}</dd><dt>出勤率</dt><dd>${sc.st==='in'?Math.round(100-sc.abs)+'%':'不適用'}</dd><dt>最高學歷</dt><dd>${EDL[S.edu]}</dd><dt>所屬公司</dt><dd>${esc(S.co_)||(S.kidAg&&age()<13?'童模經紀約':'無')}</dd>${S.deb?`<dt>團體</dt><dd>${esc(S.deb.g)}（${S.deb.kind}）</dd>`:''}${isF()&&S.loc.c==='KR'?`<dt>簽證</dt><dd>${S.vis?esc(S.vis.k)+(S.vis.arc?'，已登錄':'，尚未登錄'):'尚未辦理'}</dd>`:''}${S.alw&&alwNow()?`<dt>每月零用錢</dt><dd>${fmt(alwNow())}</dd>`:''}<dt>結算債務</dt><dd>${fmt(S.debt)}</dd><dt>KOMCA 版權費累計</dt><dd>${fmt(S.roy)}</dd><dt>父母態度</dt><dd>${attd()} ${Math.round(S.par)}</dd></dl>${S.p.bio?`<div style="margin:10px 0 2px;font-weight:700;font-size:13px">角色其他設定</div><p class="sm" style="white-space:pre-wrap">${esc(S.p.bio)}</p>`:''}
@@ -1627,7 +1627,7 @@ function schedH(){
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
-  ${mateH()}${fanBox12()}${S.deb?`<button class="btn" data-a="mel12">📈 音源榜單<small>${S.mel[0]?`《${esc(S.mel[0].n)}》MelOn ${rt12(S.mel[0].h[S.mel[0].h.length-1])}`:'下次發歌後開始計算'}</small></button>`:''}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
+  ${fsBox()}${mateH()}${fanBox12()}${S.deb?`<button class="btn" data-a="mel12">📈 音源榜單<small>${S.mel[0]?`《${esc(S.mel[0].n)}》MelOn ${rt12(S.mel[0].h[S.mel[0].h.length-1])}`:'下次發歌後開始計算'}</small></button>`:''}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
   <div class="sec"><h3>人生紀錄</h3></div>${logH()||'<p class="dm sm">你的故事會寫在這裡。</p>'}`;
 }
 function kakaoH(){
@@ -1657,7 +1657,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);mig15(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -1682,7 +1682,7 @@ function owe(k,v){if(cp().tier==='big')return;S.debt+=v;S.db[k]+=v}
 function repay(v){const p=Math.min(S.debt,v),r=S.debt?1-p/S.debt:0;S.debt=Math.round(S.debt-p);for(const k in S.db)S.db[k]=Math.round(S.db[k]*r);return p}
 const best=()=>{const a=[S.da,S.vo,S.ra].sort((x,y)=>y-x);return a[0]*.6+a[1]*.4};
 function trainee(){
-  const T=cp().tier,q={big:3,mid:4,small:5}[T];owe('les',{big:0,mid:500000,small:600000}[T]);if(S.abroad)owe('dorm',900000);
+  const T=cp().tier,q={big:3,mid:4,small:5}[T];owe('les',{big:0,mid:500000,small:600000}[T]);if(S.abroad&&!(S.fs&&S.fs.w>=0))owe('dorm',900000);
   if(S.loc.c==='KR'&&S.sch.st==='in')S.sch.abs=cl(S.sch.abs+q*R(.4,1.2));
   const s=best()+S.me*.05+R(-7,7),g=20+(Math.min(age(),19)-11)*4+{big:7,mid:0,small:-8}[T];
   if(s>=g){S.strike=0;msg('mg','mg_good');S.fan+=RI(40,200)}else{S.strike++;msg('mg','mg_bad');S.me=cl(S.me-4)}
@@ -2411,7 +2411,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -3288,6 +3288,77 @@ var LV18=[[0,'新手'],[20,'入門'],[40,'熟練'],[60,'優秀'],[75,'專業'],[
 function lvl18(k,p){const v=ef18(k,p);let i=0;LV18.forEach((x,j)=>{if(v>=x[0]-1e-9)i=j});const l=Math.floor(Math.sqrt(p/10)+1e-9),nx=LV18[i+1];return{n:LV18[i][1],l,a:10*l*l,b:10*(l+1)*(l+1),nx:nx?`${nx[1]} ${need18(k,nx[0])}`:''}}
 function mnBox(){const m=mains(),a=!(S.mn&&S.mn.length);return`<div class="sec"><h3>主攻項目</h3><span class="sm dm">${a?'自動，目前最高的兩項':'由你指定'}</span></div><div class="pn"><p class="sm dm">主攻的進步是 1.5 倍，其他才藝是 0.6 倍。最多選兩項，隨時可以換。</p><div class="chips w" style="margin:10px 0 0;padding:0">${T18.map(k=>`<button class="chip ${m.includes(k)?'on':''}" aria-pressed="${m.includes(k)}" data-a="mn18:${k}">${SKN[k]}</button>`).join('')}</div>${a?'':'<button class="btn c" data-a="mn18:auto">改回自動</button>'}</div>`}
 function mn18(k){if(k==='auto')S.mn=[];else{let m=[...mains()];if(m.includes(k)){if(m.length<2)return toast('至少要有一項主攻');m=m.filter(x=>x!==k)}else{m.push(k);if(m.length>2)m.shift()}S.mn=m}after()}
+/* ---------- 第十五部：離家到首爾 ---------- */
+/* S.fs：w 陪住的家人（-1 住宿舍）、mi 想家程度、hv 返家到哪一天、lh 上次返家、nv 下次家人來訪 */
+function mig15(s){if(!s.fs)s.fs={w:-1,mi:s.abroad?25:0,hv:0,lh:-999,li:-999,nv:0,mq:-999,dg:s.deb?s.deb.g:''}}
+const hc15=()=>{for(const k in CT)if(CT[k].ct[S.home])return k;for(const k in CT)if(S.p.nat.includes(CT[k].n))return k;return''};
+const hn15=()=>(S.home||'老家').replace(/市$/,'');
+const nm15=i=>{const q=S.kin[i];return!q?'家人':kd8(i)==='sib'?q.n||q.r:q.r||q.n};
+const ad15=()=>S.kin.map((_,i)=>i).filter(i=>kinUp(S.kin[i])&&kd8(i)!=='sib'),pa15=()=>{const l=ad15().filter(i=>kd8(i)==='par');return l.length?l:ad15()};
+const away15=()=>S.abroad&&S.fs&&!S.fs.hv,left15=()=>S.fs&&S.fs.hv?Math.max(0,S.fs.hv-S.dn):0;
+const T15=(t,x={})=>{const p=pa15(),s=sibs(),o=olds(),A=x.a??(p.length?pick(p):0);return gp12(t.replaceAll('{a}',nm15(A)).replaceAll('{s}',s.length?nm15(pick(s)):nm15(A)).replaceAll('{o}',o.length?nm15(pick(o)):nm15(A)).replaceAll('{c}',hn15()).replaceAll('{b}',S.own?S.own.n:'家裡').replaceAll('{h}',hr15()))};
+/* 首爾晚上十點時，家鄉是幾點 */
+function hr15(){const k=hc15(),z={TW:8,KR:9,JP:9,US:-5,HK:8,CN:8,TH:7,VN:7,SG:8,GB:0,CA:-5,AU:10,FR:1,MY:8,DE:1,ES:1,IT:1,PT:0,BR:-3,MX:-6,ID:7,PH:8,IN:5.5,AE:4,NZ:12}[k]??9,w={洛杉磯:-8,舊金山:-8,溫哥華:-8,芝加哥:-6}[S.home],d=/^(US|GB|CA|FR|DE|ES|IT|PT)$/.test(k)&&mon()>3&&mon()<11?1:0,h=Math.floor((22-9+(w??z)+d+24)%24);return(h<6?'凌晨':h<11?'早上':h<13?'中午':h<18?'下午':'晚上')+' '+(h%12||12)+' 點'}
+const VC15=['首爾晚上十點，{c}{h}。{a}把手機靠在水杯上，畫面有一半是天花板。','{s}搶走手機，帶你逛了一圈家裡，連冰箱都打開給你看。','{a}問你吃了什麼，你說了三樣，其實只有一樣。','畫面卡住了，停在{a}講話講到一半的表情。你截了圖。','{a}一直說「我沒事，你去忙」，但沒有人先按掛斷。','你把今天學的八拍跳給大家看，跳出了鏡頭，只剩聲音。','{o}把臉貼得很近，只看得到額頭。你說看得很清楚。','{s}說你的房間沒有人動，只借走了一件外套。','你們同時開飯。你吃紫菜飯捲，{c}那邊是{h}。','{a}說家裡少一個人之後，洗碗變快了，說完停了一下。','{s}教你最近學校流行的手勢，你學會了，也老了一點。','掛斷以後，你才發現{a}剛剛一直把鏡頭轉成你喜歡的那面牆。','{o}以為那是錄影，跟你揮手說「等一下再看」。','你只打算聊五分鐘，手機最後只剩 3% 的電。','{a}聽你講完整件事，沒有給建議，只說「嗯，我在聽」。','背景有{b}的聲音，你閉上眼睛，像沒有離開過。'];
+const LV15=['{a}煮了鍋巴湯等你回來，問你腳痛不痛，先看了你的鞋底。','你和{a}去超市，為了一罐果醬看了兩排貨架。','{a}在小客廳學韓文，單字卡貼到了電鍋上。','你們擠在一張沙發上看音樂節目，{a}指著螢幕說你比較好。','{a}把你的練習服洗好摺好，最上面放了一顆橘子。'];
+{const a=act0;act0=function(id,arg,free,k){
+  if(id==='home'&&S.abroad&&S.fs){if(S.need.length)return a(id,arg,free,k);
+    if(S.ap<1)return toast('今天的行動用完了');const w=S.fs.w>=0,x=w?S.fs.w:undefined;S.ap--;S.fs.mi=Math.max(0,S.fs.mi-(S.fs.vd===S.dn?.2:w?1:QUIET||AGG?.35:6));S.fs.vd=S.dn;const t=w?T15(fresh(LV15,'lv15'),{a:x}):T15(fresh(VC15,'vc15'));log(w?`和${nm15(x)}在首爾的家`:'和家人視訊',t,eff(w?{par:5,me:6,st:3}:{par:4,me:6}));closeD();return after()}
+  if(id==='fs15')return fsD();return a(id,arg,free,k)}}
+{const a=acts;acts=function(){let o=a();if(!S.fs)return o;
+  if(S.abroad&&S.fs.w>=0)o=o.map(x=>x.id==='home'?{...x,n:'陪'+nm15(S.fs.w)}:x);
+  if(S.fs.hv)o=o.filter(x=>!/^(dance|vocal|dorm|cb|gv|live|sign|gig|ad)$/.test(x.id));return o}}
+
+/* 首爾生活面板 */
+const fee15=n=>S.p.w==='poor'?n*650000:0,can15=()=>S.deb?cd12()===0:(vac()||S.sch.st!=='in'||dow()===6);
+function fsBox(){if(!S.fs||!S.abroad&&!S.fs.hv)return'';const f=S.fs;if(f.hv)return`<button class="btn" data-a="fsD">🏡 回${esc(hn15())}中<small>還有 ${left15()} 天回首爾，可以陪家人、${S.own&&ownOpen()?'去 '+esc(S.own.n)+'、':''}見朋友</small></button>`;
+  return`<button class="btn" data-a="fsD">🧳 首爾生活<small>${f.w>=0?'和'+esc(nm15(f.w))+'住':'自己住公司宿舍'}，想家 ${Math.round(f.mi)}，可以回${esc(hn15())}或請家人來</small></button>`}
+function fsD(){if(S.need.length)return toast('先處理眼前的事');
+  const f=S.fs,h=hn15(),cd=Math.max(0,60-(S.dn-f.lh)),ci=Math.max(0,45-(S.dn-f.li)),ok=can15();
+  if(f.hv)return dlg(`<h2>回${esc(h)}中</h2><p style="margin-top:8px">還有 ${left15()} 天。這段時間「陪手足玩」「幫忙做家事」「桌遊」${S.own&&ownOpen()?`「到 ${esc(S.own.n)} 幫忙」`:''}都可以做，首爾的課先暫停。</p><button class="btn" data-a="bk15">提早回首爾</button><button class="btn c" data-a="close">關閉</button>`);
+  const why=cd?`再 ${cd} 天才能請下一次假`:!ok?(S.deb?`活動期還有 ${cd12()} 天`:'學校放假或星期六才能出發'):'';
+  dlg(`<h2>首爾生活</h2><div class="s1 num" style="display:flex;justify-content:space-between;margin-top:12px"><span>想家程度</span><b>${Math.round(f.mi)}</b></div><div class="bar" style="height:7px"><i style="width:${f.mi}%"></i></div><p class="sm dm" style="margin-top:6px">${f.mi>=60?'每天會多扣一點心理。視訊、回家或家人來訪都會好一些。':'視訊、回家或家人來訪都會降低。'}</p>
+  <h3 style="margin-top:16px">回${esc(h)}</h3>${why?`<p class="sm dm" style="margin-top:4px">${why}。</p>`:''}${(S.deb?[3,5]:[4,7,14]).map(n=>`<button class="btn" ${why||S.mo<fee15(1)?'disabled':''} data-a="hv15:${n}">請假 ${n} 天<small>${fee15(1)?'機票自費 '+fmt(fee15(1)):'機票由家人付'}</small></button>`).join('')}
+  <h3 style="margin-top:16px">家人</h3><button class="btn" ${ci?'disabled':''} data-a="iv15">邀請家人來首爾<small>${ci?`他們剛來過，${ci} 天後再約`:'讓他們看看你住的地方'}</small></button>
+  <h3 style="margin-top:16px">住處</h3><p class="sm dm" style="margin-top:4px">目前${f.w>=0?'和'+esc(nm15(f.w))+'一起住':'自己住公司宿舍'}。</p>${f.w>=0?'<button class="btn" data-a="wd15:-1">搬進公司宿舍</button>':''}${pa15().filter(i=>i!==f.w).slice(0,6).map(i=>`<button class="btn" data-a="wd15:${i}">請${esc(nm15(i))}來首爾陪你住</button>`).join('')}
+  ${!S.co_&&!S.deb?`<button class="btn" data-a="rh15">搬回${esc(h)}<small>結束首爾生活</small></button>`:''}<button class="btn c" data-a="close">關閉</button>`);
+}
+function hv15(n){n=+n;const c=fee15(1);if(S.mo<c)return toast('機票錢不夠');S.fs.hv=S.dn+n;S.fs.lh=S.dn+n;S.abroad=false;S.fs.mi=Math.max(0,S.fs.mi-35);closeD();
+  log('回'+hn15()+'了',T15(pick(['入境大廳的門一開，{s}衝得比行李車還快。','{a}說只是剛好路過機場，手上卻拿著你的名字牌。','你的房間換了床單，桌上放著你最喜歡的零食，一包都沒少。','{a}接過行李，說好輕。你說都是洗好的衣服，其實沒洗。'])),eff({par:8,me:15,st:10,...(c?{mo:-c}:{})}));after()}
+function bk15(){closeD();const f=S.fs;f.hv=0;f.lh=S.dn;S.abroad=true;f.mi=Math.max(0,f.mi-15);log('回到首爾',T15(pick(['安檢門前，{a}說「到了傳訊息」，說了三次。','{s}在你的背包裡塞了一張畫，你到宿舍才發現。','行李多了七公斤，全部是吃的。隊伍後面的人聞到了。','飛機起飛後你才發現，口袋裡是{a}的手套。'])),eff({me:-3,par:2}));after()}
+function wd15(i){i=+i;S.fs.w=i;closeD();if(i<0)log('搬進宿舍','上舖，靠窗。你把家裡的照片貼在天花板，躺下來剛好看得到。',eff({me:-2}));else log('在首爾的家',T15('{a}提著兩個大行李箱到了。小套房的第一頓飯，坐在紙箱上吃。',{a:i}),eff({me:10,par:4}));after()}
+function rh15(){const k=hc15();if(!k)return toast('找不到老家的位置');S.loc={c:k,cn:'',l:'',city:S.home,area:S.fs.ar||''};S.abroad=false;S.fs.hv=0;S.fs.mi=0;S.vis=null;closeD();if(S.sch.st==='in')S.need.push('transfer');log('搬回'+hn15(),'同一個行李箱，回程比較重。家裡的燈是亮的。',eff({me:12,par:6}));after()}
+function grp15(){const p=pa15(),s=sibs(),a=p.length?pick(p):0,l=[a,...s.slice(0,2)].filter((x,i,A)=>A.indexOf(x)===i);return l}
+function iv15(){closeD();S.fs.li=S.dn;ask('fv15',{l:grp15(),v:RI(0,2)});after()}
+const ls15=l=>l.map(nm15).join('、');
+QE.fv15=d=>({t:'家人飛來首爾',p:gp12([`入境大廳，${ls15(d.l)}推著行李出來。行李箱裡一半是你愛吃的東西。`,`${ls15(d.l)}站在練習室樓下，拍了招牌，也拍了便利商店。`,`${ls15(d.l)}說只是來看看你瘦了沒，一待就是三天。`][d.v]),o:[
+  ['帶他們去吃飯、逛街','心理和家人支持上升',()=>fvGo(d,'你用韓文點完整桌菜，'+nm15(d.l[0])+'一直看著你，忘了拍照。',{par:9,me:14,st:-3})],
+  ['邀他們看練習','看舞蹈和歌唱實力',()=>{const ok=best()>=35;fvGo(d,ok?'最後一個動作停下來，沒有人說話。然後'+nm15(d.l[0])+'第一個鼓掌，手勢很大。':'你忘了一段，重新來了三次。'+nm15(d.l[0])+'說，每一次都很好看。',ok?{par:13,me:9}:{par:6,me:5})}],
+  ['在住的地方一起煮飯','想家大幅下降',()=>fvGo(d,'小小的廚房站了四個人。冰箱被塞滿，每一盒都貼了日期。',{par:7,me:12,st:6},45)]]});
+function fvGo(d,t,e,m=32){S.fs.mi=Math.max(0,S.fs.mi-m);S.fs.li=S.dn;S.fs.nv=S.dn+RI(90,170);log('家人來首爾',gp12(t),eff(e))}
+QE.mi15=d=>({t:'今晚特別想家',p:T15(['隔壁床的人在講電話，講的是家鄉話。你把棉被拉到頭上。','便利商店放了一首{c}的老歌，你在飲料櫃前面站了很久。','宿舍的燈關了，你打開相簿，滑到搬家前一天。'][d.v]),o:[
+  ['打電話回家','想家下降，家人支持上升',()=>{S.fs.mi=Math.max(0,S.fs.mi-28);log('深夜的電話',T15('響了一聲就接了。{a}說剛好醒著，那邊才{h}。'),eff({me:8,par:4}));push('mom',W11('miss',{}))}],
+  ['去練習室跳到累','舞蹈上升，體力下降',()=>{S.fs.mi=Math.max(0,S.fs.mi-10);log('凌晨的練習室','鏡子裡只有你。跳到第十遍，呼吸聲蓋過了其他聲音。',eff({da:2,st:-8,me:2}))}],
+  ['跟室友說','人緣和團魂上升',()=>{S.fs.mi=Math.max(0,S.fs.mi-20);if(S.mb.length){spUp(4);allAff(3,-3)}log('原來大家都一樣','你說完之後，上舖也傳來吸鼻子的聲音。四個人坐在地上吃完了一整袋橘子。',eff({me:7,fr:5}))}]]});
+QE.db15=d=>({t:'出道舞台的觀眾席',p:gp12(`導播說倒數十秒。你往台下看了一眼，第三排有${ls15(d.l)}，${nm15(d.l[0])}把手燈拿反了。`),o:[['對著那個方向敬禮','家人支持大幅上升',()=>log('台下的家人','那個鏡頭只有兩秒，家裡的人截了四十張圖。',eff({par:15,me:14,fan:S.fan*.01+200}))],['忍住，專心跳完','舞台表現上升',()=>log('台下的家人','謝幕後你在後台跑起來，妝全花了。',eff({par:10,me:16,ex:3,da:2}))]]});
+QE.st15=()=>({t:'到首爾之後，要怎麼住？',p:'行李已經寄出去了，最後一件要決定的事是，誰跟你一起去。',o:[['自己住公司宿舍','和練習生一起生活，比較容易想家',()=>{S.fs.w=-1}],...pa15().slice(0,3).map(i=>[`${nm15(i)}陪你住首爾`,'不太會想家，不用付宿舍費',()=>{S.fs.w=i}])]});
+{const a=toSeoul;toSeoul=function(x){if(!S.fs)mig15(S);const l={...S.loc};a(x);S.fs.ar=l.area;S.fs.hv=0;S.fs.mi=20;S.fs.w=-1;S.fs.nv=S.dn+RI(60,110);if(l.c!=='KR'||l.city!=='首爾')ask('st15',{},1)}}
+function day15(){
+  if(!S.fs)mig15(S);const f=S.fs;if(S.over)return;
+  if(f.hv&&S.dn>=f.hv){f.hv=0;S.abroad=true;f.mi=Math.max(0,f.mi-15);f.lh=S.dn;ask('bk15q',{v:RI(0,2)},1);return}
+  if(!S.abroad)return;f.mi=cl(f.mi+(f.w>=0?.08:age()<16?1:age()<20?.75:.55));if(f.mi>=60)S.me=cl(S.me-.12);
+  if(S.deb&&f.dg!==S.deb.g){f.dg=S.deb.g;if(S.t-S.deb.t0<=1&&S.par>=30&&S.kin.length)ask('db15',{l:grp15()},1);return}
+  if(!f.nv)f.nv=S.dn+RI(40,90);if(S.dn>=f.nv&&S.par>=30&&!S.need.length&&S.kin.length){ask('fv15',{l:grp15(),v:RI(0,2)},1);f.nv=S.dn+RI(90,170);return}
+  if(f.w<0&&f.mi>=50&&S.dn-f.mq>45&&!S.need.length){f.mq=S.dn;ask('mi15',{v:RI(0,2)},1);return}
+  if(Math.random()<(QUIET||AGG?.012:.04))push('mom',W11('miss',{}))
+}
+QE.bk15q=d=>({t:'該回首爾了',p:T15(['早班機，全家都起床了，沒有人承認自己沒睡。','{a}又檢查了一次護照，今天第五次。','{s}抱著你的行李箱不放，說裡面有自己的東西。'][d.v]),o:[['抱一下再走','家人支持上升',()=>log('回到首爾',T15('安檢門前，{a}說「到了傳訊息」，說了三次。'),eff({par:5,me:2}))],['笑著說下次見','心理比較穩定',()=>log('回到首爾','你一路都在笑，到了飛機上才把口罩拉高。',eff({me:5,par:2}))]]});
+L11.miss=[['你那邊幾點了\n我每次都算錯\n反正早點睡','거기 몇 시야\n맨날 계산 틀려\n아무튼 일찍 자','what time is it over there\nI get it wrong every time\nanyway go to bed','そっち何時？\n毎回計算間違える\nとにかく早く寝て','il est quelle heure chez toi\nje me trompe à chaque fois\nbref couche-toi tôt','che ore sono lì\nsbaglio sempre il conto\ncomunque vai a letto presto'],
+['今天煮太多了\n還是照你在的時候的份量煮','오늘 밥을 너무 많이 했어\n너 있을 때처럼 해 버렸네','made too much food again\nstill cooking like you’re here','今日作りすぎた\nまだあなたがいる時の量で作っちゃう','j’ai encore fait trop à manger\nje cuisine comme si t’étais là','ho cucinato troppo anche oggi\nfaccio ancora le dosi di quando c’eri'],
+['寄了一箱東西過去\n不要全部分給別人\n…好啦分一點','택배 하나 보냈어\n다 나눠 주지 말고\n…조금은 줘도 돼','sent you a box\ndon’t give it all away\n…ok you can share a bit','荷物送ったよ\n全部配らないでね\n…まあ少しならいいよ','je t’ai envoyé un colis\ndonne pas tout aux autres\n…bon un peu ça va','ti ho mandato un pacco\nnon regalare tutto agli altri\n…vabbè un po’ sì'],
+['看首爾天氣說會下雨\n傘在行李箱左邊的袋子','서울에 비 온대\n우산 캐리어 왼쪽 주머니에 있어','says it’s going to rain in Seoul\numbrella’s in the left pocket of your suitcase','ソウル雨だって\n傘はスーツケースの左ポケットだよ','ils annoncent de la pluie à Séoul\nle parapluie est dans la poche gauche de la valise','dice che a Seoul piove\nl’ombrello è nella tasca sinistra della valigia'],
+['沒事 就是想傳一下\n不用回','별일 없어 그냥 보내 봤어\n답 안 해도 돼','nothing’s wrong, just felt like texting\nno need to reply','何でもないよ、送りたかっただけ\n返さなくていいよ','rien de spécial, j’avais juste envie d’écrire\npas besoin de répondre','niente, avevo solo voglia di scriverti\nnon serve rispondere'],
+['你的房間我有開窗通風\n什麼都沒動\n真的','네 방 창문 열어서 환기했어\n아무것도 안 건드렸어\n진짜야','aired out your room today\ndidn’t touch anything\npromise','部屋の窓開けて換気しといた\n何も触ってないよ\n本当に','j’ai aéré ta chambre\nj’ai rien touché\npromis','ho arieggiato la tua stanza\nnon ho toccato niente\ngiuro']];
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -3296,7 +3367,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
