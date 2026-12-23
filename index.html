@@ -1550,7 +1550,7 @@ function free(){
 }
 
 /* ---------- 社群 ---------- */
-const fan=k=>{if(k==='warm')return compose('fan',Math.random()<.86?pick(W9):pick(LFULL));const f=fresh(FAN[k],'f'+k);return ln(...f)};
+let fan=k=>{if(k==='warm')return compose('fan',Math.random()<.86?pick(W9):pick(LFULL));const f=fresh(FAN[k],'f'+k);return ln(...f)};
 function selfie(){
   if(S.selfie>=1)return toast('這個月已經發過穿搭了');S.selfie++;const o=ootd(),g=Math.round((o.score*(1+S.ch/45)*(age()<7?.4:1)+S.fan*.012)*(o.style==='y'?1.25:1));
   const fx=eff({fan:g,ch:.5});S.posts.unshift({t:S.t,d:S.d,k:'fit',fit:{...S.fit},o,like:Math.round(g*R(4,7)+S.fan*.2),fx,cm:[fan(o.score>=58?'style':'meh'),fan(o.score>=58?'style':'warm'),fan('warm')]});S.posts.length=Math.min(S.posts.length,20);
@@ -1627,7 +1627,7 @@ function schedH(){
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
-  ${fsBox()}${sgBox()}${mateH()}${fanBox12()}${S.deb?`<button class="btn" data-a="mel12">📈 音源榜單<small>${S.mel[0]?`《${esc(S.mel[0].n)}》MelOn ${rt12(S.mel[0].h[S.mel[0].h.length-1])}`:'下次發歌後開始計算'}</small></button>`:''}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
+  ${fsBox()}${sgBox()}${mateH()}${S.deb?box19():''}${fanBox12()}${S.deb?`<button class="btn" data-a="mel12">📈 音源榜單<small>${S.mel[0]?`《${esc(S.mel[0].n)}》MelOn ${rt12(S.mel[0].h[S.mel[0].h.length-1])}`:'下次發歌後開始計算'}</small></button>`:''}${setlH()}${catH()}${S.sch.last&&age()<19?`<div class="sec"><h3>最新成績單</h3><span class="sm dm">${esc(S.sch.last.label)}</span></div><div class="pn num"><table style="margin:0">${S.sch.last.lines.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`:''}
   <div class="sec"><h3>人生紀錄</h3></div>${logH()||'<p class="dm sm">你的故事會寫在這裡。</p>'}`;
 }
 function kakaoH(){
@@ -1657,7 +1657,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);mig15(S);mig16b(S);mig17(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);mig15(S);mig16b(S);mig17(S);mig18b(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -1897,7 +1897,7 @@ const isHome=()=>!(S.abroad||S.deb||age()>=19);
 function push(w,x){if(w==='mom'||w==='dad')w='k'+(x.k!=null?x.k:S.lk);(S.chat[w]=S.chat[w]||[]).push({t:S.t,d:S.d,x});S.chat[w]=S.chat[w].slice(-40);S.un[w]=Math.min(20,(S.un[w]||0)+1);S.ord=[w,...S.ord.filter(q=>q!==w)]}
 function famTalk(){push(Math.random()<.65?'mom':'dad',compose('fam',famL(),isHome()?{home:1,b:HB,k:'h'}:{}))}
 function mgrOld(){let r;for(let n=0;n<20;n++){const a=fresh(MG.t,'mt'),b=pick(MG.p),c=fresh(S.deb?MG.k:MG.tk,S.deb?'mk':'mtk'),d=fresh(MG.c,'mc');r=[`내일 ${a[0]}까지 ${b[0]} 와. ${c[0]} ${d[0]}`,`明天${a[1]}前${b[1]}集合。${c[1]}${d[1]}`];const h=hsh(r[0]);if(!S.said.includes(h)){S.said.push(h);break}}return ln('ko',...r)}
-const coOf=w=>{if(/^k\d$/.test(w)){const q=S.kin[+w[1]];return q?[kinName(+w[1])+(q.n?'（'+q.r+'）':''),kinIcon(q.r)]:['家人','🧑']}if(/^m\d$/.test(w)){const m=S.mb[+w[1]];return m?[m.n,PER[m.p][1]]:['前隊友','🩰']}return CO[w]||[w,'💬']};
+const coOf=w=>{if(/^k\d$/.test(w)){const q=S.kin[+w[1]];return q?[kinName(+w[1])+(q.n?'（'+q.r+'）':''),kinIcon(q.r)]:['家人','🧑']}if(/^m\d$/.test(w)){const m=S.mb[+w[1]];return m?[m.n,one19(m.em)||PER[m.p][1]]:['前隊友','🩰']}return CO[w]||[w,'💬']};
 Object.assign(CO,{cross:['跨團合作（經紀人轉達）','🤝'],komca:['KOMCA 結算通知','🎼']});
 function hot(ko,zh){S.hot=S.hot.filter(h=>h.o!==ko);S.hot.unshift(ln('ko',ko,zh));S.hot.length=Math.min(S.hot.length,8)}
 function cmts(tone){
@@ -1949,9 +1949,9 @@ const near=m=>m.j>62?'最近很少跟你說話':m.af>=80?'什麼都會跟你說'
 function mateTalk(){const n=Math.min(S.mb.length,RI(1,2)),ix=S.mb.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,n);for(const i of ix){const m=S.mb[i],cold=m.j>58;push('m'+i,compose('mate',m.l,cold?{b:G.mate.j,k:'j',cold:1}:{}))}}
 function mateH(){
   if(!S.deb||!S.mb.length)return'';
-  return`<div class="sec"><h3>${esc(S.deb.g)} 隊友</h3><span class="sm dm">團魂 ${S.sp>=75?'很強':S.sp>=55?'穩定':S.sp>=38?'普通':'鬆動'}</span></div><div class="pn"><div class="bar" style="height:6px;margin:0 0 6px"><i style="width:${S.sp}%"></i></div>${S.mb.map((m,i)=>`<button class="row" data-a="mate:${i}"><span class="av">${PER[m.p][1]}</span><div><b>${esc(m.n)}</b> <span class="sm dm">${NAT[m.l]}，${PER[m.p][0]}</span><p>${near(m)}</p></div></button>`).join('')}</div>`;
+  return`<div class="sec"><h3>${esc(S.deb.g)} 隊友</h3><span class="sm dm">團魂 ${S.sp>=75?'很強':S.sp>=55?'穩定':S.sp>=38?'普通':'鬆動'}</span></div><div class="pn"><div class="bar" style="height:6px;margin:0 0 6px"><i style="width:${S.sp}%"></i></div>${S.mb.map((m,i)=>`<button class="row" data-a="mate:${i}">${av19(m,PER[m.p][1])}<div><b>${esc(m.n)}</b> <span class="sm dm">${esc(nat18(m))}${m.by?`，${old18(m)} 歲`:''}</span><p>${m.po?esc(m.po)+'，':''}${near(m)}</p></div></button>`).join('')}<button class="btn c" data-a="all18">📇 成員名單與代表設定</button></div>`;
 }
-function mateD(i){const m=S.mb[i];if(!m)return;const dis=S.ap<1||S.need.length?'disabled':'';dlg(`<h2>和 ${esc(m.n)} 相處</h2><p class="dm sm">${NAT[m.l]}，${PER[m.p][0]}。${near(m)}。消耗 1 次行動。</p>${[['night','深夜陪練','舞蹈、團魂，體力 -12'],['eat','一起吃宵夜聊天','關係變好，花一點錢'],['gift','準備生日驚喜','關係大幅變好，花費較高'],['song','一起寫一段歌','創作、關係']].map(x=>`<button class="btn" ${dis} data-a="mact:${i}|${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}<button class="btn c" data-a="close">返回</button>`)}
+function mateD(i){const m=S.mb[i];if(!m)return;const dis=S.ap<1||S.need.length?'disabled':'';dlg(`<h2>和 ${esc(m.n)} 相處</h2><p class="dm sm">${m.rn&&m.rn!==m.n?'本名 '+esc(m.rn)+'。':''}${line18(m)}。${m.po?esc(m.po)+'。':''}${PER[m.p][0]}，${near(m)}。消耗 1 次行動。</p>${[['night','深夜陪練','舞蹈、團魂，體力 -12'],['eat','一起吃宵夜聊天','關係變好，花一點錢'],['gift','準備生日驚喜','關係大幅變好，花費較高'],['song','一起寫一段歌','創作、關係']].map(x=>`<button class="btn" ${dis} data-a="mact:${i}|${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}<button class="btn c" data-a="ed18:${i}">✏️ 編輯資料</button><button class="btn c" data-a="close">返回</button>`)}
 function mact(a){const o=SC,k=(S.ma=(S.ma||0)+1);SC=1;GF=grow()*2;MA=S.om.ma=(S.om.ma||0)+1;MA=MA<=2?1:MA<=5?.3:.08;try{return mact0(a)}finally{SC=o;MA=1}}
 let MA=1;
 function mact0(a){
@@ -2412,7 +2412,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+(100-S.st)*.05+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -3547,6 +3547,134 @@ const X17={dance:['舞蹈加練','公司練習室，免費',['空的練習室要
 const RS17=[[24,'拚命練'],[45,'平衡'],[65,'保養優先']];
 function rs17(){return S.rs||45}
 const rsBox=()=>`<h3 style="margin-top:16px">體力低於多少就先休息</h3><div class="chips w" style="margin:8px 0 0;padding:0">${RS17.map(([n,t])=>`<button class="chip ${rs17()===n?'on':''}" data-a="rs18:${n}">${n}，${t}</button>`).join('')}</div><p class="dm sm" style="margin-top:6px">體力 35 以下，練習和上課的效果會變差。</p>`;
+/* ---------- 第十八部：隊友資料（本名、藝名、生日、國籍、語言、擔當） ---------- */
+/* S.mb 每人新增：rn 本名、nat 國籍、by/bm/bd 生日、po 擔當；n 是藝名，全部可由玩家改 */
+const NT18={ko:['韓國'],ja:['日本'],zh:['台灣','台灣','中國'],th:['泰國'],en:['美國','加拿大','澳洲'],vi:['越南'],yue:['香港']};
+const RN18={ /* 每個語言：[本名, 藝名]，藝名和本名有的一樣、有的不一樣 */
+ ko:[['윤서우','서우'],['한지안','지안'],['문해온','해온'],['류유하','유하'],['남이든','이든'],['백다온','다온'],['노아린','ARIN'],['표시아','SIA'],['채루하','루하'],['도하윤','하윤'],['민가온','GAON'],['서이솔','이솔'],['육나래','NARAE'],['진세빈','세빈'],['온유담','유담'],['설다인','DAIN'],['함초아','초아'],['공리안','RIAN']],
+ ja:[['森川 ひかる','HIKARU'],['藤代 凪','NAGI'],['水野 そら','SORA'],['小日向 葵','AOI'],['白石 ゆう','YUU'],['長谷 りお','RIO'],['瀬名 こはる','KOHARU']],
+ zh:[['林言溪','言溪'],['周予希','YUXI'],['沈若安','若安'],['許思齊','SEVY'],['江語晨','語晨'],['簡沐恩','MUEN']],
+ th:[['ณิชา ศรีวงศ์','NICHA'],['นที แสงทอง','NAT'],['ฟ้าใส วัฒนกุล','FAH'],['ปลายฟ้า จันทร์ดี','PLAI'],['ไอริณ ชัยมงคล','IRIN']],
+ en:[['Riley Park','RILEY'],['Quinn Harper','QUINN'],['Jamie Lin','JAMIE'],['Noa Bennett','NOA'],['Skylar Cho','SKY']],
+ vi:[['Nguyễn Khánh An','KHANH'],['Trần Minh Anh','MINA'],['Lê Bảo Ngọc','NGOC']],
+ yue:[['梁樂晞','樂晞'],['陳梓朗','ZIA'],['何詩澄','CLEO']]};
+const PO18=['隊長','主唱','領唱','副唱','主舞','領舞','主 Rapper','副 Rapper','門面','中心'];
+const nat18=m=>m.nat||NAT[m.l]||LG[m.l]||'',old18=m=>m.by?year()-m.by-((mon()*100+dOf().getUTCDate())<(m.bm*100+m.bd)?1:0):null;
+const dm18=(m,d)=>new Date(Date.UTC(2000,m,0)).getUTCDate();
+function lang18(n){ /* n 位隊友的語言：韓國約一半，外國成員每國最多一位 */
+  const k=Math.max(1,Math.ceil(n/2)),o=['ja','zh','th','en','vi','yue'],w={ja:5,zh:4,th:4,en:4,vi:1.5,yue:1.5},L=Array(k).fill('ko');
+  const b=o.map(l=>[l,Math.random()**(1/w[l])]).sort((a,c)=>c[1]-a[1]).map(x=>x[0]);let i=0;while(L.length<n)L.push(b[i]||'ko'),i++;
+  return L}
+function name18(l,used){const p=RN18[l]||RN18.en,f=p.filter(x=>!used.has(x[1]));return pick(f.length?f:p)}
+function bday18(m){const lo=S.p.by-4,hi=Math.min(S.p.by+1,year()-15);m.by=RI(Math.min(lo,hi),Math.max(lo,hi));m.bm=RI(1,12);m.bd=RI(1,dm18(m.bm))}
+function role18(){const P=['主唱','主舞','主 Rapper','領唱','領舞','門面','副唱','中心','副 Rapper'].sort(()=>Math.random()-.5);S.mb.forEach((m,i)=>{m.po=P[i%P.length]});
+  const o=[...S.mb].sort((a,b)=>a.by*1e4+a.bm*100+a.bd-(b.by*1e4+b.bm*100+b.bd))[0];if(o&&o.by*1e4+o.bm*100+o.bd<S.p.by*1e4+S.p.bm*100+S.p.bd)o.po='隊長，'+o.po}
+function fill18(m){if(!m.rn){const h=(RN18[m.l]||[]).find(x=>x[1]===m.n||x[0].endsWith(m.n));m.rn=h?h[0]:m.n}if(!m.nat)m.nat=NAT[m.l]||'';if(!m.by)bday18(m)}
+function deal18(){ /* 重新分配國籍與姓名，感情與個性保留 */
+  const L=lang18(S.mb.length),u=new Set([nm()]);S.mb.forEach((m,i)=>{const l=L[i],q=name18(l,u);u.add(q[1]);m.l=l;m.rn=q[0];m.n=q[1];m.nat=pick(NT18[l]);bday18(m);delete S.chat['m'+i];delete S.un['m'+i]});S.ord=S.ord.filter(w=>!/^m\d$/.test(w));role18()}
+{const a=genMates;genMates=function(){a();deal18();S.mb18=S.deb?S.deb.g:'';if(S.deb)ask('mb18',{},1)}}
+function mig18b(s){if(!s.deb||!s.mb||!s.mb.length||s.mb.every(m=>m.by))return;const o=S;S=s;try{s.mb.forEach(fill18);if(!s.mb.some(m=>m.po))role18();if(!s.qq.some(q=>q.k==='mb18')){s.qq.push({k:'mb18',d:{o:1}});s.need.push('q')}}finally{S=o}}
+const yng18=()=>{const v=m=>m.by*1e4+m.bm*100+ +m.bd,a=[...S.mb].sort((x,y)=>v(y)-v(x))[0];return a&&v(a)>S.p.by*1e4+S.p.bm*100+ +S.p.bd?a:null};
+const line18=m=>`${esc(nat18(m))}${m.by?`，${m.by}/${m.bm}/${m.bd} 生，${old18(m)} 歲`:''}`;
+var list18=()=>S.mb.map((m,i)=>`<button class="row" data-a="ed18:${i}"><span class="av">${PER[m.p][1]}</span><div><b>${esc(m.n)}</b> <span class="sm dm">${m.rn&&m.rn!==m.n?'本名 '+esc(m.rn):'本名同藝名'}</span><p style="white-space:normal">${line18(m)}</p><p style="white-space:normal">${esc(m.po||'')}${yng18()===m?'，忙內':''}</p></div><span class="sm" style="color:var(--ac);flex:none;width:auto">編輯</span></button>`).join('');
+QE.mb18=d=>({t:`${S.deb?S.deb.g:''} 成員名單`,p:d.o?'每位隊友都有本名、生日、國籍和擔當了。點一位就能改成你想要的設定。':'這是和你一起出道的人。點一位就能改藝名、本名、生日、國籍和擔當。',h:`<div style="margin-top:8px">${list18()}</div><button class="btn c" data-a="rd18">🔄 重新分配國籍和名字<small>韓國約一半，其他國家每國最多一位</small></button>`,o:[['就是這份名單','之後在隊友列表也能再改',()=>log('成員名單確定',`${S.mb.map(m=>m.n).join('、')}，還有你。`,[])]]});
+function rd18(){deal18();const o=$('#dlg.on');after();if(o)all18();toast('重新分配好了')}
+var all18=function(){dlg(`<h2>${esc(S.deb.g)} 成員名單</h2><div style="margin-top:8px">${list18()}</div><button class="btn c" data-a="rd18">🔄 重新分配國籍和名字<small>和隊友的感情會保留，聊天紀錄會清空</small></button><button class="btn c" data-a="stage">✏️ 改我自己的藝名<small>目前 ${esc(nm())}</small></button><button class="btn c" data-a="close">關閉</button>`)}
+function ed18(i){i=+i;const m=S.mb[i];if(!m)return;const f=(t,h)=>`<label class="fld"><span>${t}</span>${h}</label>`,I=(id,v,p='')=>`<input class="in" id="${id}" value="${esc(v||'')}" placeholder="${p}">`;
+  dlg(`<h2 style="margin-bottom:12px">編輯隊友</h2>${f('藝名',I('e18n',m.n,'顯示在遊戲裡的名字'))}${f('本名',I('e18r',m.rn,'可以和藝名一樣'))}
+  <div class="fld"><span>生日</span><div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px">${[['y',m.by,'西元年'],['m',m.bm,'月'],['d',m.bd,'日']].map(x=>`<input class="in" id="e18${x[0]}" inputmode="numeric" value="${x[1]||''}" placeholder="${x[2]}" aria-label="${x[2]}">`).join('')}</div></div>
+  ${f('國籍',I('e18t',nat18(m),'自由填寫，雙重國籍也可以'))}${f('傳訊息時說的語言',`<select class="in" id="e18l">${Object.keys(LG).map(l=>opt(l,LG[l],m.l)).join('')}</select>`)}
+  ${f('擔當',I('e18o',m.po,'例如主唱、領舞'))}<div class="chips w" style="margin:-6px 0 14px;padding:0">${PO18.map(p=>`<button class="chip" data-a="po18:${p}">${p}</button>`).join('')}</div>
+  ${f('個性',`<select class="in" id="e18p">${PER.map((p,j)=>opt(String(j),p[1]+' '+p[0],String(m.p))).join('')}</select>`)}
+  <button class="btn pri" data-a="sv18:${i}">儲存</button><button class="btn c" data-a="close">取消</button>`)}
+function po18(p){const e=$('#e18o'),l=e.value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean);e.value=(l.includes(p)?l.filter(x=>x!==p):[...l,p]).join('，')}
+function sv18(i){const m=S.mb[+i],v=k=>$('#e18'+k).value.trim(),n=v('n'),r=v('r')||n,y=+v('y'),mo=+v('m'),d=+v('d');
+  if(!n)return toast('請填寫藝名');if([n,r,v('t'),v('o')].some(guard))return;if(!(y>=1950&&y<=year()-10))return toast('請確認出生年');if(!(mo>=1&&mo<=12&&d>=1&&d<=new Date(Date.UTC(y,mo,0)).getUTCDate()))return toast('請確認生日');
+  Object.assign(m,{n,rn:r,by:y,bm:mo,bd:d,nat:v('t'),l:v('l'),po:v('o'),p:+v('p')});closeD();after();toast(n+' 的資料更新了')}
+/* 隊友生日 */
+const BD18=['凌晨十二點，全宿舍的燈同時亮起。{n} 頂著枕頭印，看著插歪的蠟燭。','蛋糕上的名字寫錯一個字，{n} 說這樣更好認。','{n} 許願許了很久，久到蠟油滴到奶油上。','你們在練習室偷偷布置，{n} 其實早就看到了，還是演得很驚訝。'];
+function day18(){
+  if(!S.deb||!S.mb.length||S.over)return;const D=dOf().getUTCDate();S.mb.forEach((m,i)=>{if(!m.by)fill18(m);if(m.bm!==mon()||m.bd!==D&&!(m.bm===2&&m.bd===29&&D===28&&mon()===2&&new Date(Date.UTC(year(),2,0)).getUTCDate()===28))return;
+    aff(i,4,-3);spUp(2);const q=QUIET;QUIET=0;log(`${m.n} ${old18(m)} 歲生日`,fresh(BD18,'bd18').replaceAll('{n}',m.n),[['團魂',2]]);QUIET=q})}
+/* ---------- 第十九部：代表 emoji、動物、食物、顏色，團體色、概念、世界觀 ---------- */
+/* 隊友存在 S.mb[i]：em an fo co cn；自己存在 S.pi；團體存在 S.gi */
+const EM19='🐰 🐱 🐶 🦊 🐻 🐼 🐯 🦁 🐨 🐹 🐿️ 🦌 🐧 🐥 🦢 🦋 🐬 🦦 🐑 🍓 🍑 🍒 🍋 🍎 🍇 🍞 🥐 🍙 🍫 🍮 🧀 ⭐ 🌙 ☁️ 🔥 🌊 🌷 🍀 ❄️ 🎀'.split(' ');
+const CO19=[['紅色','#e5484d'],['珊瑚橘','#ff9477'],['橘色','#ff9f43'],['黃色','#ffd84d'],['檸檬黃','#fff07a'],['淺綠','#a5e887'],['綠色','#3fb66b'],['薄荷綠','#8fe3c0'],['天空藍','#8fd3ff'],['藍色','#3f7cf4'],['深藍','#2b3a8c'],['薰衣草紫','#b79bf7'],['紫色','#8a4fdb'],['櫻花粉','#f7a8c4'],['桃紅','#f0498f'],['白色','#ffffff'],['銀色','#c6ccd6'],['黑色','#1c1a22']];
+const KO19={兔子:'토끼',貓:'고양이',貓咪:'고양이',小貓:'고양이',狗:'강아지',小狗:'강아지',狐狸:'여우',熊:'곰',小熊:'곰',熊貓:'판다',貓熊:'판다',老虎:'호랑이',獅子:'사자',無尾熊:'코알라',倉鼠:'햄스터',松鼠:'다람쥐',鹿:'사슴',小鹿:'사슴',企鵝:'펭귄',小雞:'병아리',天鵝:'백조',蝴蝶:'나비',海豚:'돌고래',水獺:'수달',羊:'양',綿羊:'양',狼:'늑대',草莓:'딸기',桃子:'복숭아',水蜜桃:'복숭아',櫻桃:'체리',檸檬:'레몬',蘋果:'사과',葡萄:'포도',麵包:'빵',可頌:'크루아상',飯糰:'주먹밥',巧克力:'초콜릿',布丁:'푸딩',起司:'치즈',蛋糕:'케이크',冰淇淋:'아이스크림',珍珠奶茶:'버블티',珍奶:'버블티',西瓜:'수박',橘子:'귤',餅乾:'쿠키',番茄:'토마토',馬卡龍:'마카롱',辣炒年糕:'떡볶이',年糕:'떡'};
+const AN19=[['兔子','🐰'],['貓','🐱'],['小狗','🐶'],['狐狸','🦊'],['熊','🐻'],['倉鼠','🐹'],['松鼠','🐿️'],['小鹿','🦌'],['企鵝','🐧'],['小雞','🐥'],['水獺','🦦'],['綿羊','🐑'],['老虎','🐯'],['天鵝','🦢']],FO19=['草莓','水蜜桃','櫻桃','檸檬','蘋果','葡萄','可頌','飯糰','巧克力','布丁','起司','西瓜','橘子','馬卡龍'];
+const pi19=()=>S.pi||(S.pi={}),gi19=()=>{const g=S.deb?S.deb.g:'';if(!S.gi||S.gi.g!==g)S.gi={g,cs:[]};return S.gi};
+const hx19=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'',ko19=t=>[KO19[t]||t,t];
+const one19=e=>{e=String(e||'').trim();if(!e)return'';try{return[...new Intl.Segmenter().segment(e)][0].segment}catch(x){return[...e][0]}};
+const who19=i=>+i<0?pi19():S.mb[+i],name19=i=>+i<0?nm():S.mb[+i].n;
+const av19=(m,d)=>`<span class="av"${hx19(m.co)?` style="box-shadow:0 0 0 2.5px ${m.co}"`:''}>${esc(one19(m.em)||d)}</span>`;
+const dot19=c=>hx19(c)?`<i class="sw12" style="background:${c}"></i>`:'';
+const rep19=m=>[m.em&&esc(m.em),m.an&&esc(m.an),m.fo&&esc(m.fo),m.co&&dot19(m.co)+esc(m.cn||'代表色')].filter(Boolean).join('　');
+/* 顏色欄位 */
+const cf19=(id,c,n,ph)=>`<div style="display:grid;grid-template-columns:62px 1fr;gap:8px"><input class="in" type="color" id="${id}c" value="${hx19(c)||'#cbb8f0'}" data-t="${hx19(c)?1:''}" aria-label="顏色" style="height:48px;padding:5px"><input class="in" id="${id}n" value="${esc(n||'')}" placeholder="${ph}" aria-label="顏色名稱"></div>`;
+const rc19=id=>{const c=$('#'+id+'c'),n=$('#'+id+'n').value.trim();return c.dataset.t||n?{c:c.value,n}:null};
+document.addEventListener('input',e=>{if(e.target.type==='color')e.target.dataset.t='1';if(e.target.id==='cb19')U.cb19=e.target.value});
+const ch19=(id)=>`<div class="chips" style="margin:8px 0 0;padding:0 0 4px">${CO19.map((c,i)=>`<button class="chip" data-a="cs19:${id}|${i}"><i class="sw12" style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>`;
+function cs19(a){const[id,i]=a.split('|'),c=CO19[+i],e=$('#'+id+'c');e.value=c[1];e.dataset.t='1';$('#'+id+'n').value=c[0]}
+function em19(a){const[id,e]=a.split('|'),x=$('#'+id),v=x.value;x.value=v.includes(e)?v.replace(e,'').trim():v+e}
+const ec19=id=>`<div class="chips" style="margin:8px 0 0;padding:0 0 4px">${EM19.map(e=>`<button class="chip" style="padding:7px 11px;font-size:18px" data-a="em19:${id}|${e}" aria-label="加入 ${e}">${e}</button>`).join('')}</div>`;
+const form19=m=>`<div class="fld"><span>代表 emoji</span><input class="in" id="r19e" value="${esc(m.em||'')}" placeholder="可以放一個或好幾個" aria-label="代表 emoji">${ec19('r19e')}</div>
+  <div class="g2" style="margin-bottom:14px"><label class="fld" style="margin:0"><span>代表動物</span><input class="in" id="r19a" value="${esc(m.an||'')}" placeholder="例如 兔子"></label><label class="fld" style="margin:0"><span>代表食物</span><input class="in" id="r19f" value="${esc(m.fo||'')}" placeholder="例如 草莓"></label></div>
+  <div class="fld"><span>個人代表色</span>${cf19('r19',m.co,m.cn,'顏色名稱')}${ch19('r19')}</div>`;
+function read19(m){const v=k=>$('#r19'+k).value.trim(),c=rc19('r19');if([v('e'),v('a'),v('f'),$('#r19n').value].some(guard))return 0;m.em=v('e');m.an=v('a');m.fo=v('f');m.co=c?c.c:'';m.cn=c?c.n:'';return 1}
+/* 接進隊友編輯 */
+{const a=ed18;ed18=function(i){a(i);const m=S.mb[+i];if(!m)return;const b=$('#dlg [data-a^="sv18"]');b.insertAdjacentHTML('beforebegin',form19(m))}}
+{const a=sv18;sv18=function(i){const m=S.mb[+i],k={...m};if(!read19(k))return;const n0=m.n+m.by+m.n;a(i);if(!$('#dlg.on')){for(const x of ['em','an','fo','co','cn'])m[x]=k[x];after()}}}
+/* 自己 */
+function me19(){const m=pi19();dlg(`<h2 style="margin-bottom:12px">我的代表設定</h2><label class="fld"><span>藝名</span><input class="in" id="r19s" value="${esc(S.p.stage||'')}" placeholder="留空就使用本名 ${esc(S.p.name)}"></label><label class="fld"><span>擔當</span><input class="in" id="e18o" value="${esc(m.po||'')}" placeholder="例如主唱、中心"></label><div class="chips w" style="margin:-6px 0 14px;padding:0">${PO18.map(p=>`<button class="chip" data-a="po18:${p}">${p}</button>`).join('')}</div>${form19(m)}<button class="btn pri" data-a="msv19">儲存</button><button class="btn c" data-a="close">取消</button>`)}
+function msv19(){const m=pi19(),s=$('#r19s').value.trim(),o=$('#e18o').value.trim();if(guard(s)||guard(o)||!read19(m))return;m.po=o;S.p.stage=s;closeD();after();toast('你的代表設定更新了')}
+/* 名單：加上自己與代表設定 */
+const lst19=()=>{const y=yng18(),p=pi19(),row=(k,m,ic,n,l2,l3)=>`<button class="row" data-a="${k}">${av19(m,ic)}<div><b>${esc(n)}</b> <span class="sm dm">${l2}</span>${l3.filter(Boolean).map(t=>`<p style="white-space:normal">${t}</p>`).join('')}</div><span class="sm" style="color:var(--ac);flex:none">編輯</span></button>`;
+  return row('me19',p,'🎤',nm(),'我',[`${S.p.by}/${S.p.bm}/${S.p.bd} 生，${age()} 歲`,esc(p.po||'')+(!y?(p.po?'，':'')+'忙內':''),rep19(p)||'還沒有代表設定'])+S.mb.map((m,i)=>row('ed18:'+i,m,PER[m.p][1],m.n,m.rn&&m.rn!==m.n?'本名 '+esc(m.rn):'本名同藝名',[line18(m),esc(m.po||'')+(y===m?(m.po?'，':'')+'忙內':''),rep19(m)||'還沒有代表設定'])).join('')};
+const rb19=()=>'<button class="btn c" data-a="rnd19">🎲 幫空白的代表設定隨機填好<small>已經填的不會動</small></button>';
+QE.mb18=d=>({t:`${S.deb?S.deb.g:''} 成員名單`,p:'點一位就能改藝名、本名、生日、國籍、擔當，還有代表 emoji、動物、食物和顏色。',h:`<div style="margin-top:8px">${lst19()}</div>${rb19()}<button class="btn c" data-a="rd18">🔄 重新分配國籍和名字<small>韓國約一半，其他國家每國最多一位</small></button><button class="btn c" data-a="gp19">🎨 團體色、概念與世界觀</button>`,o:[['就是這份名單','之後在隊友列表也能再改',()=>log('成員名單確定',`${S.mb.map(m=>m.n).join('、')}，還有你。`,[])]]});
+all18=function(){dlg(`<h2>${esc(S.deb.g)} 成員名單</h2><div style="margin-top:8px">${lst19()}</div>${rb19()}<button class="btn c" data-a="rd18">🔄 重新分配國籍和名字<small>感情和代表設定會保留，聊天紀錄會清空</small></button><button class="btn c" data-a="close">關閉</button>`)};
+function rnd19(){const A=[pi19(),...S.mb],sh=l=>[...l].sort(()=>Math.random()-.5),t=k=>new Set(A.map(m=>m[k]).filter(Boolean)),ua=t('an'),uf=t('fo'),uc=t('co'),a=sh(AN19).filter(x=>!ua.has(x[0])),f=sh(FO19).filter(x=>!uf.has(x)),c=sh(CO19.slice(0,16)).filter(x=>!uc.has(x[1]));
+  A.forEach(m=>{if(!m.an){const x=a.pop()||pick(AN19);m.an=x[0];if(!m.em)m.em=x[1]}if(!m.em){const x=AN19.find(y=>y[0]===m.an);m.em=x?x[1]:pick(EM19)}if(!m.fo)m.fo=f.pop()||pick(FO19);if(!m.co){const x=c.pop()||pick(CO19);m.co=x[1];m.cn=x[0]}});const o=$('#dlg.on');after();if(o)all18();toast('空白的都填好了')}
+
+/* 團體設定 */
+function gp19(){if(!S.deb)return toast('出道後開放');const g=gi19(),A=(id,t,v,p)=>`<label class="fld"><span>${t}</span><textarea class="in gr" rows="2" id="${id}" placeholder="${p}">${esc(v||'')}</textarea></label>`;
+  dlg(`<h2 style="margin-bottom:12px">${esc(S.deb.g)} 團體設定</h2><div class="fld"><span>團體 emoji</span><input class="in" id="g19e" value="${esc(g.em||'')}" placeholder="粉絲發文時會用的符號" aria-label="團體 emoji">${ec19('g19e')}</div>
+  ${[0,1,2].map(i=>`<div class="fld"><span>團體代表色 ${i+1}${i?'（可不填）':''}</span>${cf19('g19'+i,(g.cs[i]||{}).c,(g.cs[i]||{}).n,i?'沒有就留空':'例如 星期天的橘')}${ch19('g19'+i)}${i&&g.cs[i]?`<button class="btn c" style="min-height:44px;padding:8px" data-a="gx19:${i}">清除這個顏色</button>`:''}</div>`).join('')}
+  ${A('g19g','團體口號',g.gr,'打招呼時一起喊的那句話')}${A('g19c','團體概念',g.cp,'例如 週日不營業的少女們，把休息日過成冒險')}${A('g19w','世界觀',g.wv,'想寫多長都可以，粉絲會認真解讀')}
+  <button class="btn pri" data-a="gsv19">儲存</button><button class="btn c" data-a="close">取消</button>`);document.querySelectorAll('#dlg textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(76,t.scrollHeight)+'px'})}
+function gx19(i){const e=$('#g19'+i+'c');e.dataset.t='';e.value='#cbb8f0';$('#g19'+i+'n').value='';toast('儲存後就會清除')}
+function gsv19(){
+  const g=gi19(),v=k=>$('#g19'+k).value.trim(),n={em:v('e'),gr:v('g'),cp:v('c'),wv:v('w')};if(Object.values(n).some(guard)||[0,1,2].some(i=>guard($(`#g19${i}n`).value)))return;
+  const w0=g.wv,c0=g.cp;Object.assign(g,n);g.cs=[0,1,2].map(i=>rc19('g19'+i)).filter(Boolean);closeD();
+  if(n.wv&&!w0||n.cp&&!c0){const k=n.wv&&!w0?['세계관','世界觀']:['팀 콘셉트','團體概念'];hot(`${S.deb.g} ${k[0]}`,`${S.deb.g} ${k[1]}`);post(n.wv&&!w0?'wv19':'cp19',{e:g.em||''});log(`公開${k[1]}`,`官方帳號發了一張全黑的圖，只有一句話：「${cut19(n.wv&&!w0?n.wv:n.cp)}」。留言區開始有人畫關係圖。`,S.gi.an?[]:eff({fan:S.fan*.01+300,me:4}));S.gi.an=1}
+  after();toast('團體設定更新了')}
+const cut19=(t,n=36)=>{t=String(t||'').replace(/\s+/g,' ').trim();const a=[...t];return a.length>n?a.slice(0,n).join('')+'…':t};
+const box19=()=>{if(!S.deb)return'';const g=gi19(),s=g.cs.length||g.cp||g.wv||g.em||g.gr;
+  return`<div class="sec"><h3>${g.em?esc(g.em)+' ':''}團體設定</h3><span class="sm">${g.cs.map(c=>dot19(c.c)).join('')}</span></div>${s?`<div class="pn">${g.cs.length?`<p>${g.cs.map(c=>dot19(c.c)+esc(c.n||'團體色')).join('　')}</p>`:''}${[['口號',g.gr],['概念',g.cp],['世界觀',g.wv]].filter(x=>x[1]).map(x=>`<p style="margin-top:8px"><b class="sm">${x[0]}</b><br><span class="sm" style="white-space:pre-line">${esc(x[1])}</span></p>`).join('')}<button class="btn c" data-a="gp19">✏️ 編輯</button>${f12()&&g.cs.length&&f12().c1!==g.cs[0].c?'<button class="btn c" data-a="ls19">💡 把團體色用在手燈上</button>':''}</div>`:'<button class="btn" data-a="gp19">🎨 設定團體色、概念與世界觀<small>口號、團體 emoji 也在這裡</small></button>'}`};
+function ls19(){const f=f12(),c=gi19().cs;if(!f||!c.length)return;f.c1=c[0].c;f.c2=(c[1]||{c:'#ffffff'}).c;f.cn=c[0].n||f.cn;after();toast('手燈換成團體色了')}
+{const a=fdD;fdD=function(){a();if(S.deb&&!f12()&&gi19().cs.length){const c=gi19().cs;U.fd.c1=c[0].c;U.fd.c2=(c[1]||{c:'#ffffff'}).c;$('#c112').value=U.fd.c1;$('#c212').value=U.fd.c2;$('#cn12').value=c[0].n||'';pv12()}}}
+
+/* 回歸：可以自己寫概念，世界觀會被解讀 */
+{const a=cbD;cbD=function(){a();U.cb19='';const h=$('#dlg h2');if(h)h.insertAdjacentHTML('afterend','<label class="fld" style="margin-top:12px"><span>這次的概念，自己寫</span><input class="in" id="cb19" placeholder="可不填，例如 沒有月亮的週日"></label><p class="sm" style="font-weight:700;margin-bottom:4px">再選最接近的方向</p>')}}
+{const a=extra;extra=function(id,arg){const c=id==='cb'?String(U.cb19||'').trim():'';if(c&&guard(c))return;a(id,arg);
+  if(id==='cb'&&S.deb){const g=gi19();if(c){hot(`${S.deb.g} 콘셉트 포토`,`${S.deb.g} 概念照`);log(`概念照公開：${c}`,`預告的第一張圖上只寫著「${c}」。${g.cs.length&&g.cs[0].n?g.cs[0].n+'的光從畫面邊緣照進來。':'沒有人看得出來在哪裡拍的。'}`,[])}
+    if(g.wv){post('mv19',{e:g.em||''});log('MV 裡的線索',`粉絲逐格看完 MV，把線索和「${cut19(g.wv)}」對在一起，寫了一篇很長的解析。你看完覺得，有一半是對的。`,eff({fan:S.fan*.008+200}))}U.cb19='';after()}
+  if(id==='live'&&S.deb&&gi19().gr)S.log[0]&&(S.log[0].txt=`「${cut19(gi19().gr,60)}」你一個人喊完了整句口號。`+S.log[0].txt)}}
+
+/* 粉絲會用這些設定 */
+Object.assign(TT,{
+ wv19:['pos',['{u} 세계관 정리해 본 사람 있어? {e}','有人整理過 {u} 的世界觀嗎？{e}'],['{u} 세계관 생각보다 깊다 {e}','{u} 的世界觀比想像中深 {e}'],['{u} 세계관 나만 이제 이해했어?','只有我現在才看懂 {u} 的世界觀嗎？']],
+ cp19:['pos',['{u} 콘셉트 확실해서 좋다 {e}','{u} 的概念很明確，喜歡 {e}'],['{u} 팀 색깔 진짜 뚜렷하다','{u} 的團隊特色真的很鮮明']],
+ mv19:['pos',['{u} 이번 뮤비 해석 가져왔어 (스압)','{u} 這次 MV 解析來了（長文）'],['{u} 뮤비 3분 12초 멈춰 봐','{u} 的 MV 停在 3 分 12 秒看看'],['{u} 지난 뮤비랑 이어지는 거 소름 {e}','{u} 和上一支 MV 接起來了，起雞皮疙瘩 {e}']],
+ em19:['pos',['{m} 대표 이모지 {e} 진짜 찰떡이다','{m} 的代表 emoji {e} 真的超配'],['이제 {e} 보면 {m} 생각남','現在看到 {e} 就想到 {m}'],['{e} {e} {e} 이거 누군지 알면 우리 친구','{e} {e} {e} 知道這是誰的話，我們就是朋友']],
+ an19:['pos',['{m} {a} 닮은 거 나만 봤어?','只有我覺得 {m} 像{a}嗎？'],['{m} 옆에 {a} 사진 붙여 봤는데 구분 안 됨','把{a}的照片貼在 {m} 旁邊，分不出來'],['{a} 인형 나오면 {m} 거 바로 산다','如果出{a}玩偶，我馬上買 {m} 的']],
+ fo19:['pos',['{m} 덕분에 요즘 {a}만 먹는 중','因為 {m}，最近只吃{a}'],['{a} 광고 {m} 안 주고 뭐 해','{a}的廣告怎麼還不找 {m}'],['편의점에서 {a} 보고 {m} 생각나서 웃음','在便利商店看到{a}想到 {m}，笑出來']],
+ co19:['pos',['{m} 대표색으로 네일 했다','我做了 {m} 代表色的指甲'],['{u} 멤버 색깔별로 모아 놓으니까 예쁘다','{u} 成員的代表色排在一起好漂亮'],['오늘 하늘 완전 {m} 색','今天的天空根本是 {m} 的顏色']]});
+{const a=fan;fan=function(k){const x=a(k);if(k==='warm'&&S.deb&&Math.random()<.3){const e=[pi19().em,gi19().em].filter(Boolean);if(e.length){const q=' '+pick(e);x.o+=q;if(x.z)x.z+=q}}return x}}
+function day19(){
+  if(!S.deb||S.over||Math.random()>.035)return;const A=[[nm(),pi19()],...S.mb.map(m=>[m.n,m])].filter(x=>x[1].em||x[1].an||x[1].fo||x[1].co);if(!A.length)return;
+  const[n,m]=pick(A),k=pick(['em','an','fo','co'].filter(q=>m[q]));post(k+'19',{m:n,e:one19(m.em),a:k==='an'?ko19(m.an):k==='fo'?ko19(m.fo):''});
+  if(k==='fo'&&Math.random()<.5){const q=QUIET;QUIET=0;log('應援餐車',`粉絲送來的餐車上貼滿了 ${n} 的照片，菜單每一樣都有${m.fo}。工作人員排了兩次隊。`,eff({me:3,fr:1}));QUIET=q}}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -3555,7 +3683,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
