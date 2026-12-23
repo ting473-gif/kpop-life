@@ -1623,7 +1623,7 @@ function schedH(){
   else if(S.need.length)m=needH();
   else if(S.ev){const e=EV.find(x=>x[0]===S.ev.id);m=`<div class="pn"><h2>${e[3]}</h2><p style="margin-top:6px">${esc(e[4].replace('{city}',S.loc.city))}</p>${S.ev.x?bub(WH[S.ev.w],S.ev.x):''}${e[6].map((o,i)=>`<button class="btn" data-a="ev:${i}">${esc(o[0])}</button>`).join('')}</div>`}
   const lock=S.need.length||S.over;
-  return`${S.over?'':dayH()}${m}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
+  return`${S.over?'':dayH()}${m}${box17()}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
@@ -1657,7 +1657,7 @@ let tt;function toast(t){if(QUIET)return;const e=$('#toast');e.textContent=t;e.c
 function save(s){return store.set(SK+s,JSON.stringify(S))}
 const peek=s=>{try{const o=JSON.parse(store.get(SK+s));return o&&o.p?o:null}catch(e){return null}};
 function valid(o){return o&&o.v===1&&o.p&&typeof o.t==='number'&&o.loc&&o.sch&&Array.isArray(o.ward)&&Array.isArray(o.log)&&o.p.mo&&LG[o.p.mo]&&Array.isArray(o.need)&&Array.isArray(o.hot)}
-function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);mig15(S);mig16b(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
+function load(o){if(!valid(o))return toast('這份存檔無法讀取');S=o;U={tab:'s',open:false,free:'',reg:{},chat:null};const m2=mig(S),m3=mig3(S);mig4(S);mig5(S);mig8(S);mig9(S);mig10(S);mig11(S);mig12(S);mig16(S);mig18(S);mig15(S);mig16b(S);mig17(S);if((m2||m3)&&!S.need.length)startTurn();closeD();render();toast('已讀取存檔')}
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)};
 const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),x=>x.charCodeAt(0))));
 function savesD(){
@@ -1684,6 +1684,7 @@ const best=()=>{const a=[S.da,S.vo,S.ra].sort((x,y)=>y-x);return a[0]*.6+a[1]*.4
 function trainee(){
   const T=cp().tier,q={big:3,mid:4,small:5}[T];owe('les',{big:0,mid:500000,small:600000}[T]);if(S.abroad&&!(S.fs&&S.fs.w>=0))owe('dorm',900000);
   if(S.loc.c==='KR'&&S.sch.st==='in')S.sch.abs=cl(S.sch.abs+q*R(.4,1.2));
+  if(tr17()||S.fs&&S.fs.hv){if(Math.random()<.6)push('mate',compose('mate',pick(['ja','th','ko','en','vi'])));return}
   const s=best()+S.me*.05+R(-7,7),g=20+(Math.min(age(),19)-11)*4+{big:7,mid:0,small:-8}[T];
   if(s>=g){S.strike=0;msg('mg','mg_good');S.fan+=RI(40,200)}else{S.strike++;msg('mg','mg_bad');S.me=cl(S.me-4)}
   if(Math.random()<.25)msg('mg','mg_eval');if(Math.random()<.6)push('mate',compose('mate',pick(['ja','th','ko','en','vi'])));if(Math.random()<.15)msg('hoo','hb1');
@@ -1702,7 +1703,7 @@ function chance(){
   if(S.deb){if(S.t>=S.deb.until){if(S.deb.kind==='限定團')S.need.push('renew');else ask('y7',{},1)}else idolEvent();return}
   const T=TIER[cp().tier],q=S.t-S.joinT;
   if(a>=15&&S.showN<2&&q>=1&&Math.random()<({bel:.5,wake:.5}[S.cid]||{big:.07,mid:.24,small:.16}[cp().tier])){offerShow();return}
-  if(a>=15&&!S.strike&&best()>=T[2]-(S.boost?9:0)&&q>=(S.boost?1:T[1])&&Math.random()<.45){S.pend={kind:'公司新團',q:28};S.need.push('debut');return}
+  if(a>=15&&!S.strike&&best()>=T[2]-(S.boost?9:0)-(S.ct&&S.ct.dj?6:0)&&q>=(S.boost?1:T[1])&&Math.random()<(S.ct&&S.ct.dj?.75:.45)){S.pend={kind:'公司新團',q:28};S.need.push('debut');return}
 }
 const offerShow=()=>{S.sv=RI(0,2);S.need.push('showinv')};
 
@@ -1734,7 +1735,7 @@ function audition(id,r){
 }
 function sign(k){
   const x=cp(S.offer);S.need=S.need.filter(q=>q!=='contract');if(k==='no'){log('婉拒合約','你決定再等等。',eff({par:2}));return after()}
-  leave();S.co_=x.n;S.cid=CP[S.offer]?S.offer:'';S.joinT=S.t;log('成為 '+x.n+' 練習生',x.tier==='big'?'大型公司負擔訓練費，不列入你的債務。每季有月末評價，連續四次未達標會解約。':'宿舍費和課程費會先記帳，出道後從收入扣回。每季有月末評價，連續四次未達標會解約。',eff({fan:200,me:6}));msg('mg','mg_eval');after();if(k==='go')act('move');
+  leave();S.co_=x.n;S.cid=CP[S.offer]?S.offer:'';S.joinT=S.t;log('成為 '+x.n+' 練習生',x.tier==='big'?'大型公司負擔訓練費，不列入你的債務。到首爾後公司會排好每天的課，每個月有月末評價。':'宿舍費和課程費會先記帳，出道後從收入扣回。到首爾後公司會排好每天的課，每個月有月末評價。',eff({fan:200,me:6}));msg('mg','mg_eval');after();if(k==='go')act('move');
 }
 function toSeoul(area){
   S.loc={c:'KR',cn:'',l:'',city:'首爾',area};S.abroad=true;if(isF()){S.vis={k:S.deb?'E-6-1 藝術興演':'D-4 系列研修',arc:0,due:S.t+1};if(!S.deb)S.need.unshift('visa')}
@@ -2390,12 +2391,12 @@ const rtAuto=w=>{const a=age(),p=S.st<50?['rest']:[];return a<3?['play','lull','
 const rtOf=(w,A)=>{const ok=new Set((A||acts()).map(x=>x.id)),l=(S.rt[w]||[]).filter(x=>ok.has(x));return l.length?l:rtAuto(w).filter(x=>ok.has(x))};
 function rtD(){
   const A=acts(),L=A.filter(x=>(RTN0.includes(x.id)||MORE[x.id])),row=(w,t)=>{const on=rtOf(w,A);return`<h3 style="margin-top:14px">${t}</h3><div class="chips w" style="margin:6px 0 0;padding:0">${L.map(x=>`<button class="chip ${on.includes(x.id)?'on':''}" data-a="rt:${w}|${x.id}">${x.i} ${x.n}</button>`).join('')}</div>`};
-  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時勾幾項，一天就做幾項，最多做到你設定的每日行動次數（目前${S.apl==='x'?'不限':'上學日最多 '+10*(APL[S.apl]||APL.n)[2]+' 次、假日更多'}）。勾少於 8 項會重複做，體力太低會自動休息。</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
+  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時勾幾項，一天就做幾項，最多做到你設定的每日行動次數（目前${S.apl==='x'?'不限':'上學日最多 '+10*(APL[S.apl]||APL.n)[2]+' 次、假日更多'}）。勾少於 8 項會重複做，體力太低會自動休息。${tr17()?'公司課表會先自動上完，這裡排的是課後的時間。':''}</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
 }
 function runRoutine(){ /* 照安排過完今天 */
   const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0,wq='';QUIET=1;const cap=Math.max(8,Math.min(l.length,apMax()));S.ap=Math.min(S.ap,cap);
   try{while(S.ap>0&&g++<cap+6){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':(g<=l.length&&l1.includes(l[(S.dn+g)%l.length])?l[(S.dn+g)%l.length]:l2[(S.dn+g)%l2.length])||'rest';
-    if((id==='dance'||id==='vocal')&&S['c'+id]!==S.loc.city){if(S['x'+id]&&!S['c'+id])S['c'+id]=S.loc.city;else{if(S['n'+id]!==S.loc.city&&!S.qq.some(q=>q.k==='stu11'&&q.d.id===id))wq=id;act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--;continue}}const arg=id==='dance'||id==='vocal'?S['x'+id]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
+    if((id==='dance'||id==='vocal')&&!in17()&&S['c'+id]!==S.loc.city){if(S['x'+id]&&!S['c'+id])S['c'+id]=S.loc.city;else{if(S['n'+id]!==S.loc.city&&!S.qq.some(q=>q.k==='stu11'&&q.d.id===id))wq=id;act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--;continue}}const arg=id==='dance'||id==='vocal'?S['x'+id]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
   }finally{QUIET=0}
   if(wq&&!S.need.length)ask('stu11',{id:wq},1);
 }
@@ -2411,7 +2412,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -3012,7 +3013,7 @@ ok:[['看到你房間燈還亮著\n牛奶放門口了','방에 불 켜져 있네
 mad:[['你先不要跟我說話\n我現在會講出後悔的話','지금은 말 걸지 마\n후회할 말 할 것 같아','don’t talk to me right now\nI’ll say something I regret','今は話しかけないで\n後悔すること言いそうだから','me parle pas là tout de suite\nje vais dire un truc que je vais regretter','adesso non parlarmi\ndirei cose di cui mi pento'],['你以後不要跟我說早知道\n…飯在鍋子裡','나중에 후회한다고 하지 마\n…밥은 냄비에 있어','don’t come tell me you regret it later\n…dinner’s on the stove','後で後悔したって言わないでよ\n…ご飯は鍋にあるから','viens pas me dire après que tu regrettes\n…le dîner est dans la casserole','non venirmi a dire poi che ti penti\n…la cena è in pentola']]
 };
 function W11(k,v){const fr=k==='friend',l=fr?C().l:famL();let i=W6.indexOf(l);const A=L11[k].filter(r=>!(/\{d\}/.test(r[0])&&!v.d)&&!(/\{v\}/.test(r[0])&&!v.v)),r=pick(A);let L=l;if(i<0){if(l==='yue'){i=0;L='zh'}else{i=2;L='en'}}let o=sub(r[i],v);if(L==='zh'&&S.loc.c==='CN')o=simp(o);return ln(L,o,sub(r[0],v))}
-function chat11(){const v={s:S.sch.name,d:S.xdance||'',v:S.xvocal||''},fr=age()>=7&&Math.random()<.5,x=W11(fr?'friend':'fam',v),h=hsh(x.o);if(S.said.includes(h))return;S.said.push(h);push(fr?'friend':'mom',x)}
+function chat11(){const v={s:S.sch.name,d:in17()?'公司':S.xdance||'',v:in17()?'公司':S.xvocal||''},fr=age()>=7&&Math.random()<.5,x=W11(fr?'friend':'fam',v),h=hsh(x.o);if(S.said.includes(h))return;S.said.push(h);push(fr?'friend':'mom',x)}
 function say11(k){push('mom',W11(k,{}))}
 
 /* 學歷人設 */
@@ -3062,7 +3063,7 @@ function cv11(){
   <h3 style="margin-top:14px">學歷</h3>${edh().length?`<table>${edh().map(e=>row(esc((e.a||'')+(e.b?'～'+e.b:e.k==='G'?'':'～')),`${esc(e.n)}<br><span class="dm sm">${e.k==='G'?'同等學歷':esc(kl11(e.k,e.lv))}${e.dp?'，'+esc(e.dp):''}${e.r?'，'+esc(e.r):e.k==='G'?'':'，在學中'}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有入學紀錄。</p>'}
   <h3 style="margin-top:14px">升學考試</h3>${(S.xh||[]).length?`<table>${S.xh.map(e=>row(e.y,`${esc(e.n)}<br><span class="dm sm">${esc(e.v)}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有參加過。</p>'}
   <h3 style="margin-top:14px">舞蹈與聲樂</h3>${(S.sth||[]).length?`<table>${S.sth.map(e=>row(e.d==='dance'?'舞蹈':'歌唱',`${esc(e.n)}<br><span class="dm sm">${esc(skd(e.d,e.k)[1])}${e.c?`，上過 ${e.c} 堂`:''}</span>`)).join('')}</table>`:'<p class="dm sm">還沒有選過教室。</p>'}
-  ${S.co_||S.deb?`<h3 style="margin-top:14px">演藝經歷</h3><table>${S.co_?row('公司',esc(S.co_)):''}${S.deb?row('團體',esc(S.deb.g)):''}${f12()?row('粉絲名',esc(f12().n)+'<br><span class="dm sm">'+esc(f12().cn)+'，'+SH12[f12().s]+'手燈</span>'):''}${S.mir?row('音源','逆襲第一 '+S.mir+' 次'):''}</table>`:''}<button class="btn c" data-a="close">關閉</button>`);
+  ${S.co_||S.deb?`<h3 style="margin-top:14px">演藝經歷</h3><table>${S.co_?row('公司',esc(S.co_)+(S.ct&&S.ct.n?`<br><span class="dm sm">公司訓練 ${S.ct.n} 堂，${S.ct.g} 班${S.ct.dj?'，出道組':''}</span>`:'')):''}${S.deb?row('團體',esc(S.deb.g)):''}${f12()?row('粉絲名',esc(f12().n)+'<br><span class="dm sm">'+esc(f12().cn)+'，'+SH12[f12().s]+'手燈</span>'):''}${S.mir?row('音源','逆襲第一 '+S.mir+' 次'):''}</table>`:''}<button class="btn c" data-a="close">關閉</button>`);
 }
 const EDL=['尚無','國小','國中','高中','大學'];
 {const A=(k,c,o)=>{const q=CT[k]&&CT[k].ct[c];if(q)for(const f in o)q[f]=[...new Set([...(q[f]||[]),...o[f]])]};
@@ -3239,7 +3240,7 @@ function name13(t){ /* 從一句話裡抓教室名稱 */
   n=n.replace(/^(go|going) to\s+/i,'').replace(/^(那間|那家|這間|一間|the)\s*/i,'').replace(/(那邊|那裡|那間|裡面)$/,'').trim();
   return n.length<2||/^(學|上|舞蹈|跳舞|唱歌|歌唱|聲樂|街舞|芭蕾)?(教室|學院|補習班|課|班|學校|那裡|哪裡|外面|公園|dance|sing|learn|class(es)?|a studio|studio|school)?$/i.test(n)||/^(學|学)/.test(n)?'':n;
 }
-function ask13(t){const T=t.replace(/[（(【\[][^）)】\]]*[）)】\]]/g,' ');if(/不想|不要去|不要學|才不|don['’]?t want|안 ?(?:배우|갈|다닐)|싫|たくない|veux pas|non voglio/i.test(T)||!WT13.test(T)||!LN13.test(T))return null;const d=DA13.test(T)?'dance':VO13.test(T)?'vocal':'';if(!d&&!OT13.test(T))return null;return{d,n:d?name13(t):''}}
+function ask13(t){if(in17())return null;const T=t.replace(/[（(【\[][^）)】\]]*[）)】\]]/g,' ');if(/不想|不要去|不要學|才不|don['’]?t want|안 ?(?:배우|갈|다닐)|싫|たくない|veux pas|non voglio/i.test(T)||!WT13.test(T)||!LN13.test(T))return null;const d=DA13.test(T)?'dance':VO13.test(T)?'vocal':'';if(!d&&!OT13.test(T))return null;return{d,n:d?name13(t):''}}
 /* zh ko en ja fr it yue th vi */
 const L13={
 y:[['{s}？\n好啊我去問報名\n先說好 不可以三天就說不要去喔','{s}?\n그래 등록 알아볼게\n대신 사흘 만에 그만둔다 하기 없기','{s}?\nok I’ll look into signing you up\nbut no quitting after three days, deal?','{s}？\nいいよ、申し込み調べてみる\nその代わり三日でやめるのはなしね','{s} ?\nd’accord, je me renseigne pour t’inscrire\nmais tu lâches pas au bout de trois jours hein','{s}?\nva bene, mi informo per iscriverti\nperò non molli dopo tre giorni, eh','{s}？\n好啊我去問報名\n講定先 唔准三日就話唔去','{s} เหรอ?\nได้ เดี๋ยวไปถามเรื่องสมัครให้\nแต่ห้ามเลิกใน 3 วันนะ','{s} hả?\nđược, để đi hỏi đăng ký\nnhưng không được bỏ sau ba ngày nha'],
@@ -3428,6 +3429,119 @@ function day16(){
 const N16=[4,5,6,7,8,9];
 const gsBox=()=>`<div style="margin:14px 0 0"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:5px">團體人數，包含你</span><div class="chips w" style="margin:0;padding:0">${N16.map(n=>`<button class="chip ${n===(S.gs||7)?'on':''}" data-a="gs16:${n}">${n} 人</button>`).join('')}</div></div>`;
 function gs16(n){S.gs=+n;document.querySelectorAll('[data-a^="gs16"]').forEach(b=>b.classList.toggle('on',b.dataset.a==='gs16:'+n));save('auto')}
+/* ---------- 第十七部：公司練習生制度 ---------- */
+/* S.ct：co 公司、dn/done 今天上過的課、off 請假日、at/tt 本月出席、g 班級、h 評價紀錄、n 總堂數、a 連續 A、d 連續 D、dj 出道組、ev 已評價的月份 */
+const in17=()=>!!S.co_&&S.loc.c==='KR'&&!(S.fs&&S.fs.hv),tr17=()=>in17()&&!S.deb&&!S.over;
+const E17={da:'舞蹈',vo:'歌唱',ra:'Rap',ac:'演技',ex:'表情管理',co:'創作'};
+const L17={
+ dn:['🕺','舞蹈基本功',{da:4,st:-12},['半小時只練一個 isolation，脖子比腿還痠。','老師把鏡子用布蓋起來，叫你們用身體記。','同一個八拍放慢到一半，全班沒有人站得穩。']],
+ ch:['👯','編舞與隊形',{da:2.9,ex:1.3,st:-12},['地板貼滿號碼，你從 3 號走到 7 號，撞到了 5 號。','老師喊停三次，三次都是因為同一隻手。','換位置的那一拍，你們終於沒有人看地板。']],
+ vo:['🎤','聲樂課',{vo:4,me:1,st:-7},['老師要你躺在地上唱，肚子上放了一本書。','整堂課只唱一句，唱到第四十遍才放你走。','你的錄音被放出來給全班聽，大家很安靜，老師點了頭。']],
+ ra:['🎧','Rap 課',{ra:3.9,st:-6},['老師關掉伴奏，叫你對著節拍器講話。','今天的作業是把公司餐廳的菜單寫成八小節。','你把重音往後移半拍，整段忽然活了。']],
+ ac:['🎭','演技課',{ac:3.9,ex:1,st:-5},['兩個人對看三分鐘，先笑的人要唱歌。','同一句「我沒事」，你要說給五個不同的人聽。','你演一個等公車的人，老師問你在等誰。']],
+ cam:['🎥','鏡頭與表情課',{ex:3.5,ch:2.2,st:-4},['紅燈亮了就要找到鏡頭，你慢了半拍，再來。','老師逐格播放影片，你看到自己在副歌閉著眼。','今天練結尾動作，十秒不能眨眼。']],
+ ko:['🗣️','語言課',{st:-3},['老師要每個人用新單字介紹昨天的晚餐。','聽寫考了二十題，你錯了三題，都是收尾音。','今天練受訪回答，不能只說「很開心」。']],
+ fit:['🏋️','體能訓練',{da:1.4,me:3,st:-10},['跑步機上唱完整首歌，才准停下來。','教練數到十，又從一開始數。','核心撐了兩分鐘，全班的手都在抖。']],
+ co:['🎹','作詞作曲課',{co:3.8,st:-4},['每個人交十六小節，老師匿名播放。你的排第三個。','你學會了把副歌的第一個音放在最難忘的地方。','老師刪掉你一半的歌詞，剩下的反而更清楚。']],
+ man:['🌱','品德教育與心理諮商',{me:7,fr:4},['講師發下案例，問大家這則留言能不能發。','諮商老師沒有做筆記，只是聽你說完。','今天的主題是怎麼拒絕，全班輪流練習說不。']],
+ self:['🪩','自主練習',{da:2.1,vo:2.1,st:-8},['老師不在，組長負責放音樂。沒有人偷懶。','你把今天被糾正的地方抄在手背上，一個一個練掉。','練習室只有你們幾個，窗戶起了霧。']],
+ dj:['✨','出道組合練',{da:2.8,vo:2.2,ex:1.4,st:-11},['製作組的人坐在角落，從頭到尾沒有說話。','每個人唱別人的部分，看誰更合適。','同一首歌錄了三個版本，站的位置都不同。']],
+ up:['📌','弱項補強課',{st:-7},['一對二的小教室，躲不掉，也因此進步得很快。','老師說不急，把你最怕的那段拆成四塊。','下課前老師要你再做一次，這次沒有喊停。']]};
+const F17={da:'ch',vo:'vo',ra:'ra',ac:'ac',ch:'cam',ex:'cam',fr:'man',co:'co'};
+const W17={1:['dn','vo','self'],2:['ko','ch','fit'],3:['vo','ra','self'],4:['dn','ac','F'],5:['vo','cam','ch'],6:['dn','vo','ko','F','man']};
+const TM17={s:['17:30','19:00','20:30'],f:['10:00','11:30','14:00','15:30','17:00']};
+const hol17=()=>/春節|新年|元旦|中秋|聖誕節|설|추석/.test(holi());
+function plan17(w,full,k=S.dn){ /* 某個星期幾的課表 */
+  if(!w)return[];let l=[...W17[w]];if(full&&w<6)l.push(w%2?'ko':'co','F');const f=Object.entries(cp().w).sort((a,b)=>b[1]-a[1]).map(x=>F17[x[0]]),o=[];
+  const wk=Math.floor((k-w)/7);l.forEach((x,i)=>{if(x==='F'){const c=f.map((_,j)=>f[(j+wk+w)%f.length]).filter(y=>!o.includes(y)&&!l.includes(y));x=c[0]||'cam'}if(x==='self'&&S.ct){if(S.ct.dj)x='dj';else if(/[CD]/.test(S.ct.g))x='up'}if(o.includes(x))x=['cam','ac','co','self'].find(y=>!o.includes(y));o.push(x)});
+  const T=TM17[full||w===6?'f':'s'];return o.map((x,i)=>({x,t:T[i]}))}
+const les17=()=>!tr17()||hol17()?[]:plan17(dow(),!isSch());
+const don17=()=>S.ct.dn===S.dn?S.ct.done:[];
+const off17=()=>S.ct.off===S.dn;
+const wk17=()=>{const w=['da','vo',...Object.keys(cp().w).filter(k=>E17[k]&&k!=='da'&&k!=='vo')];return w.sort((a,b)=>S[a]-S[b])[0]};
+const mu17=()=>({A:1.2,B:1.1,C:1,D:.95}[S.ct.g]||1)*({big:1.15,mid:1.06,small:1}[cp().tier]||1);
+const nmL17=x=>x==='up'?E17[wk17()]+'補強課':L17[x][1];
+/* 評價 */
+const lf17=()=>{const d=new Date(Date.UTC(year(),mon(),0));return d.getUTCDate()-(d.getUTCDay()+2)%7}; /* 當月最後一個星期五 */
+const dt17=()=>dOf().getUTCDate(),dd17=()=>S.ct.ev===mKey()||dt17()>lf17()?-1:lf17()-dt17();
+const N17=()=>({big:32,mid:20,small:11}[cp().tier]||20)+(hsh(S.co_)>>>0)%4;
+const base17=()=>best()*.6+raw(cp())/Math.max(.1,Object.values(cp().w).reduce((a,b)=>a+b,0))*.4,goal17=()=>22+(Math.min(age(),19)-11)*4+({big:6,mid:0,small:-7}[cp().tier]||0);
+const gr17=m=>m>=14?'A':m>=2?'B':m>=-9?'C':'D';
+const rate17=()=>S.ct.tt?Math.round(S.ct.at/S.ct.tt*100):100;
+function new17(s){return{co:s.co_,dn:-1,done:[],off:-1,at:0,tt:0,g:'C',h:[],n:0,a:0,d:0,dj:0,ev:'',j:s.dn,hi:0}}
+function mig17(s){
+  if(!s.ct||s.ct.co!==s.co_){s.ct=new17(s);if(s.co_&&s.t-s.joinT>=1)s.ct.j=s.dn-90}
+  if(s.co_&&s.loc.c==='KR'&&s.qq)for(let i=s.qq.length-1;i>=0;i--)if(s.qq[i].k==='stu11'){s.qq.splice(i,1);const j=s.need.indexOf('q');if(j>=0)s.need.splice(j,1)}
+}
+function one17(i,quiet){ /* 上一堂課，回傳數值變化 */
+  const l=les17()[i];if(!l)return[];if(S.ct.dn!==S.dn){S.ct.dn=S.dn;S.ct.done=[]}if(S.ct.done[i])return[];
+  const o=SC,g=GF,L=L17[l.x],m=mu17()*(S.st>35?1:.75);SC=1;GF=grow()*(quiet?2.2:2.5);
+  try{const e={...L[2]};for(const k in e)if(E17[k])e[k]*=m;if(l.x==='up')e[wk17()]=4.8*m;
+    if(l.x==='ko'){const t=S.p.mo!=='ko'&&prof('ko')<88?'lk':S.p.mo!=='en'?'le':'lj';e[t]=9*m}
+    const fx=eff(e);S.ct.done[i]=1;S.ct.at++;S.ct.tt++;S.ct.n++;S.gu=(S.gu||0)+1;S.ap=Math.max(0,S.ap-1);return fx}finally{SC=o;GF=g}}
+function go17(i){i=+i;if(S.need.length)return toast('先處理上方的重要決定');const l=les17()[i];if(!l||don17()[i]||off17())return;if(S.st<12)return toast('體力不足，先休息一下');
+  const fx=one17(i);log(nmL17(l.x),fresh(L17[l.x][3],'l17'+l.x),fx,S.co_);after()}
+function rest17(quiet){ /* 把今天剩下的課上完 */
+  const L=les17();if(!L.length||off17())return null;const R0={},ns=[];let sick=0;
+  L.forEach((l,i)=>{if(don17()[i])return;if(S.st<12){sick++;return}one17(i,quiet).forEach(([a,v,k])=>{const q=R0[a]=R0[a]||[a,0,k];q[1]+=v});ns.push(l)});
+  return{ns,sick,fx:Object.values(R0).filter(x=>Math.abs(x[1])>=.005)}}
+function all17(){if(S.need.length)return toast('先處理上方的重要決定');const r=rest17(0);if(!r||!r.ns.length)return toast(r&&r.sick?'體力不足，先休息一下':'今天的課都上完了');const l=pick(r.ns);
+  log('今天的公司課程',`${r.ns.map(x=>nmL17(x.x)).join('、')}。${fresh(L17[l.x][3],'l17'+l.x)}${r.sick?'後面的課你撐不住，老師叫你去休息。':''}`,r.fx);after()}
+function lv17(){if(don17().some(Boolean))return toast('今天已經開始上課了');S.ct.off=S.dn;S.ct.tt+=les17().length;closeD();log('向公司請假','你傳了訊息給經紀人。回覆只有一個字：好。',eff({me:3}));after()}
+{const a=tick;tick=function(au){if(tr17()&&S.ct){const q=QUIET;if(au)QUIET=1;try{const r=rest17(au);if(r&&!au&&r.ns.length)log('今天的公司課程',r.ns.map(x=>nmL17(x.x)).join('、')+'。最後一堂結束，走廊的燈一盞一盞關掉。',r.fx)}finally{QUIET=q}}return a(au)}}
+
+/* 課表面板 */
+const nx17=()=>{const d=dd17();return d<0?'這個月的評價已經結束':d===0?'今天是月末評價':`${d} 天後月末評價`};
+function box17(){
+  if(!S.ct||!tr17()||S.need.length||S.ev)return'';const L=les17(),D=don17(),off=off17(),left=L.filter((_,i)=>!D[i]).length;
+  return`<div class="sec"><h3>公司課表</h3><span class="sm dm">${S.ct.dj?'出道組，':''}${S.ct.g} 班，${nx17()}</span></div><div class="pn">${off?'<p class="sm">今天向公司請假了。</p>':!L.length?`<p class="sm">${dow()===0?'星期日公司沒有排課':'今天公司放假'}，可以好好休息。</p>`:L.map((l,i)=>`<div style="display:flex;align-items:center;gap:10px;min-height:46px;${i?'border-top:1px solid var(--s3)':''}"><span class="num dm sm" style="width:42px;flex:none">${l.t}</span><span style="flex:1;min-width:0">${L17[l.x][0]} ${nmL17(l.x)}</span>${D[i]?'<span class="sm" style="color:var(--ok)">已上課</span>':`<button class="chip" data-a="go17:${i}">上課</button>`}</div>`).join('')}
+  ${L.length&&!off&&left?`<button class="btn pri" data-a="all17">上完今天的 ${left} 堂課</button>`:''}<button class="btn" data-a="inf17">📋 訓練紀錄與整週課表<small>本月出席 ${rate17()}%，累計 ${S.ct.n} 堂</small></button></div>`}
+function inf17(){
+  const c=S.ct,full=vac()||S.sch.st!=='in',W='日一二三四五六',b=S.dn-dow();
+  dlg(`<h2>${esc(S.co_)} 訓練紀錄</h2><dl class="kv" style="margin:10px 0"><dt>班級</dt><dd>${c.g} 班${c.dj?'，出道組':''}</dd><dt>本月出席</dt><dd>${rate17()}%</dd><dt>累計上課</dt><dd>${c.n} 堂</dd><dt>月末評價</dt><dd>${nx17()}</dd></dl>
+  <h3 style="margin-top:14px">整週課表</h3><p class="dm sm" style="margin-top:2px">${full?'現在不用上學，白天就開始上課。':'上學日放學後才開始。'}${age()<18?'未成年最晚練到晚上十點。':''}</p><table>${[1,2,3,4,5,6].map(w=>`<tr><td style="width:44px;vertical-align:top">週${W[w]}</td><td style="text-align:left;font-weight:400">${plan17(w,full,b+w).map(l=>nmL17(l.x)).join('、')}</td></tr>`).join('')}<tr><td>週日</td><td style="text-align:left;font-weight:400">休息</td></tr></table>
+  <h3 style="margin-top:14px">評價紀錄</h3>${c.h.length?`<table class="num">${c.h.slice(0,12).map(x=>`<tr><td>${x.y}</td><td>${x.g} 班，第 ${x.r}／${x.n} 名</td></tr>`).join('')}</table>`:'<p class="dm sm">還沒有參加過月末評價。</p>'}
+  <p class="dm sm" style="margin-top:12px">每個月最後一個星期五評價。班級越高，上課進步越多。連續三次 A 會進出道組，連續六次 D 會解約。</p>
+  ${les17().length&&!off17()&&!don17().some(Boolean)?'<button class="btn" data-a="lv17">今天向公司請假<small>出席率會下降，影響月末評價</small></button>':''}<button class="btn c" data-a="close">關閉</button>`)}
+
+/* 月末評價 */
+const T17={
+ da:{g:[['몸 쓰는 게 달라졌네 / 연습한 티 난다','身體的用法不一樣了 / 看得出來有練'],['중심이 안 흔들려 / 좋아','重心沒有晃 / 很好'],['박자 뒤로 끄는 거 / 누가 알려 줬어? 좋다','把拍子往後拖的感覺 / 誰教你的？很好']],b:[['팔이 먼저 가잖아 / 골반부터','你的手先走了 / 從骨盆開始'],['순서는 맞는데 / 춤은 아직 아니야','順序是對的 / 但還不算在跳舞'],['거울 보지 마 / 거울 없으면 못 추잖아','不要看鏡子 / 沒有鏡子你就不會跳了']]},
+ vo:{g:[['첫 소절에서 다 들었어','第一句我就聽到了'],['고음보다 / 숨 쉬는 데가 좋았어','比起高音 / 你換氣的地方更好'],['음색이 이제 / 네 거 같다','音色現在 / 像是你自己的了']],b:[['음정은 맞아 / 근데 누구 노래야?','音準是對的 / 但這是誰的歌？'],['뒤로 갈수록 목으로 버텨 / 그러다 다쳐','越後面越用喉嚨撐 / 這樣會受傷'],['가사 들려야지 / 한 글자도 안 들려','歌詞要聽得見 / 我一個字都沒聽到']]},
+ ra:{g:[['이제 말하는 것 같다 / 랩 같지 않고','現在像在說話 / 不像在背 Rap'],['가사 네가 썼지? / 티 나','歌詞是你自己寫的吧？ / 聽得出來']],b:[['발음 뭉개져 / 천천히 해도 돼','咬字糊掉了 / 慢一點沒關係'],['세게만 하지 마 / 세면 다 똑같아','不要只會用力 / 全部用力就都一樣了']]},
+ ac:{g:[['대사 없을 때가 더 좋았어','沒有台詞的時候更好'],['눈이 거짓말을 안 하네','眼神沒有說謊']],b:[['연기하지 마 / 그냥 들어','不要演 / 先聽對方說'],['우는 척하지 마 / 안 울어도 돼','不要假裝哭 / 不哭也可以']]},
+ ex:{g:[['카메라 찾는 거 빨라졌네','找鏡頭變快了']],b:[['표정이 하나야 / 계속 놀란 얼굴','表情只有一種 / 一直很驚訝的臉']]},
+ co:{g:[['이 멜로디 / 누가 써 준 거 아니지?','這段旋律 / 不是別人幫你寫的吧？']],b:[['훅이 없어 / 다시 가져와','沒有記憶點 / 重寫再拿來']]}};
+QE.ev17=d=>({t:'月末評價',p:fresh(['代表、製作人和老師們坐成一排，每個人面前都有你的名字。','地板中央貼了一個叉。輪到你的時候，音響剛好靜下來。','走廊上的人都在小聲背歌詞。門開了，叫的是你的名字。','攝影機立在正中間，紅燈已經亮了。'],'ev17p'),w:'韓國經紀人',x:d.x,h:`<p class="sm dm" style="margin-top:8px">本月出席 ${rate17()}%。目前在 ${S.ct.g} 班。</p>`,o:[
+  ['表演最拿手的歌','穩定，失誤少',()=>ev17(R(0,5),0)],['挑戰沒做過的風格','可能大好，也可能失誤',()=>ev17(R(-9,14),1)],
+  ...(S.co>=35?[['表演自己寫的歌',`看創作 ${sk18('co')}`,()=>ev17((S.co-45)*.22+R(-3,6),2)]]:[]),['和練習生組隊表演',`看人緣 ${Math.round(S.fr)}`,()=>ev17((S.fr-45)*.14+R(-3,5),3)]]});
+function ev17(b,k){
+  const c=S.ct,rt=rate17(),s=base17()+b+(rt>=95?3:rt>=80?1:rt>=60?-2:-7)+(S.me-50)*.05,m=s-goal17(),g=gr17(m),n=N17(),r=Math.max(1,Math.min(n,Math.round(n/(1+Math.exp((m-2)/8))+R(-.8,.8)))),up='DCBA'.indexOf(g)-'DCBA'.indexOf(c.g);
+  c.ev=mKey();c.at=c.tt=0;c.h.unshift({y:year()+'.'+mon(),g,r,n});c.h.length=Math.min(c.h.length,48);c.g=g;c.a=g==='A'?c.a+1:0;c.d=g==='D'?c.d+1:0;
+  const ks=['da','vo',...Object.keys(cp().w).filter(x=>E17[x]&&x!=='da'&&x!=='vo')],so=[...ks].sort((a,b)=>S[b]-S[a]),hi=so[0],lo=so[so.length-1],LT=x=>{const v=S[x]-goal17()+R(-3,3);return v>=16?'A':v>=3?'B':v>=-10?'C':'D'};
+  const ln17=(x,q)=>{const e=fresh(T17[x][q],'t17'+x+q);return ln('ko',e[0],e[1])},tn=x=>({da:'舞蹈老師',vo:'聲樂老師',ra:'Rap 老師',ac:'演技老師',ex:'鏡頭老師',co:'製作人'}[x]);
+  const ok=b>=3,tx=['你選了最熟的那首，最後一個動作穩穩停住。','新的風格讓所有人抬起頭。','前奏一出來，有人問這是誰寫的。','你們對看一眼，同時吸氣。'][k]+(ok?'結束的時候，有人忘了按下計時器。':b<-2?'中間有一拍空掉了，你自己接了回來。':'老師們低頭寫了很久。');
+  const fx=eff({me:g==='A'?9:g==='B'?4:g==='C'?-1:-6,fan:g==='A'?RI(80,260):g==='B'?RI(20,90):0});log(`月末評價 ${g}，第 ${r}／${n} 名`,tx,fx);S.strike=c.d;
+  if(g==='A')msg('mg','mg_good');else if(g==='D')msg('mg','mg_bad');
+  if(c.a>=3&&!c.dj&&age()>=13){c.dj=1;ask('dj17',{},1)}else if(c.dj&&(g==='C'||g==='D')){c.dj=0;log('離開出道組','名單重新貼了一次。你把自己的水瓶從那間練習室拿了出來。',eff({me:-8}))}
+  const end=c.d>=6;dlg(`<h2>月末評價結果</h2><div class="g2 num" style="margin-top:12px"><div><div class="big">${g} 班</div><p class="dm sm" style="margin-top:4px">${up>0?'升班了':up<0?'降班了':'維持原班'}</p></div><div><div class="big">第 ${r} 名</div><p class="dm sm" style="margin-top:4px">共 ${n} 位練習生</p></div></div><table style="margin-top:12px">${ks.map(x=>`<tr><td>${E17[x]}</td><td>${LT(x)}</td></tr>`).join('')}<tr><td>出席</td><td>${rt}%</td></tr></table>${bub(tn(hi),ln17(hi,'g'))}${lo!==hi?bub(tn(lo),ln17(lo,'b')):''}<button class="btn pri" data-a="close">${end?'關閉':'回練習室'}</button>`);
+  if(end){log('與公司解約','連續六次月末評價都是 D，你和 '+S.co_+' 結束了練習生合約。公司沒有再追討訓練費，你可以重新參加徵選。',[]);leave()}}
+QE.dj17=()=>({t:'出道組名單',p:'佈告欄前面擠滿了人。名單只有一張紙，你的名字在上面。',w:'韓國經紀人',x:null,o:[['打電話告訴家人','家人支持和心理上升',()=>log('進入出道組','電話那頭先是安靜，然後有人尖叫。你把手機拿遠了一點。',eff({par:10,me:12}))],['先回練習室','舞蹈和歌唱上升',()=>log('進入出道組','燈還沒全亮，你已經在拉筋。門後傳來第二個人的腳步聲。',eff({da:3,vo:3,me:6}))]]});
+QE.or17=()=>({t:'公司訓練開始',p:`${S.co_} 發給你一張課表和門禁卡。舞蹈、聲樂、語言到品德教育，都由公司安排老師，不用再去外面的教室。`,h:`<table style="margin-top:10px"><tr><td>上學日</td><td>放學後 3 堂</td></tr><tr><td>假日與寒暑假</td><td>白天 5 堂</td></tr><tr><td>星期日</td><td>休息</td></tr><tr><td>每月最後一個星期五</td><td>月末評價</td></tr></table>`,o:[['收好課表','從今天開始',()=>log('公司訓練開始',`你被分到 ${S.ct.g} 班。置物櫃的鑰匙上貼著你的名字。`,eff({me:4}))]]});
+function day17(){
+  if(S.over)return;if(!S.ct||S.ct.co!==S.co_)mig17(S);if(!tr17())return;const c=S.ct;
+  if(!c.hi){c.hi=1;c.g=gr17(base17()-goal17());return ask('or17',{},1)}
+  const d=dd17();if(d===4)msg('mg','mg_eval');
+  if(d===0&&S.dn-c.j>=14&&c.ev!==mKey())ask('ev17',{x:(q=>ln('ko',q[0],q[1]))(fresh([['순서 네 번째야 / 물 마시고 와','你是第四個 / 先去喝水'],['긴장하면 바닥 봐도 돼 / 대신 시작하면 앞에 봐','緊張的話可以看地板 / 但開始之後要看前面'],['이번 달 고생한 거 알아 / 그냥 보여 줘','我知道你這個月很辛苦 / 展現出來就好'],['대표님 오늘 기분 좋으셔 / 지금이야','代表今天心情很好 / 就是現在']],'ev17m'))},1)}
+
+/* 外面的教室換成公司練習室 */
+const X17={dance:['舞蹈加練','公司練習室，免費',['空的練習室要用搶的，你贏了隔壁的練習生半步。','你把今天的課重跳了一遍，這次沒有人喊停。','地板還留著上一個人的腳印，你踩著它開始。','練到最後，你和鏡子裡的人同時坐下來。']],vocal:['歌唱加練','公司練唱室，免費',['練唱室只有一坪，你的聲音剛好填滿。','你把同一句錄了十二次，第七次最好。','隔壁間在唱同一首歌，你們默默合了一段。','門上的小窗有人經過，停下來聽了三秒。']],street:['自主練習','找一間空的練習室',['你把被糾正的地方寫在手背上，一個一個練掉。','三個練習生共用一面鏡子，沒有人說話。','你在走廊盡頭對著窗戶練，玻璃剛好當鏡子。']],rap:['Rap 加練','借公司錄音室'],act:['演技加練','借公司小教室'],cam:['鏡頭加練','用練習室的攝影機']};
+{const a=acts;acts=function(){const o=a();return in17()?o.map(x=>X17[x.id]?{...x,n:X17[x.id][0],d:X17[x.id][1]}:x):o}}
+{const a=act0;act0=function(id,arg,free,k){
+  if(!in17()||!/^(dance|vocal|street)$/.test(id))return a(id,arg,free,k);
+  if(S.over)return;if(S.need.length)return toast('先處理上方的重要決定');if(S.ap<1)return toast('今天的行動用完了');if(S.st<12)return toast('體力不足，先休息一下');
+  const f=(S.st>35?1:.7)*({big:1.15,mid:1.06,small:1}[cp().tier]||1);S.ap--;
+  const fx=eff(id==='dance'?{da:3.9*f,ch:.4,st:-13}:id==='vocal'?{vo:3.9*f,me:1,st:-8}:{da:2*f,vo:2*f,st:-9});log(free?`「${free}」`:X17[id][0],fresh(X17[id][2],'x17'+id),fx);closeD();after()}}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -3436,7 +3550,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
