@@ -94,6 +94,9 @@ textarea.gr.bigT{min-height:220px}
 .st8{padding:11px 0;border-top:1px solid var(--ln)}.st8:first-child{border-top:0;padding-top:0}.s1{display:flex;align-items:center;gap:8px;margin-bottom:6px}.s1 strong{font-size:17px}.s1 b{white-space:nowrap}.s1 .tagd{margin-right:auto}.spk{width:60px;height:18px;flex:none}.spk polyline{fill:none;stroke:var(--ac);stroke-width:1.5;vector-effect:non-scaling-stroke}.s2{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dm);margin-top:5px}.s2 .up{color:var(--ok)}.s2 .dn{color:var(--no)}.s2 .r{margin-left:auto}.st8 .bar{height:6px}
 
 .sw12{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.35);margin-right:6px;vertical-align:-2px}
+
+.wk22{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 8px}.wk22>div{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;border-radius:12px;min-width:0}.wk22>.on{background:var(--s2)}.wk22 b{font-size:13px}.wk22 span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-size:16px}.wk22 .e{background:none;opacity:.4}.wk22 small{font-size:10.5px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk22{display:flex;align-items:center;gap:10px;padding:7px 4px;min-height:44px}.rk22>b{width:26px;text-align:center;flex:none}.rk22>div{flex:1;min-width:0}.rk22 small{display:block;font-size:12px;color:var(--dm)}.rk22.me{background:var(--s2);border-radius:12px;color:var(--ac)}.rk22 .up{color:var(--ok)}.rk22 .dn{color:var(--no)}
 </style>
 </head>
 <body>
@@ -1623,7 +1626,7 @@ function schedH(){
   else if(S.need.length)m=needH();
   else if(S.ev){const e=EV.find(x=>x[0]===S.ev.id);m=`<div class="pn"><h2>${e[3]}</h2><p style="margin-top:6px">${esc(e[4].replace('{city}',S.loc.city))}</p>${S.ev.x?bub(WH[S.ev.w],S.ev.x):''}${e[6].map((o,i)=>`<button class="btn" data-a="ev:${i}">${esc(o[0])}</button>`).join('')}</div>`}
   const lock=S.need.length||S.over;
-  return`${S.over?'':dayH()}${m}${box17()}${box20()}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
+  return`${S.over?'':dayH()}${m}${box17()}${S.need.length?"":star22()}${box20()}<div class="g2"><button class="btn" data-a="open:shop">🛍️ 逛街購物<small>${esc(S.loc.city)}商圈與網購</small></button><button class="btn" data-a="open:ward">👗 我的衣櫃<small>${now9().length} 件，今日穿搭 ${ootd().score} 分</small></button></div>
   ${lock?'':`${actsH()}
   <div class="sec"><h3>自由輸入</h3><span class="sm dm">消耗 1 次行動</span></div><div style="display:flex;gap:8px"><textarea class="in gr" rows="1" id="free" placeholder="寫下你想做的任何事" enterkeyhint="send">${esc(U.free)}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none;align-self:flex-end" data-a="free">去做</button></div>
   ${goH()}`}
@@ -2412,7 +2415,7 @@ function tick(auto){ /* 前進一天 */
   S.st=cl(S.st+(S.deb||S.co_?6:7)+(100-S.st)*.05+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
-  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
+  if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();day18();day19();day20();day22();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
   const p=auto?.018:.13;if(Math.random()<p)famTalk();if(age()>=7&&S.sch.st==='in'&&Math.random()<p*.4)push('friend',compose('friend',C().l));if(S.co_&&Math.random()<p)push('mg',mgr());if(S.deb&&Math.random()<p*.4)mateTalk();if(S.fan>150&&Math.random()<p){S.dm.unshift(fan('warm'));S.dm.length=Math.min(S.dm.length,12);S.nw.ig=Math.min(9,(S.nw.ig||0)+1)}
   return S.need.length||S.ev||kb||age()!==a0;
 }
@@ -4125,6 +4128,167 @@ function fans21(t,n,l){const u=new Set(),ls=new Set(),o=[];for(let i=0;i<n;i++){
 {const a=ms20;ms20=function(j){const p=S.mf[+j],b=p&&p.me;a(j);if(!p||b||!p.me)return;const s=p.me,i=MF20.findIndex(m=>m[1].split('{n}').every(q=>p.x.z.includes(brk(q).trim())||p.x.z.includes(q.trim()))),r=read21(s);
   const k=/不是我|才沒|我沒有|没有啦|not me|나 아니|私じゃない/i.test(s)?'deny':/刪|delete|지워|消して/i.test(s)?'del':/給我|傳給我|send|보내 줘|ちょうだい/i.test(s)?'give':/我也要|也想要|me too|나도/i.test(s)?'want':r.emo.includes('love')?'love':r.emo.includes('laugh')&&[...s].length<12?'laugh':'';
   const e=k?fresh(MI21[k],'mi21'+k):i>=0&&Math.random()<.75?fresh(MA21[i],'ma21'+i):null;if(e)p.r=ln('ko',e[0],e[1]);else{const q=plan21(G21,r,0,'m0');p.r=join21([line21(G21,q[0]||([...r.cut].length>1?'echo':'ans'),'ko',r,'g')],'ko',r)}save('auto');render()}}
+/* ================= 第二十二部：代表星期、UNNO、會變動的韓娛圈、突發邀約、安可 ================= */
+/* UNNO：[團名, 粉絲名, g/b, 出道年, 月, 日, 粉絲(萬), 隊長序, 成員…] */
+const UN22=[
+['OURMONDAY','DAYONE','g',2026,5,24,853,0,['盧恩書','June','陳詩涵','秋惠琳']],
+['SAYLESS','OKAY','b',2026,5,31,1310,0,['河俊賢','劉宥廷','王宇軒','片泰伍']],
+['AFTERFIVE','PM','g',2027,1,3,260,1,['Intan','Grace','Ratna','黃秀英','Harper','蔡秀英','朴恩書']],
+['LATECALL','RING','b',2027,2,14,120,0,['郭建昊','玉俊永','Ilham','蔡以諾','張承宰','卓東賢','Fajar']],
+['DAYOFF','TRIP','g',2027,9,12,58,0,['Scarlet','Aisha','元秀彬','Ella','Intan','Ratna','殷書允','Ploy','山本澪']],
+['NOWAY','WAY','b',2027,9,19,64,4,['Benjamin','Dew','Owen','吉成民','Dedi','Ilham','蔡道民','Hadi','Jack']],
+['ONMYWAY','MILE','g',2028,1,23,31,3,['蘇多彬','Olivia','Namtan','View','河佳允']],
+['OUTLATE','HOME','b',2028,1,23,28,1,['洪道勳','玄道允','洪成民','Liam','Agus']],
+['SOONER','LATER','g',2028,5,28,17,2,['Sofia','元瑞允','陳彩恩','玉秀雅','蔡彩琳','Chi','田中美羽']],
+['NOTYET','NEXT','b',2028,5,28,19,3,['孔承民','許品睿','Benjamin','洪俊民','Thomas','李俊昊','Jack']],
+['HOLDON','PAUSE','g',2028,11,12,11,2,['孫真雅','山田陽菜','盧秀珍','池珠熙','秋多恩','Sophia','李詩涵']],
+['EVENSO','STILL','b',2028,11,12,12,2,['河泰俊','毛宇彬','薛道允','Owen','高橋樹','馬泰伍','閔俊書']]];
+/* 虛構的小公司：[公司, 團, g/b, 認識的那位成員, 粉絲(萬)] */
+const SM22=[['TINROOF','RAINCOAT','g','하진',9],['NIGHTBUS','LASTSTOP','b','재온',22],['PAPERBOAT','FOLDED','g','소이',4],['9VOLT','SOCKET','b','태리',14],['ROOFTOP','ANTENNA','g','민하',31],['SUGARGLASS','BRITTLE','g','채온',18],['MINT TAPE','REWIND','b','현오',7],['SLOW CLUB','SNAILMAIL','g','나로',2.5],['HALF MOON','QUARTER','b','이호',12],['WINDOWSEAT','AISLE','g','유슬',26],['PAPERCUT','BANDAID','b','강우',5],['ORANGE BOX','CLEMENTINE','g','다름',6],['STATIC','DIALTONE','b','한결',9],['TEN PM','CURFEW','g','세아',15],['LEFTOVER','MICROWAVE','b','준오',3],['SNOWDAY','MITTEN','g','설희',8],['BLUE FERRY','DOCKSIDE','b','해준',4],['COTTON','LINT','g','온서',5]];
+const WD22=[['日','일','日曜日，太陽的日子','☀️'],['一','월','月曜日，月亮的日子','🌙'],['二','화','火曜日，火的日子','🔥'],['三','수','水曜日，水的日子','💧'],['四','목','木曜日，樹木的日子','🌳'],['五','금','金曜日，金色的日子','✨'],['六','토','土曜日，土地的日子','🪴']];
+/* 粉絲解謎 [條件, 熱搜韓, 熱搜華, 標題韓, 標題華, [留言韓, 留言華]…]；{g} 團 {n} 你 {x}{y} 隊友 {f} 粉絲名 {c} 人數 */
+const CL22={
+wd:['{g} 생일 요일','{g} 生日是星期幾','{g} 멤버들 생일 요일 찾아본 사람? 월화수목금토일 한 명씩이야','有人查過 {g} 成員生日是星期幾嗎？週一到週日，剛好一人一天',['잠깐 달력 켜고 왔는데 진짜네','等一下我去開了日曆回來 是真的'],['우연히 이렇게 될 확률 0.6%래 소름','說是碰巧的話機率只有 0.6% 雞皮疙瘩'],['회사가 처음부터 노린 거면 무섭다','如果公司一開始就計畫好 那有點可怕']],
+mo:['{x} 월요일','{x} 星期一','{x} 월요일에 태어난 거 알고 있었어? 월요일의 월은 달 월이잖아','你們知道 {x} 是星期一出生的嗎？星期一就是「月」曜日，月亮的那個月',['이름 듣고 달인 줄은 알았는데 생일까지?','名字有月亮我知道 連生日都是？'],['이 팀 요일 하나씩 다시 봐야겠다','這一團每個人的星期都要重看一次了'],['나 오늘 잠 안 자','我今天不睡了']],
+fi:['{y} 화요일 빨강','{y} 星期二 紅色','{y} 대표색 빨강이고 화요일생. 화요일의 화는 불 화','{y} 的代表色是紅色，又是星期二出生。星期二是「火」曜日',['야 이 팀 뭐야 진짜','欸這個團到底怎麼回事'],['색깔이랑 요일이 맞는 멤버가 또 있는지 찾는 중','正在找還有誰的顏色跟星期對得上'],['끼워 맞추기 아니냐고 하기엔 너무 맞음','想說是硬湊的 但也對得太準了']],
+co:['{g} 대표색 합치면','{g} 代表色加起來','멤버 대표색 조명을 한곳에 다 비추면 무슨 색이 되는지 해 봤어','我試著把其他成員代表色的燈光全部打在同一個地方',['흰색','白色'],['잠깐 {n} 대표색이 흰색이잖아','等等 {n} 的代表色不就是白色嗎'],['물감 말고 빛이면 맞아. 빛은 다 모이면 하얘져','不是顏料，是光的話沒錯。光全部聚在一起會變白'],['그럼 {n}은 나머지 다 합친 색이라는 거야? 나 울어','所以 {n} 是其他人全部加起來的顏色？我哭了']],
+su:['{g} 이름의 뜻','{g} 團名的意思','팀 이름 {g}, 쉬는 날이라는 뜻이 아니라 일요일이 꺼졌다는 뜻이면?','團名 {g}，如果意思不是放假，而是「星期日被關掉了」呢？',['일요일에 태어난 멤버가 누군데','星期日出生的是誰'],['{n}','{n}'],['제발 여기서 멈춰 심장 아파','拜託停在這裡 我心臟會痛']],
+fin:['잊혀진 일요일','被遺忘的星期日','[해석] 잊혀진 일요일. 여섯 개의 빛이 모여야 보이는 하얀색','【解析】被遺忘的星期日。所有的光聚在一起，才看得見那個白色',['일주일에 하루가 꺼져 있었고 나머지는 자기 하루를 지키고 있었던 거야','一週裡有一天被關掉了，其他人各自守著自己的那一天'],['빛이 다 모인 순간 하얘지고 그제야 일요일이 있었다는 걸 기억해 냄','光聚在一起變成白色的那一刻，才想起來還有星期日'],['그래서 우리가 {f}구나. 일요일을 기억하는 사람들','所以我們才叫 {f}。是記得星期日的人'],['회사: 아 그런 뜻이었어요?','公司：啊原來是這個意思嗎？']]};
+/* 與 UNNO 相遇：{a} 藝名 {p} 擔當 {u} 團 */
+const UE22=[
+['音樂節目後台的自動販賣機',' {u} 的 {a} 投了錢，掉下來兩罐。',[['收下，然後回請一瓶水','人緣',{fr:3,me:3},'你們站著喝完，誰也沒說話，瓶蓋收在同一個口袋。'],['問她們那一團的事','擔當是{p}',{ch:1.5,me:2,co:1},'{a} 說當{p}最難的是不能先慌。你把這句話寫在手機裡。'],['提議用這兩罐拍一支影片','漲粉',{fan:1.4,ch:1},'三十秒的影片，兩邊的粉絲都在猜是什麼口味。']]],
+['彩排的時候麥克風故障','工作人員跑來跑去，{u} 站在台側等。{a} 把自己的手麥遞給你。',[['接過來把副歌唱完','歌唱',{vo:2,me:3,fan:1},'你還麥的時候，上面多了一張你的貼紙。'],['先讓 {u} 彩排','人緣',{fr:4},'{u} 全團對你鞠躬，鞠完發現順序亂了又重來一次。'],['清唱給導播聽音準','歌唱、心理',{vo:2.4,st:-3,fan:1.2},'控制室按了錄音鍵，說這段留著。']]],
+['電視台地下停車場','兩台保母車並排，{a} 從車窗探出頭，問你有沒有多的充電線。',[['借出去，不急著要回來','親近度',{fr:3},'一週後線回來了，附了一包餅乾。'],['交換最近在聽的歌','創作、心理',{co:1.8,me:3},'{a} 的歌單第一首，是你們出道曲的收錄曲。'],['約好下次一起吃飯','人緣',{fr:2.5,me:2},'日期改了四次，最後約在練習室吃飯捲。']]],
+['年底合作舞台的分組表','你的名字下面寫著 {u} {a}，{p}。',[['主動去要走位表','舞蹈',{da:2,fan:1},'{a} 把走位畫在便條紙上，你的箭頭用了不同的顏色。'],['提議加一段兩團互換動作','舞蹈、表情管理',{da:1.4,ex:1.6,fan:1.6,st:-4},'播出那天，兩個粉絲名一起上了熱搜。'],['先約時間把對方的歌聽熟','歌唱、親近度',{vo:1.4,fr:2},'你唱錯一個字，{a} 說這樣比較好聽。']]],
+['UNNO 的社長也叫 Minseo','{a} 看了你的名牌很久，說你和自家社長同名。',[['立刻站直，假裝是社長','演技、粉絲',{ac:2,me:4,fan:1.4},'你宣布今天提早下班。{u} 有三個人真的開始收包包。'],['問社長是怎樣的人','心理',{me:3,co:1},'{a} 想了想，說：「看到建議排休息，就一定會讓我們休息。」'],['交換簽名專輯','親近度',{fr:3},'{a} 在你的名字旁邊畫了一個小小的皇冠。']]],
+['便利商店的關東煮前面','凌晨一點，{u} 的 {a} 正在猶豫要不要加魚板。',[['幫忙決定，兩個都加','心理、人緣',{me:4,fr:2},'你們蹲在店外吃完，經紀人的電話同時響了。'],['聊剛出道的時候','創作、心理',{co:1.6,me:3},'{a} 說出道那天記得最清楚的，是鞋子有點大。'],['合照傳給 {f} 看','粉絲',{fan:1.6},'照片裡主角是關東煮，兩個人都只有半張臉。']]]];
+/* 突發邀約 [名稱, 邀請方說明, 適合, 接受效果, 接受文字, 婉拒效果, 婉拒文字] */
+const IV22=[
+['🎓 大學祭壓軸','明天晚上，戶外舞台，學生會長的信寫了三頁。',{fan:2,me:4,st:-14,mo:1500000},'最後一首歌，整個操場的手機燈一起亮了。',{fan:-.4,me:1},'學生會長回信說沒關係，明年會寫四頁。'],
+['📻 電台直播','今晚十點，來賓臨時生病，需要有人補上。',{fan:1,ac:1,st:-6},'你唸完廣告詞才發現麥克風一直開著，聽眾說這段最好笑。',{fan:-.2,st:3},'後來是主持人自己唱了四首歌撐完。'],
+['🏢 企業尾牙','酬勞很高，觀眾平均年齡五十歲。',{mo:6000000,st:-12,me:-2},'坐第一排的部長會跳你們的副歌，而且拍子很準。',{me:3},'你們空出一個晚上，在宿舍煮了一鍋太多的泡麵。'],
+['✈️ 海外拼盤演出','三天來回，時差五小時，飛機餐是雞肉或雞肉。',{fan:3,le:1.5,st:-20,me:2,mo:4000000},'有人舉著用你母語寫的牌子，文法全對。',{fan:-.6,st:4},'那天的時間表空著，你終於把衣服摺完了。'],
+['🏪 新品一日店長','在明洞站四個小時，站著，微笑。',{fan:1.2,ch:1.5,mo:2500000,st:-10},'你結帳的速度愈來愈快，最後一位客人是你們的美術老師。',{fan:-.2},'品牌換了另一位，她傳訊息說腳好痠。'],
+['🎞️ 紀錄片跟拍','攝影機會跟著你一整天，包括吃飯和發呆。',{fan:2,me:-5,ex:1.5},'播出的時候，最多人討論的是你把青椒藏進別人碗裡。',{me:4},'導演說等你想讓人看的時候再來。'],
+['🎤 OST 邀唱','戲後天就播，錄音只有三個小時。',{vo:3,mo:3000000,st:-9,fan:1},'男女主角吵架的時候，你的聲音慢慢進來。',{fan:-.2,vo:.5},'那首歌後來由別人唱，你在練習室也唱了一遍。'],
+['🏃 慈善路跑','清晨六點，十公里，要跟市長合照。',{fr:3,me:4,st:-18,fan:.8},'你跑在一位六十歲阿姨後面，一直沒有追上。',{st:4},'你睡到九點，陽光已經到了床尾。'],
+['🎮 遊戲實況來賓','直播四小時，聊天室不會手下留情。',{fan:1.8,me:2,st:-8},'你死了十九次。第二十次的時候，三萬個人一起打了歡呼。',{fan:-.2},'實況主說會幫你留著那個存檔。'],
+['👗 時裝週看秀','品牌送來一件很難走路的外套。',{ch:2.5,fan:1.8,st:-10},'下車的那六步，被拍了四百張。',{fan:-.3,me:2},'外套退回去之前，你在走廊穿著它走了兩圈。']];
+/* 公司倒閉的告別 */
+const BY22=[['交換簽名專輯，寫上今天的日期',{me:-2,fr:4,co:1.5},'{r} 在你的專輯上寫了很久，只寫了一句：「下次換我去看你。」'],['陪 {r} 把置物櫃清空',{me:-3,fr:5},'最後一樣東西是一雙舊舞鞋。{r} 說尺寸跟你一樣，留給你。'],['在那個團最後一次舞台站到最前面看',{me:-1,da:1.5,fr:3},'音樂停了以後，{r} 沒有馬上放下手。你也沒有。']];
+const AF22=[['나 댄스 학원에서 애들 가르치기 시작했어 / 첫 시간에 너희 노래 틀었어','我開始在舞蹈教室教小朋友了 / 第一堂課放了你們的歌'],['나 새 회사 들어갔어 / 다시 연습생이야 웃기지','我進新公司了 / 又變回練習生 很好笑吧'],['학교 복학했어 / 점심시간이 이렇게 길었나','我復學了 / 午休原來這麼長嗎'],['너 음방 봤어 / 엄마가 너 살 빠졌대 밥 먹어','看到你上音樂節目了 / 我媽說你瘦了 去吃飯'],['우리 팀 다 같이 밥 먹었어 / 무대 얘기는 한 번도 안 했어 이상하지','我們全團一起吃飯了 / 一次都沒提到舞台 很奇怪吧']];
+/* 隊友發現你累了 [韓, 華] {n} */
+const TI22=[['{n} 너 얼굴 하얘 / 매니저님한테 말했어','{n} 你臉色好白 / 我跟經紀人說了'],['계단에서 난간 잡는 거 봤어 / 괜찮은 거 아니지','我看到你下樓梯扶著欄杆 / 你不是沒事吧'],['너 오늘 밥 반도 안 먹었어 / 이리 와 앉아','你今天飯吃不到一半 / 過來坐下'],['안무 틀린 적 없는 애가 두 번 틀렸어 / 자자 우리','從來不會跳錯的人錯了兩次 / 我們去睡吧'],['너 거울 보면서 졸았어 서서 / 진짜로','你剛剛看著鏡子睡著了 站著 / 真的'],['가방 이리 줘 / 말하지 말고 그냥 줘','包包給我 / 不要講話 給我就好']];
+/* ---------- 第二十二部 ---------- */
+/* S.w22：un 自訂的 UNNO 名單、uf UNNO 粉絲、sm 小公司、rk 上週名次、cl 已揭開的線索、nc 下一條線索日、ni/ne/nb 下次邀約、相遇、倒閉日、tr 上次被提醒日、hd 硬撐次數、ld 每週更新日、af 之後的消息 */
+UN22.forEach(u=>{if(!RG[u[2]].includes(u[0]))RG[u[2]].push(u[0]);D16[u[0]]=[u[3],u[4],u[5],u[8].length]});
+const PD22=['主唱','主舞','主 Rapper','領唱','領舞','門面','副唱','副 Rapper','中心'];
+const um22=(g)=>{const u=UN22.find(x=>x[0]===g),o=w22().un[g];return u?(o||u[8].map((n,i)=>[n,(i===u[7]?'隊長，':'')+PD22[i%PD22.length]])):[]};
+function w22(){const w=S.w22||(S.w22={});if(!w.un)Object.assign(w,{un:{},uf:Object.fromEntries(UN22.map(u=>[u[0],u[6]*1e4])),sm:SM22.map((x,i)=>({i,f:x[4]*1e4,m:RI(35,90),bd:0,st:i<12?'on':'wait'})),rk:{},cl:[],nc:S.dn+RI(2,4),ni:S.dn+RI(2,5),ne:S.dn+RI(4,8),nb:S.dn+RI(12,22),tr:-99,hd:0,ld:S.dn,af:[],sd:-1});return w}
+const mig22=s=>{if(!s.deb)return;const o=S;S=s;try{w22()}finally{S=o}};
+{const a=load;load=function(o){a(o);if(S===o){mig22(S);render()}}}
+
+/* ===== 代表星期 ===== */
+const wd22=m=>m.wd!=null&&m.wd!==''?+m.wd:m.by?new Date(Date.UTC(+m.by,+m.bm-1,+m.bd)).getUTCDay():-1;
+const meB22=()=>({by:S.p.by,bm:S.p.bm,bd:S.p.bd,wd:pi19().wd});
+const crew22=()=>[{i:-1,n:nm(),m:pi19(),w:wd22(meB22())},...S.mb.map((m,i)=>({i,n:m.n,m,w:wd22(m)}))];
+const wkH22=()=>{const c=crew22();return`<div class="wk22">${[1,2,3,4,5,6,0].map(d=>{const l=c.filter(x=>x.w===d);return`<div class="${d===dow()?'on':''}"><b>${WD22[d][0]}</b>${l.map(x=>`<span style="${hx19(x.m.co)?`box-shadow:0 0 0 2px ${x.m.co}`:''}">${esc(one19(x.m.em)||x.n.slice(0,1))}</span><small>${esc(x.n)}</small>`).join('')||'<span class="e">－</span>'}</div>`}).join('')}</div>`};
+const sel22=m=>`<label class="fld"><span>代表星期</span><select class="in" id="r22w"><option value="">依生日，星期${WD22[Math.max(0,wd22({...m,wd:''}))][0]}</option>${[1,2,3,4,5,6,0].map(d=>`<option value="${d}" ${m.wd!=null&&m.wd!==''&&+m.wd===d?'selected':''}>星期${WD22[d][0]}（${WD22[d][2]}）</option>`).join('')}</select></label>`;
+const rw22=m=>{const e=$('#r22w');if(e)m.wd=e.value};
+{const a=ed18;ed18=function(i){a(i);const m=S.mb[+i],b=$('#dlg [data-a^="sv18"]');if(m&&b)b.insertAdjacentHTML('beforebegin',sel22(m))}}
+{const a=sv18;sv18=function(i){const m=S.mb[+i],e=$('#r22w'),v=e?e.value:null;a(i);if(m&&v!=null&&!$('#dlg.on')){m.wd=v;after()}}}
+{const a=me19;me19=function(){a();const b=$('#dlg [data-a="msv19"]');if(b)b.insertAdjacentHTML('beforebegin',sel22(meB22()))}}
+{const a=msv19;msv19=function(){const e=$('#r22w'),v=e?e.value:null;a();if(v!=null&&!$('#dlg.on')){pi19().wd=v;after()}}}
+{const a=all18;all18=function(){a();const h=$('#dlg h2');if(h&&S.deb)h.insertAdjacentHTML('afterend',wkH22()+'<p class="sm dm">代表星期照生日算，點成員可以自己改。</p>')}}
+/* 今日主角 */
+function star22(){if(!S.deb||S.over)return'';const l=crew22().filter(x=>x.w===dow()),d=WD22[dow()],w=w22();if(!l.length)return'';const x=l[0],done=w.sd===S.dn;
+  return`<div class="pn"><div style="display:flex;gap:10px;align-items:center">${av19(x.m,d[3])}<div style="min-width:0"><b>星期${d[0]}，${l.map(y=>y.i<0?'你':esc(y.n)).join('、')} 的日子</b><p class="sm dm">${d[2]} ${d[3]}</p></div></div>${done?`<p class="sm" style="margin-top:8px">${esc(w.st||'今天過得很好。')}</p>${x.i<0&&w.sr?`<div class="cm">${w.sr.map((c,i)=>bub('留言 '+(i+1),c)).join('')}</div>`:''}`:x.i<0?`<div style="display:flex;gap:8px;margin-top:10px"><textarea class="in gr" rows="1" id="sd22" placeholder="今天輪到你，寫一句話給${esc(fn12())}">${esc(U.sd22||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none" data-a="sd22">發布</button></div>`:`<div class="g2" style="margin-top:10px"><button class="btn" style="margin:0" data-a="sg22:a">幫 ${esc(x.n)} 應援<small>團魂、感情</small></button><button class="btn" style="margin:0" data-a="sg22:b">交換一件小事<small>心理恢復</small></button></div>`}</div>`}
+document.addEventListener('input',e=>{if(e.target.id==='sd22')U.sd22=e.target.value;if(e.target.id==='en22')U.en22=e.target.value});
+const ST22={a:['你在 {n} 的水瓶上貼了一張紙條，寫著「今天你最大」。{n} 貼在手機殼裡面。','全團把最後一塊炸雞讓給 {n}。{n} 說這種壓力太大了，然後吃掉。','{n} 走進練習室時，大家照著應援法喊了名字。{n} 退出去重走了一次。'],b:['{n} 教你綁一種不會掉的鞋帶，你教 {n} 怎麼在三分鐘內睡著。','你們交換了耳機。{n} 的歌單有一首是雨聲，整整四十分鐘。','{n} 說了一件小時候的事，你也說了一件。講完兩個人都覺得餓了。']};
+function sg22(k){SC=0;const w=w22(),x=crew22().find(y=>y.w===dow()&&y.i>=0);if(!x||w.sd===S.dn)return;w.sd=S.dn;w.st=fresh(ST22[k],'st22'+k).replaceAll('{n}',x.n);aff(x.i,k==='a'?5:3,-3);if(k==='a')spUp(3);log(`星期${WD22[dow()][0]}的 ${x.n}`,w.st,eff({me:k==='b'?6:3,fan:S.fan*.0008+20}));after()}
+function own22(s,c,k){S.op=S.op||[];S.op.unshift({t:S.t,d:S.d,a:'ig',s,k:Math.round(S.fan*R(k*.4,k)+60),c});S.op.length=Math.min(S.op.length,12)}
+const l22=r=>w22().sr=r;
+function sd22(){SC=0;const w=w22(),t=String(U.sd22||'').trim();if(!t)return toast('先寫一句話吧');if(guard(t)||w.sd===S.dn)return;w.sd=S.dn;const r=fans21(t,3);w.st='「'+cut19(t,60)+'」';U.sd22='';own22(t,r,.2);log(`星期${WD22[dow()][0]}是你的日子`,w.st,eff({fan:S.fan*.004+80,me:6}));l22(r);after();toast(fn12()+' 看到了')}
+
+/* ===== 粉絲解謎 ===== */
+const rgb22=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
+const hsl22=c=>{const[r,g,b]=rgb22(c),x=Math.max(r,g,b),n=Math.min(r,g,b),d=x-n;let h=0;if(d)h=x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4;return{h:h*60,s:x?d/x:0,l:(x+n)/2}};
+function can22(){ /* 目前這個團成立的線索 */
+  const c=crew22(),o=c.slice(1),me=c[0],out=[],ws=c.map(x=>x.w);
+  if(c.length>=5&&!ws.includes(-1)&&new Set(ws).size===Math.min(7,c.length)&&c.length<=7)out.push('wd');
+  const mo=c.find(x=>x.w===1&&/luna|moon|루나|달|月|露娜/i.test(x.n));if(mo)out.push('mo');
+  const fi=c.find(x=>{if(x.w!==2||!hx19(x.m.co))return 0;const h=hsl22(x.m.co);return h.s>.35&&(h.h<18||h.h>338)});if(fi)out.push('fi');
+  const hu=o.filter(x=>hx19(x.m.co)).map(x=>hsl22(x.m.co)).filter(h=>h.s>.2),w=hx19(me.m.co)?hsl22(me.m.co):null;if(w&&w.l>.85&&w.s<.16&&new Set(hu.map(h=>Math.round(h.h/60)%6)).size>=4)out.push('co');
+  if(me.w===0&&/sunday|日曜|週日|周日|星期[日天]|일요일|선데이/i.test(S.deb.g))out.push('su');
+  if(['wd','co','su'].every(k=>out.includes(k)))out.push('fin');return{l:out,x:mo&&mo.n,y:fi&&fi.n}}
+function clue22(k,q){const w=w22(),c=CL22[k],f=t=>t.replaceAll('{g}',S.deb.g).replaceAll('{n}',nm()).replaceAll('{x}',q.x||'').replaceAll('{y}',q.y||'').replaceAll('{f}',fn12());w.cl.push(k);
+  hot(f(c[0]),f(c[1]));S.forum.unshift({t:S.t,src:'Theqoo',x:ln('ko',f(c[2]).replace('여섯 개',String(S.mb.length)+'개'),f(c[3])),cm:c.slice(4).map(z=>ln('ko',f(z[0]),f(z[1]))),me:1,v:Math.round((k==='fin'?9e5:2e5)*R(.7,1.4))});S.forum.length=Math.min(S.forum.length,12);
+  const o0=SC;SC=0;const fx=eff({fan:S.fan*(k==='fin'?.06:.012)+300});SC=o0;log(k==='fin'?'粉絲把謎題拼完了':'論壇有人發現了一件事',f(c[3])+'。',fx);if(k==='fin')ask('sec22',{})}
+QE.sec22=()=>({t:'被遺忘的星期日',p:`論壇把 ${S.deb.g} 的生日、代表色和團名拼成了一個完整的故事，連記者都來問了。公司看著你：「這是我們一開始就設計好的，對吧？」`,o:[
+  ['「終於被你們發現了呢🤍」','漲粉，絕對不承認是剛好',()=>{hot(`${nm()} 드디어 들켰네`,`${nm()} 終於被發現了`);log('一句話的公告',`你只發了一句「終於被${fn12()}發現了呢🤍」。留言在一分鐘內超過一萬則，沒有人知道這是巧合。`,eff({fan:S.fan*.05+2000,me:8,ch:2}))}],
+  ['老實說：「其實是剛好」','心理、團魂上升',()=>{spUp(8);allAff(4,-4);log('其實是剛好',`直播裡你說這全是巧合。安靜三秒後，留言變成同一句：「那更浪漫了。」`,eff({fan:S.fan*.03+1200,me:12}))}],
+  ['把它寫成正式世界觀','填進團體設定，之後能再改',()=>{const g=gi19(),t=`一週裡，有一天被關掉了。其他 ${S.mb.length} 個人各自守著自己的那一天，也各自帶著一種顏色，卻總覺得少了什麼。直到所有的光聚在一起，變成白色，她們才想起來，還有星期日。`;g.wv=g.wv?g.wv+'\n\n'+t:t;S.gi.an=1;hot(`${S.deb.g} 공식 세계관`,`${S.deb.g} 官方世界觀`);log('正式世界觀公開','官方帳號只放了一張全白的圖。放大之後，裡面藏著每位隊友的顏色。',eff({fan:S.fan*.04+1800,co:3,me:6}))}]]});
+
+/* ===== 會變動的韓娛圈 ===== */
+const cat22=(i)=>SM22[i],on22=()=>w22().sm.filter(x=>x.st==='on');
+const rows22=()=>{const w=w22(),sc=(f,g,h)=>lg(f+10)*1000+((hsh(g+Math.floor(S.dn/7))>>>0)%700)+(h||0);
+  const r=[...UN22.filter(u=>out16(u[0])).map(u=>({g:u[0],c:'UNNO',f:w.uf[u[0]],k:'u'})),...on22().map(x=>({g:cat22(x.i)[1],c:x.c||cat22(x.i)[0],f:x.f,k:'s',x}))].map(x=>({...x,s:sc(x.f,x.g)}));
+  if(S.deb)r.push({g:S.deb.g,c:cp().n,f:S.fan,k:'m',s:sc(S.fan,S.deb.g,(cd12()?450:0)+Math.min(400,(S.wins||0)*60))});return r.sort((a,b)=>b.s-a.s)};
+const rowH22=(r,i)=>{const p=w22().rk[r.g],d=p==null?0:p-i-1;return`<div class="rk22 ${r.k==='m'?'me':''}"><b class="num">${i+1}</b><div><b>${esc(r.g)}</b><small>${esc(r.c)}</small></div><span class="num sm ${d>0?'up':d<0?'dn':''}">${p==null?'NEW':d>0?'▲'+d:d<0?'▼'+-d:'－'}</span></div>`};
+function chart22(full){if(!S.deb)return'';const r=rows22(),me=r.findIndex(x=>x.k==='m'),sh=full?r.map((x,i)=>i):[...new Set([0,1,2,me-1,me,me+1])].filter(i=>i>=0&&i<r.length).sort((a,b)=>a-b);let last=-1;
+  return sh.map(i=>{const g=last>=0&&i>last+1?'<p class="dm sm" style="text-align:center">⋯</p>':'';last=i;return g+rowH22(r[i],i)}).join('')}
+function ch22(){dlg(`<h2>韓娛圈即時榜</h2><p class="sm dm" style="margin:4px 0 10px">共 ${rows22().length} 團，每週更新。除了你的團，榜上全是虛構或自訂的團。</p>${chart22(1)}<button class="btn" data-a="un22">🏢 UNNO ENTERTAINMENT<small>12 團的名單，藝名和擔當由你設定</small></button><button class="btn c" data-a="close">關閉</button>`)}
+{const a=forumH;forumH=function(){return(S.deb?`<div class="pn"><div class="sec" style="margin:0 0 6px"><h3>韓娛圈即時榜</h3><button class="tr" style="margin:0" data-a="ch22">看全部</button></div>${chart22()}</div>`:'')+a()}}
+function news22(ko,zh,okk,oz,cm){hot(ko,zh);S.forum.unshift({t:S.t,src:'Pann',x:ln('ko',okk,oz),cm:cm.map(z=>ln('ko',z[0],z[1])),me:0,v:RI(4e4,4e5)});S.forum.length=Math.min(S.forum.length,12)}
+function week22(){ /* 每週：粉絲起伏、你領先時後面會追 */
+  const w=w22();rows22().forEach((r,i)=>w.rk[r.g]=i+1);w.ld=S.dn;for(const g in w.uf)w.uf[g]*=R(.985,1.03);
+  for(const x of w.sm)if(x.st==='on'){const near=x.f<S.fan&&x.f>S.fan*.25;x.f=Math.max(3000,x.f*R(.96,1.06)*(near?1.025:1));x.m=cl(x.m+R(-11,9)+(x.f>2e5?2:0))}}
+function bust22(){const w=w22(),l=on22();if(l.length<7){w.nb=S.dn+20;return 0}const p=l.map(x=>[x,(100-x.m)*(x.bd>1?1.8:1)*Math.random()]).sort((a,b)=>b[1]-a[1])[0][0],c=cat22(p.i);w.nb=S.dn+RI(28,50);
+  const nw=w.sm.filter(x=>x.st==='wait'),q=Math.random();
+  if(q<.3){p.c=out16('OURMONDAY')&&Math.random()<.4?'UNNO':pick(l.filter(x=>x!==p).map(x=>cat22(x.i)[0]));p.m=80;news22(`${c[1]} 소속사 이적`,`${c[1]} 換公司`,`${c[0]} 인수 합병, ${c[1]}은 ${p.c}로 이적`,`${c[0]} 被併購，${c[1]} 轉到 ${p.c}`,[['멤버들 숙소는 어떻게 되는 거야','成員的宿舍怎麼辦'],['팀 유지되는 것만으로 다행','團還在就很好了']])}
+  else{p.st='bust';news22(`${c[1]} 해체`,`${c[1]} 解散`,`${c[0]} 폐업, ${c[1]} 해체 발표`,`${c[0]} 倒閉，${c[1]} 宣布解散`,[['어제도 음방 나왔잖아','昨天不是還有上音樂節目嗎'],['멤버들 다음 달 스케줄까지 올라와 있었는데','下個月的行程都公布了'],['고생했어 진짜','真的辛苦了']]);
+    if(p.bd>=1||Math.random()<.35)ask('by22',{i:p.i,b:p.bd})}
+  if(nw.length&&Math.random()<.8){const n=pick(nw),d=cat22(n.i);n.st='on';n.f=RI(3000,30000);n.m=60;hot(`${d[1]} 데뷔`,`${d[1]} 出道`)}else if(!nw.length){const r=w.sm.find(x=>x.st==='bust'&&x!==p);if(r&&Math.random()<.6){const d=cat22(r.i);r.st='on';r.c='獨立活動';r.m=70;hot(`${d[1]} 재결합`,`${d[1]} 重組回歸`)}}return 1}
+QE.by22=d=>{const c=cat22(d.i),f=t=>t.replaceAll('{r}',c[3]).replaceAll('{g}',c[1]);return{t:`${c[1]} 解散了`,p:`${d.b?`你和 ${c[1]} 的 ${c[3]} 常在後台碰面。`:`你和 ${c[1]} 上過同一個節目。`}${c[0]} 的名牌今天被拆下來，後台那條走廊忽然變得很安靜。`,o:BY22.map(b=>[f(b[0]),'',()=>{log(`${c[1]} 的最後一天`,f(b[2]),eff({...b[1]}));w22().af.push({dn:S.dn+RI(12,30),r:c[3],g:c[1]})}])}};
+function after22(){const w=w22(),x=w.af.find(q=>q.dn<=S.dn);if(!x)return 0;w.af=w.af.filter(q=>q!==x);const t=fresh(AF22,'af22');log(`${x.r} 傳來了訊息`,`${x.g} 解散後，${x.r} 過得好嗎？你看完訊息，把手機放在胸口。`,eff({me:6}),x.r,ln('ko',t[0],t[1]));return 1}
+
+/* ===== UNNO 名單 ===== */
+function un22(){const w=w22();dlg(`<h2>UNNO ENTERTAINMENT</h2><p class="sm dm" style="margin:4px 0 10px">UNNO＝You Know。六女團、六男團，每次都是一女一男一起出道。</p>${UN22.map(u=>`<button class="row" data-a="ug22:${u[0]}"><span class="av">${u[2]==='g'?'🎀':'🎧'}</span><div><b>${u[0]}</b> <span class="sm dm">粉絲名 ${u[1]}</span><p>${u[8].length} 人${u[2]==='g'?'女團':'男團'}，${out16(u[0])?`${u[3]} 年出道${S.bond[u[0]]?`，合作 ${S.bond[u[0]]} 次`:''}`:'還沒出道'}</p></div></button>`).join('')}<button class="btn c" data-a="close">關閉</button>`)}
+function ug22(g){const u=UN22.find(x=>x[0]===g);if(!u)return;dlg(`<h2>${g} <span class="dm">→ ${u[1]}</span></h2><p class="sm dm" style="margin:4px 0 10px">${u[3]}/${u[4]}/${u[5]} 出道。藝名和擔當都能改，之後遇到時會用你取的名字。</p>${um22(g).map((m,i)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><input class="in" id="n22${i}" value="${esc(m[0])}" aria-label="第 ${i+1} 位藝名"><input class="in" id="p22${i}" value="${esc(m[1])}" aria-label="第 ${i+1} 位擔當" placeholder="擔當"></div>`).join('')}<button class="btn pri" data-a="us22:${g}">儲存</button>${w22().un[g]?`<button class="btn c" data-a="ur22:${g}">回到預設名單</button>`:''}<button class="btn c" data-a="un22">回 UNNO</button>`)}
+function us22(g){const u=UN22.find(x=>x[0]===g),l=u[8].map((n,i)=>[$('#n22'+i).value.trim()||n,$('#p22'+i).value.trim()]);if(l.some(x=>guard(x[0]+' '+x[1])))return;w22().un[g]=l;save('auto');un22();toast(g+' 的名單更新了')}
+function ur22(g){delete w22().un[g];save('auto');ug22(g)}
+const sp22=t=>t.replace(/([\u4e00-\u9fff]) (?=[\u4e00-\u9fff])/g,'$1');
+QE.ue22=d=>{const s=UE22[d.i],f=t=>sp22(t.replaceAll('{u}',d.u).replaceAll('{a}',d.a).replaceAll('{p}',d.p||'成員').replaceAll('{f}',fn12()));return{t:f(s[0]),p:f(s[1]).trim(),o:s[2].map(o=>[f(o[0]),f(o[1]),()=>{const e={...o[2]};if(e.fan)e.fan=S.fan*.004*e.fan+200*e.fan;S.bond[d.u]=(S.bond[d.u]||0)+1;log(sp22(`遇到 ${d.u} 的 ${d.a}`),f(o[3]),eff(e))}])}};
+QE.fr22=d=>{const c=cat22(d.i),x=w22().sm[d.i];return{t:`${c[1]} 的 ${c[3]}`,p:x.bd?`又在走廊遇到 ${c[3]}。你們已經不用自我介紹了。`:`${c[0]} 是一間很小的公司，${c[1]} 沒有自己的休息室，${c[3]} 坐在樓梯上補妝。`,o:[['邀 '+c[3]+' 來你們休息室','人緣、感情',()=>{x.bd++;log(`樓梯間的 ${c[3]}`,'沙發擠了比平常多一倍的人，零食在五分鐘內消失。',eff({fr:3,me:3}))}],['一起拍一支短影片','漲粉，對方也會被看見',()=>{x.bd++;x.f*=1.12;x.m=cl(x.m+10);log(`和 ${c[1]} 的短影片`,`${c[3]} 說公司代表看到點閱數，在辦公室跳了一下。`,eff({fan:S.fan*.004+250,ch:1}))}],['幫忙拿著鏡子','只是一件小事',()=>{x.bd++;log('拿鏡子的人',`${c[3]} 畫完眼線，順手幫你把翹起來的頭髮壓平。`,eff({me:5}))}]]}};
+
+/* ===== 突發邀約 ===== */
+const eN22=e=>Object.entries(e).map(([k,v])=>k==='fan'?`粉絲 ${v>0?'+':'－'}${Math.abs(Math.round(S.fan*.006*v+(v>0?300*v:0))).toLocaleString()}`:k==='mo'?`資金 +${fmt(v)}`:`${EN[k]||k} ${v>0?'+':'－'}${Math.abs(v)*(['st','me','fr','par'].includes(k)?1:40)}`).join('，');
+const eF22=e=>({...e,...(e.fan?{fan:S.fan*.006*e.fan+(e.fan>0?300*e.fan:0)}:{})});
+QE.iv22=d=>{const v=IV22[d.i];return{t:v[0],p:v[1],h:`<table class="num"><tr><td>接受</td><td style="font-weight:500">${eN22(v[2])}</td></tr><tr><td>婉拒</td><td style="font-weight:500">${eN22(v[4])}</td></tr></table>${S.st<30?`<p class="sm" style="color:var(--no);margin-top:8px">你現在體力只有 ${Math.floor(S.st)}，隊友看了你一眼。</p>`:''}`,o:[['接受邀約',S.st<-v[2].st?'體力不足，會很勉強':'排進行程',()=>{const lo=S.st<-(v[2].st||0);log(v[0].slice(3),v[3],eff(eF22(v[2])));if(lo)w22().hd++}],['婉拒','留一點時間給自己',()=>log('婉拒了一個邀約',v[5]||'',eff(eF22(v[4])))]]}};
+
+/* ===== 隊友先發現你累了 ===== */
+QE.ti22=d=>{const m=S.mb[d.m]||S.mb[0];return{t:`${m.n} 擋在你面前`,p:`體力只剩 ${Math.floor(S.st)}。先發現的不是手環，是隊友。`,w:m.n,x:d.x,o:[['聽話，現在就去睡','體力大幅恢復，感情上升',()=>{w22().hd=0;aff(d.m,6,-5);log(`聽 ${m.n} 的話`,`你說只躺十分鐘。醒來時天亮了，${m.n} 把你的鬧鐘全部關掉了。`,eff({st:38,me:8}))}],[`拉 ${m.n} 一起休息`,'體力恢復，團魂上升',()=>{w22().hd=0;aff(d.m,4,-3);spUp(5);log('兩個人的午睡',`練習室的地板有點硬。${m.n} 說只要不動就不會痛，三分鐘後睡得比你還熟。`,eff({st:26,me:6}))}],['「我沒事」','繼續撐，後果自己承擔',()=>{const w=w22();w.hd++;aff(d.m,-2,2);log('我沒事',w.hd>1?`${m.n} 沒有再說話，把自己的外套放在你椅子上。這是你第 ${w.hd} 次這樣回答。`:`${m.n} 看了你三秒，說好吧，但沒有走開。`,eff({da:.8,me:-4}))}]]}};
+QE.hi22=()=>({t:'暫停活動，休養',p:`公司凌晨發了公告：${nm()} 因健康因素暫停活動。你在床上看到自己的名字上了熱搜，練習室群組安靜了一整晚。`,o:[['關掉手機，好好睡','體力、心理完全恢復',()=>{log('休養的日子','第三天早上，你聞到麵包的味道，才發現自己餓了。',eff({st:90,me:14}))}],[`寫一封信給${fn12()}`,'漲粉，心理恢復',()=>{log('手寫信',`你寫了「我很快就回來」。最多人按讚的留言是：「不用快，回來就好。」`,eff({st:78,me:10,fan:S.fan*.01+500}))}],['讓隊友在宿舍陪你','團魂大幅上升',()=>{spUp(12);allAff(6,-6);log('宿舍看護',`隊友一共煮了三種粥，沒有一種是一樣的味道。`,eff({st:84,me:12}))}]]});
+
+/* ===== 安可：自己唱完 ===== */
+const EA22=[['穩穩唱完這一句',`看歌唱`,()=>S.vo*.8+S.st*.1+R(-6,10),'你把每個字都放在該在的位置，伴奏像在等你。'],['挑戰高音','歌唱愈高愈穩，失誤會很明顯',()=>S.vo>70||Math.random()<S.vo/110?86+R(0,12):34+R(0,16),'','音上去的那一秒，全場同時吸了一口氣。','音裂開了。你笑了出來，台下替你唱完後半句。'],['把麥克風遞給隊友','看團魂',()=>S.sp*.75+22+R(-4,8),'{m} 接過去的時候手在抖，第一個字就哭了。'],['讓台下唱','看粉絲數',()=>50+lg(S.fan+10)*6+R(-4,8),'你把麥克風轉向觀眾。那個聲音比你聽過的任何音源都大。'],['跟全團手牽手，不唱了','團魂上升，評價看運氣',()=>{spUp(3);allAff(3,-3);return R(45,82)},'鏡頭拍到你們七隻手扣在一起，副歌就這樣空著，沒有人覺得少了什麼。'],['哭出來也繼續唱','看心理與歌唱',()=>S.vo*.4+S.me*.35+R(10,24),'音準晃了兩次。後來大家記得的，就是那兩次。']];
+QE.enc=d=>{d.sc=d.sc||[];const n=d.sc.length;if(!n)return{t:'一位！安可舞台',p:`《${MS[d.m][0]}》彩紙還在往下掉，伴奏只剩節拍，墊音關掉了。前奏剩兩拍，標記滑到中央時點下去，抓準第一個音。`,w:'韓國經紀人',x:d.x||(d.x=say('won')),tap:'🎤 開口',o:[],done(s){d.sc.push(s);d.tx=[s>=75?'第一個音乾淨得像錄音室。':s>=45?'慢了半拍，你用笑容補上。':'進早了，全團一起愣住，然後一起笑出來。'];ask('enc',d)}};
+  if(n<3){if(!d.op||d.on!==n){d.on=n;const u=d.us||[];d.op=EA22.map((_,i)=>i).filter(i=>!u.includes(i)&&(S.mb.length||![2,4].includes(i))).sort(()=>Math.random()-.5).slice(0,3)}
+    return{t:n===1?'主歌，鏡頭拍到你了':'副歌，全場都站起來了',p:d.tx[d.tx.length-1],o:d.op.map(i=>[EA22[i][0],EA22[i][1],()=>{const a=EA22[i],s=a[2](),m=S.mb.length?pick(S.mb).n:'';d.sc.push(s);(d.us=d.us||[]).push(i);d.tx.push((a[4]?(s>=60?a[4]:a[5]):a[3]).replaceAll('{m}',m).replace('七隻手',' '+(S.mb.length+1)+' 個人的手'));ask('enc',d)}])}}
+  return{t:'最後一句，留給你說',p:d.tx[2],h:`<textarea class="in gr" rows="2" id="en22" style="margin-top:10px" placeholder="對${esc(fn12())}說一句話，寫什麼都可以">${esc(U.en22||'')}</textarea>`,o:[['對著鏡頭說出來','粉絲會回應你寫的話',()=>en22(d,1)],['什麼都不說，深深鞠躬','心理恢復',()=>en22(d,0)]]}};
+function en22(d,t){let s=d.sc.reduce((a,b)=>a+cl(b),0)/3;const v=t?String(U.en22||'').trim():'';U.en22='';if(v&&!guard(v)){s+=5;const r=fans21(v,3);own22(v,r,.3);d.r=r;hot(`${nm()} 앙코르 소감`,`${nm()} 安可感言`)}else if(!t)eff({me:5});
+  const g=s>=80?'傳說級安可':s>=62?'高分安可':s>=48?'平穩安可':'驚險安可';encGo(cl(s),s>=80?1.7:s>=62?1.3:1);const l=S.log.find(x=>x.ttl==='安可舞台');if(l)l.txt=`${g}，${Math.round(cl(s))} 分。${d.tx.join('')}${v?`最後你說：「${cut19(v,60)}」`:''}`}
+
+/* ===== 每一天 ===== */
+function day22(){
+  if(!S.deb||S.over)return;const w=w22(),busy=()=>S.need.length||S.ev;if(S.dn-w.ld>=7)week22();
+  const x=crew22().find(y=>y.w===dow());if(x&&x.i>=0&&Math.random()<.35)mp20();
+  if(S.fs&&S.fs.hv||busy())return;after22();
+  if(S.st<30&&S.mb.length&&S.dn-w.tr>=3){w.tr=S.dn;if(w.hd>=3){w.hd=0;hot(`${nm()} 활동 중단`,`${nm()} 暫停活動`);return ask('hi22',{})}const t=fresh(TI22,'ti22'),m=S.mb.map((q,i)=>[i,q.af+Math.random()*40]).sort((a,b)=>b[1]-a[1])[0][0];return ask('ti22',{m,x:ln('ko',t[0].replaceAll('{n}',nm()),t[1].replaceAll('{n}',nm()))})}
+  if(S.dn>=w.nc){const q=can22(),k=q.l.find(z=>!w.cl.includes(z)&&(z!=='fin'||['wd','co','su'].every(y=>w.cl.includes(y))));w.nc=S.dn+RI(3,6);if(k){clue22(k,q);return}}
+  if(S.dn>=w.nb&&bust22())return;
+  if(S.dn>=w.ni){w.ni=S.dn+RI(6,12);return ask('iv22',{i:fresh(IV22.map((_,i)=>i),'iv22')})}
+  if(S.dn>=w.ne){w.ne=S.dn+RI(8,15);const l=UN22.filter(u=>out16(u[0]));if(l.length&&Math.random()<.6){const u=fresh(l,'uu22'),m=pick(um22(u[0]));return ask('ue22',{i:fresh(UE22.map((_,i)=>i).filter(i=>i!==4||/minseo|民서|민서|珉舒/i.test(nm()+S.p.name)),'ue22'),u:u[0],a:m[0],p:(m[1]||'').split('，').pop()})}const s=on22();if(s.length)return ask('fr22',{i:pick(s).i})}}
 
 /* ---------- 事件 ---------- */
 const AC={
@@ -4133,7 +4297,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,ch22,un22,ug22,us22,ur22,sg22,sd22,ap20,pl20,ps20,mc20,ms20,mt20(t){$('#mc20').value=t},fr20(i){fa20(S.fq.r[+i])},fs20(){fa20($('#fa20').value)},nx20(){nq20();render()},jd20,jg20,me19,msv19,rnd19,gp19,gsv19,gx19,cs19,em19,ls19,ed18,sv18,po18,rd18,all18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
