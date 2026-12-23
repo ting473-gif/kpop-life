@@ -2391,11 +2391,11 @@ const rtAuto=w=>{const a=age(),p=S.st<50?['rest']:[];return a<3?['play','lull','
 const rtOf=(w,A)=>{const ok=new Set((A||acts()).map(x=>x.id)),l=(S.rt[w]||[]).filter(x=>ok.has(x));return l.length?l:rtAuto(w).filter(x=>ok.has(x))};
 function rtD(){
   const A=acts(),L=A.filter(x=>(RTN0.includes(x.id)||MORE[x.id])),row=(w,t)=>{const on=rtOf(w,A);return`<h3 style="margin-top:14px">${t}</h3><div class="chips w" style="margin:6px 0 0;padding:0">${L.map(x=>`<button class="chip ${on.includes(x.id)?'on':''}" data-a="rt:${w}|${x.id}">${x.i} ${x.n}</button>`).join('')}</div>`};
-  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時勾幾項，一天就做幾項，最多做到你設定的每日行動次數（目前${S.apl==='x'?'不限':'上學日最多 '+10*(APL[S.apl]||APL.n)[2]+' 次、假日更多'}）。勾少於 8 項會重複做，體力太低會自動休息。${tr17()?'公司課表會先自動上完，這裡排的是課後的時間。':''}</p>${row('wd','平日')}${row('we','週末與假期')}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
+  dlg(`<h2>日常安排</h2><p class="dm sm">快轉時勾幾項，一天就做幾項，最多做到你設定的每日行動次數（目前${S.apl==='x'?'不限':'上學日最多 '+10*(APL[S.apl]||APL.n)[2]+' 次、假日更多'}）。勾少於 8 項會重複做，體力太低會自動休息。${tr17()?'公司課表會先自動上完，這裡排的是課後的時間。':''}</p>${row('wd','平日')}${row('we','週末與假期')}${rsBox()}<label class="fld" style="margin-top:14px"><span>學外語時學哪一種</span><select class="in" id="rtl">${LEARN().map(l=>opt(l,LG[l],S.rt.l)).join('')}</select></label><button class="btn pri" data-a="rtok">完成</button>`);
 }
 function runRoutine(){ /* 照安排過完今天 */
   const w=isSch()||(dow()>0&&dow()<6&&!vac())?'wd':'we',l=rtOf(w);let g=0,wq='';QUIET=1;const cap=Math.max(8,Math.min(l.length,apMax()));S.ap=Math.min(S.ap,cap);
-  try{while(S.ap>0&&g++<cap+6){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<24?'rest':(g<=l.length&&l1.includes(l[(S.dn+g)%l.length])?l[(S.dn+g)%l.length]:l2[(S.dn+g)%l2.length])||'rest';
+  try{while(S.ap>0&&g++<cap+6){const b=S.ap;const l1=l.filter(x=>!MORE[x]||(S.od[x]||0)<lim1(x)),l2=l1.length?l1:['street','rest'];let id=S.st<rs17()?'rest':(g<=l.length&&l1.includes(l[(S.dn+g)%l.length])?l[(S.dn+g)%l.length]:l2[(S.dn+g)%l2.length])||'rest';
     if((id==='dance'||id==='vocal')&&!in17()&&S['c'+id]!==S.loc.city){if(S['x'+id]&&!S['c'+id])S['c'+id]=S.loc.city;else{if(S['n'+id]!==S.loc.city&&!S.qq.some(q=>q.k==='stu11'&&q.d.id===id))wq=id;act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--;continue}}const arg=id==='dance'||id==='vocal'?S['x'+id]:id==='lang'?(LEARN().includes(S.rt.l)?S.rt.l:LEARN()[0]):id==='song'?pick(['ly','cp','ar']):undefined;act(id,arg);if(S.ap===b){act('street');if(S.ap===b)act('rest');if(S.ap===b)S.ap--}}
   }finally{QUIET=0}
   if(wq&&!S.need.length)ask('stu11',{id:wq},1);
@@ -2409,7 +2409,7 @@ function trigEv(){
 }
 function tick(auto){ /* 前進一天 */
   if(auto)runRoutine();const sm0=sea(),a0=age(),m0=mKey();
-  S.st=cl(S.st+(S.deb||S.co_?6:7)+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
+  S.st=cl(S.st+(S.deb||S.co_?6:7)+(100-S.st)*.05+perk('st'));S.me=cl(S.me+.12+perk('me')*.05);if(isSch())add18('stu',5);if(isSch()&&S.st<22)S.sch.abs=cl(S.sch.abs+.12);
   S.d++;S.dn++;if(S.d>=qLen()){quarter();S.d=0;S.gu=0;if(!S.over){startTurn()}}
   if(S.over)return;S.ap=apMax();S.od={};S.rc={};snap8();if(mKey()!==m0){S.selfie=0;S.chal=0;S.cov=0;S.om={};month9(sm0);if(!S.need.length&&Math.random()<.5)wallPosts()}
   if(!S.need.length)trigEv();day10();day11();day12();day15();day16();day17();grow9();if(holi()==='聖誕節')party9('聖誕禮物');const kb=kbTick()+ownTick();S.diary=diary();
@@ -2611,7 +2611,7 @@ msgs:['🫧','構思下次舞台的小心思','魅力、創作','p',()=>!!S.deb,
 const APL={n:['一般','上學日 10 次、假日 16 次',1],h:['很多','上學日 20 次、假日 32 次',2],x:['不限次數','做到體力用完為止',0]};
 const apMax=()=>{const k=(APL[S.apl]||APL.n)[2],b=age()<3?8:age()<7?10:isSch()?10:S.deb?12:16;return k?b*k:999};
 const lim1=id=>{const m=MORE[id][7];return m&&(m.mo&&m.mo[0]>0||m.fan)?1:3};
-function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">快轉時，日常安排勾幾項就做幾項，最多做到這裡的次數。體力低於 24 會自動先休息。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
+function aplD(){dlg(`<h2>每日行動次數</h2>${Object.entries(APL).map(([k,[n,d]])=>`<button class="btn" ${S.apl===k||!S.apl&&k==='n'?'style="outline:2px solid var(--ac)"':''} data-a="apl:${k}">${n}<small>${d}</small></button>`).join('')}<p class="dm sm" style="margin-top:8px">快轉時，日常安排勾幾項就做幾項，最多做到這裡的次數。體力低於 ${rs17()} 會自動先休息，可以在日常安排調整。改了之後今天就生效。</p><button class="btn c" data-a="close">返回</button>`)}
 function aplSet(k){const used=Math.max(0,apMax()-S.ap);S.apl=k;S.ap=Math.max(0,apMax()-used);closeD();toast('每日行動改為：'+APL[k][0]);after()}
 /* ---------- 第八部：真人聊天引擎 ---------- */
 PF.splice(0,PF.length,['',''],['방금 ','剛剛 '],['ㅋㅋㅋㅋ ','哈哈哈哈 '],['헐 ','天啊 '],['잡담) ','閒聊｜'],['스퀘어) ','廣場｜'],['근데 ','話說 '],['아니 ','不是啊 '],['새벽감성) ','半夜感性｜'],['뒷북인데 ','我知道我很慢但 ']);
@@ -3543,6 +3543,11 @@ const X17={dance:['舞蹈加練','公司練習室，免費',['空的練習室要
   const f=(S.st>35?1:.7)*({big:1.15,mid:1.06,small:1}[cp().tier]||1);S.ap--;
   const fx=eff(id==='dance'?{da:3.9*f,ch:.4,st:-13}:id==='vocal'?{vo:3.9*f,me:1,st:-8}:{da:2*f,vo:2*f,st:-9});log(free?`「${free}」`:X17[id][0],fresh(X17[id][2],'x17'+id),fx);closeD();after()}}
 
+/* 自動休息的體力線，玩家可調 */
+const RS17=[[24,'拚命練'],[45,'平衡'],[65,'保養優先']];
+function rs17(){return S.rs||45}
+const rsBox=()=>`<h3 style="margin-top:16px">體力低於多少就先休息</h3><div class="chips w" style="margin:8px 0 0;padding:0">${RS17.map(([n,t])=>`<button class="chip ${rs17()===n?'on':''}" data-a="rs18:${n}">${n}，${t}</button>`).join('')}</div><p class="dm sm" style="margin-top:6px">體力 35 以下，練習和上課的效果會變差。</p>`;
+
 /* ---------- 事件 ---------- */
 const AC={
   seg(a){const[k,v]=a.split('|');F[k]=v;render()},trait(k){F.tr=F.tr.includes(k)?F.tr.filter(x=>x!==k):F.tr.length<2?[...F.tr,k]:(toast('最多選兩項'),F.tr);render()},birth,
@@ -3550,7 +3555,7 @@ tr(id){trGo(id,S.tl==='full')},tf(id){trGo(id,1)},
   tab(k){U.rep='';U.tab=k;U.chat=null;render()},more(){U.open=!U.open;render()},chat(w){U.rep='';U.chat=w||null;if(w)S.un[w]=0;render()},
   ev(i){choose(+i)},act(a){const[id,...r]=a.split('|');act(id,r.join('|')||undefined)},next,free,go,rtd:rtD,rt(a){const[w,k]=a.split('|'),l=rtOf(w);S.rt[w]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},rtok(){S.rt.l=$('#rtl').value;closeD();after()},kadd(){const l=S?KE:F.kin;l.push(kinBlank());S?kinD():render()},kdel(i){const l=S?KE:F.kin;l.splice(+i,1);S?kinD():render()},bio:bioD,fillf:fillF,fills:fillS,biosave(){S.p.bio=$('#bio').value.trim();bioSet();closeD();toast('角色設定已更新');after()},kind(){KE=S.kin.map((q,i)=>({...q,_o:i}));kinD()},ksave(){const b=kinBad(KE);if(b)return toast(b);kinMove(KE);kinApply(KE);closeD();toast('家人設定已更新');after()},
   stu(a){const[id,i]=a.split('|');st11(id,CITY()[id][+i],SK11[id][id==='dance'?0:2][0])},stux(id){st11(id,$('#stx').value,$('#stk').value)},
-  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
+  enr10(v){const i=v.indexOf('|');enr10(v.slice(i+1),v.slice(0,i),$('#scd')&&$('#scd').value.trim())},enrx10(){enr10($('#scx').value,$('#sck').value,$('#scd')&&$('#scd').value.trim())},cv11,fa11(){S.fa='';toast('之後會再問你');sch10()},stgo(id){st11(id,S['x'+id],S['k'+id])},mn18,rs18(n){S.rs=+n;save('auto');const y=$('#dlg>div').scrollTop;rtD();$('#dlg>div').scrollTop=y},go17,all17,inf17,lv17,sg16,sgo16,sgp16(g){S.sg.g=g;sg16()},gs16,fsD,hv15,bk15,wd15,rh15,iv15,sch10,mel12,gvD,fdD,fok12,lk12(a){const[k,i]=a.split('|');const q=S.qq[0];if(q&&q.d.lk){q.d.lk[k]=+i;render()}},fc12(i){const c=CP12[+i];U.fd.c1=c[1];$('#c112').value=c[1];$('#cn12').value=c[0];pv12()},fs12(i){U.fd.s=+i;pv12();document.querySelectorAll('[data-a^="fs12"]').forEach((b,j)=>b.classList.toggle('on',j===+i))},nm10,nmok10(){const v=$('#scn').value.trim();if(!v)return toast('請輸入學校名稱');if(guard(v))return;S.sch.name=v;{const e=edh().find(x=>!x.b);if(e)e.n=v}closeD();toast('學校名稱已更新');after()},chg10(){dlg(pick10(1)+'<button class="btn c" data-a="close">先不換</button>')},
   home(){const n=S.need.shift(),c=S.sch,u=ent10().a.lv==='u'&&S.edu>=3;S.artFail='';if(n==='transfer'){if(c.st==='in')sync10();else if(!u)c.st='out'}else if(u){c.st='done';log('不讀大學','你把簡章還給老師，說想先把夢想走完。之後想讀，行動裡有「報考大學」。',eff({par:S.par<50?-8:-3,me:2}))}else{S.sch={...c,st:'out',name:'',abs:0};log('在家自學','你把書桌搬到窗邊，自己排了課表。目標是'+C().ged+'。')}if(S.need[0]==='end')grad();after()},
   att(k){S.need.shift();if(k!=='make')edOut('退學');if(k==='make'){S.sch.abs=0;log('補課','整個假期，教室裡只有你和電風扇的聲音。',eff({st:-25,stu:5,me:-3}));up10()}else{S.sch={...S.sch,st:'out',name:'',abs:0};S.need=S.need.filter(x=>x!=='school');log('退學','你簽下名字，走出校門時回頭看了一眼。接下來要靠'+C().ged+'取得學歷。',eff({par:-10,me:-6}));grad()}after()},
   sign,move,...AC2,
