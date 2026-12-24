@@ -4210,7 +4210,7 @@ const rw22=m=>{const e=$('#r22w');if(e)m.wd=e.value};
 {const a=all18;all18=function(){a();const h=$('#dlg h2');if(h&&S.deb)h.insertAdjacentHTML('afterend',wkH22()+'<p class="sm dm">代表星期照生日算，點成員可以自己改。</p>')}}
 /* 今日主角 */
 function star22(){if(!S.deb||S.over)return'';const l=crew22().filter(x=>x.w===dow()),d=WD22[dow()],w=w22();if(!l.length)return'';const x=l[0],done=w.sd===S.dn;
-  return`<div class="pn"><div style="display:flex;gap:10px;align-items:center">${av19(x.m,d[3])}<div style="min-width:0"><b>星期${d[0]}，${l.map(y=>y.i<0?'你':esc(y.n)).join('、')} 的日子</b><p class="sm dm">${d[2]} ${d[3]}</p></div></div>${done?`<p class="sm" style="margin-top:8px">${esc(w.st||'今天過得很好。')}</p>${x.i<0&&w.sr?`<div class="cm">${w.sr.map((c,i)=>bub('留言 '+(i+1),c)).join('')}</div>`:''}`:x.i<0?`<div style="display:flex;gap:8px;margin-top:10px"><textarea class="in gr" rows="1" id="sd22" placeholder="今天輪到你，寫一句話給${esc(fn12())}">${esc(U.sd22||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none" data-a="sd22">發布</button></div>`:`<div class="g2" style="margin-top:10px"><button class="btn" style="margin:0" data-a="sg22:a">幫 ${esc(x.n)} 應援<small>團魂、感情</small></button><button class="btn" style="margin:0" data-a="sg22:b">交換一件小事<small>心理恢復</small></button></div>`}</div>`}
+  return`<div class="pn"><div style="display:flex;gap:10px;align-items:center">${av19(x.m,d[3])}<div style="min-width:0"><b>星期${d[0]}，${l.map(y=>y.i<0?'你':esc(y.n)).join('、')}${/[\u4e00-\u9fff]$/.test(l[l.length-1].i<0?'你':l[l.length-1].n)?'':' '}的日子</b><p class="sm dm">${d[2]} ${d[3]}</p></div></div>${done?`<p class="sm" style="margin-top:8px">${esc(w.st||'今天過得很好。')}</p>${x.i<0&&w.sr?`<div class="cm">${w.sr.map((c,i)=>bub('留言 '+(i+1),c)).join('')}</div>`:''}`:x.i<0?`<div style="display:flex;gap:8px;margin-top:10px"><textarea class="in gr" rows="1" id="sd22" placeholder="今天輪到你，寫一句話給${esc(fn12())}">${esc(U.sd22||'')}</textarea><button class="btn pri" style="width:76px;margin:0;flex:none" data-a="sd22">發布</button></div>`:`<div class="g2" style="margin-top:10px"><button class="btn" style="margin:0" data-a="sg22:a">幫 ${esc(x.n)} 應援<small>團魂、感情</small></button><button class="btn" style="margin:0" data-a="sg22:b">交換一件小事<small>心理恢復</small></button></div>`}</div>`}
 document.addEventListener('input',e=>{if(e.target.id==='sd22')U.sd22=e.target.value;if(e.target.id==='en22')U.en22=e.target.value});
 const ST22={a:['你在 {n} 的水瓶上貼了一張紙條，寫著「今天你最大」。{n} 貼在手機殼裡面。','全團把最後一塊炸雞讓給 {n}。{n} 說這種壓力太大了，然後吃掉。','{n} 走進練習室時，大家照著應援法喊了名字。{n} 退出去重走了一次。'],b:['{n} 教你綁一種不會掉的鞋帶，你教 {n} 怎麼在三分鐘內睡著。','你們交換了耳機。{n} 的歌單有一首是雨聲，整整四十分鐘。','{n} 說了一件小時候的事，你也說了一件。講完兩個人都覺得餓了。']};
 function sg22(k){SC=0;const w=w22(),x=crew22().find(y=>y.w===dow()&&y.i>=0);if(!x||w.sd===S.dn)return;w.sd=S.dn;w.st=fresh(ST22[k],'st22'+k).replaceAll('{n}',x.n);aff(x.i,k==='a'?5:3,-3);if(k==='a')spUp(3);log(`星期${WD22[dow()][0]}的 ${x.n}`,w.st,eff({me:k==='b'?6:3,fan:S.fan*.0008+20}));after()}
@@ -4473,6 +4473,76 @@ function ds24(i){const w=w24(),s=fd24(i);if(!s)return;const dt=U.dd24||dd24(),n=
   const m={n:s.n,g:S.deb.g,d0:S.dn-n,y:d.getUTCFullYear()+'.'+(d.getUTCMonth()+1),x,T,vir:1,h:[rk12(x)],b:rk12(x)||999,rv:0,db:1};
   for(let k=0;k<n;k++){m.x=cl(m.x-.26*R(.2,1.8)*(m.x>85?.8:1),2,106);m.h.push(rk12(m.x));if(m.h.length>60)m.h.shift()}
   S.mel=S.mel.filter(q=>q.n!==s.n);S.mel.push(m);save('auto');render();toast(`《${s.n}》是 ${S.deb.g} 的出道曲`);sg24()}
+/* ---------- 第二十五部：粉絲聽懂演唱會 ment、看懂 emoji 彩蛋 ---------- */
+/* 語言順序：華|韓|英|日|法|義 */
+const L25=['zh','ko','en','ja','fr','it'],p25=s=>s.trim().split('\n').map(x=>x.split('|'));
+const MT25=[
+['last',/마지막 ?곡|마지막 ?노래|最後一首|最後一曲|last (song|one|track)|最後の曲|ラスト(曲|ソング)|dernière chanson|dernier morceau|ultima canzone|ultimo brano/i,p25(`不要最後一首啦 / 剛剛不是才開始嗎|마지막 곡 하지 마 / 방금 시작했잖아|no not the last song / didn't we JUST start|最後の曲やだ / さっき始まったばっかじゃん|non pas la dernière / ça vient de commencer|no l'ultima no / abbiamo appena iniziato
+每次都說最後一首 / 每次我都還沒準備好|맨날 마지막 곡이래 / 난 맨날 준비 안 됐는데|every time you say last song / every time I'm not ready|毎回最後の曲って言う / 毎回こっちは準備できてない|à chaque fois tu dis la dernière / à chaque fois je suis pas prête|dici sempre l'ultima / e io non sono mai pronta
+最後一首唱七遍可以嗎|마지막 곡 일곱 번 불러 주면 안 돼?|ok but sing the last song seven times|最後の曲、七回歌うのはどう？|ok mais la dernière sept fois de suite|va bene ma l'ultima sette volte
+聽到「最後」兩個字全場一起啊～～～ / 我也有啊|마지막이라는 말에 다 같이 아~~~ / 나도 했음|the whole crowd went awww at "last" / me too|「最後」で会場みんなえ〜〜〜って / 私も言った|au mot « dernière » toute la salle a fait ohhh / moi aussi|alla parola «ultima» tutti ohhh / anch'io`)],
+['loop',/반복 ?재생|무한 ?반복|스밍|스트리밍|계속 (들어|재생)|重播|重複播放|單曲循環|循環播放|一直聽|on (repeat|loop)|keep (streaming|listening|playing)|stream it|リピート|ずっと聴いて|ヘビロテ|en boucle|in loop|a ripetizione/i,p25(`已經在重播了 / 地鐵上第四遍|이미 반복 재생 중 / 지하철에서 네 번째|already on repeat / fourth time on the subway|もうリピートしてる / 電車で四回目|déjà en boucle / quatrième fois dans le métro|già in loop / quarta volta in metro
+收到 / 播放清單只剩這一首|접수 완료 / 플레이리스트에 이 곡만 남음|understood / my playlist is just this song now|了解です / プレイリストこの曲だけになった|bien reçu / ma playlist c'est juste cette chanson|ricevuto / la mia playlist è solo questa canzone
+告白完馬上叫我們刷音源 / 好會做生意ㅋㅋ|사랑해요 하자마자 스밍 시키네 / 영업 잘한다ㅋㅋㅋ|"love you" and then straight to "stream it" lol / a businesswoman|愛してるの直後に再生のお願い笑 / 商売上手|« je t'aime » et direct « écoutez en boucle » mdr / quelle commerciale|«vi amo» e subito «ascoltatela in loop» ahah / che commerciale
+我媽問我為什麼整晚都是同一首|엄마가 왜 밤새 같은 노래만 나오냐고 물어봄|my mom asked why it's been the same song all night|お母さんに一晩中同じ曲なんだけどって言われた|ma mère demande pourquoi c'est la même chanson depuis hier soir|mia mamma chiede perché è tutta la notte la stessa canzone`)],
+['sing',/떼창|같이 (불러|부르)|따라 (불러|부르)|一起唱|大合唱|跟著唱|sing (it )?(along|with|together)|一緒に歌|chante[zr]? (tous |toutes )?(ensemble|avec)|cantate|cantiamo/i,p25(`我唱到沒聲音了 / 值得|목 다 나갔어 / 후회 없음|I sang my voice out / worth it|歌いすぎて声出ない / 悔いなし|j'ai plus de voix / aucun regret|sono senza voce / ne è valsa la pena
+副歌交給我們 / 你們休息一下|후렴은 우리한테 맡겨 / 좀 쉬어|leave the chorus to us / catch your breath|サビは任せて / ちょっと休んで|laissez-nous le refrain / reprenez votre souffle|il ritornello lasciatelo a noi / riprendete fiato
+旁邊的人唱得比我大聲 / 我輸了|옆자리 분이 나보다 크게 불러 / 졌다|the person next to me sang louder / I lost|隣の人のほうが声大きかった / 負けた|la personne à côté chantait plus fort / j'ai perdu|chi avevo accanto cantava più forte / ho perso`)],
+['enc',/앙코르|앵콜|安可|アンコール|\bencore (stage|song|time)|\brappel\b|\bun bis\b/i,p25(`安可！安可！安可！ / 我可以喊到明天|앙코르! 앙코르! / 내일까지 외칠 수 있어|encore! encore! / I can do this till tomorrow|アンコール！アンコール！ / 明日まで叫べる|un rappel ! un rappel ! / je peux crier jusqu'à demain|bis! bis! / posso gridare fino a domani
+安可完還有安可吧 / 對吧|앙코르 끝나고 또 앙코르 있지 / 그치|there's an encore after the encore / right|アンコールのアンコールあるよね / ね？|y a un rappel après le rappel / hein|dopo il bis c'è un altro bis / vero`)],
+['safe',/조심히 (들어)?가|조심해서 가|집에 잘 (가|들어)|回家(路上)?小心|路上小心|平安到家|get home safe|safe trip home|気をつけて(帰|ね)|rentrez bien|tornate a casa/i,p25(`到家了 / 可是我的魂還在會場|집 도착 / 근데 영혼은 아직 공연장|home safe / my soul is still at the venue|家ついた / 魂はまだ会場|bien rentrée / mon âme est restée dans la salle|a casa / la mia anima è ancora lì
+你們也早點回宿舍 / 不准偷吃宵夜|너희도 얼른 숙소 가 / 야식은 몰래 먹지 말고|you guys go home too / no secret late night snacks|みんなも早く宿舎帰って / 夜食こっそり食べないでね|rentrez vite vous aussi / pas de grignotage en cachette|tornate presto anche voi / niente spuntini di nascosto`)],
+['fun',/(즐거운|행복한|재밌는) (밤|시간|하루)|함께(해서| 보내서)|와 ?줘서 고마|今晚(很|好|真的)?(開心|幸福)|今天(很|好|超)(開心|幸福)|謝謝(大家|你們)來|(tonight|today) was (so |really )?(fun|amazing|special)|thank you for coming|楽しかった|来てくれてありがと|merci d'être venu|passé une (super|belle) soirée|grazie di essere venut|bella serata/i,p25(`我才幸福 / 今天可以活三個月|내가 더 행복했어 / 오늘로 석 달은 버틴다|I was the happy one / tonight will last me three months|こっちのほうが幸せ / 今日で三か月生きられる|c'est moi la plus heureuse / je tiens trois mois avec ça|sono io quella felice / con stasera campo tre mesi
+明天還要上班 / 可是完全不後悔|내일 출근인데 / 후회 하나도 없음|I have work tomorrow / zero regrets|明日仕事なのに / 一ミリも後悔してない|je bosse demain / zéro regret|domani lavoro / zero rimpianti
+手燈還沒關 / 捨不得|응원봉 아직 안 껐어 / 아까워서|my lightstick is still on / can't turn it off|ペンライトまだつけてる / 消したくない|mon lightstick est encore allumé / j'arrive pas à l'éteindre|il lightstick è ancora acceso / non riesco a spegnerlo`)]];
+/* emoji 的顏色 */
+const EC25={r:'🍓🍎❤🌹🍅🔴♥🌶🥊🎈🟥🍒🐞🌺🎀🧧🦞',o:'🍊🧡🥕🍁🍂🦊🏀🔶🟠🎃🍑🥭🧇🍠🐯🟧🦧',y:'🍋🍌💛🌼🌻⭐🌟🐥🐤🟡🌞☀🌙🧀🍯🌽🍍✨🟨🐝',g:'🥝🍀💚🍏🥦🌿🌱🐸🟢🥒🥑🍈🌵🐢☘🍃🌲🌳🟩🐊🦖',b:'🫐💙🌊🐳🐬🐟🔵🩵💧🧊❄🦋🌀🥣👖🐋🟦💎',v:'🍇💜🍆🪻🟣☂🔮👾🟪🌂😈',p:'🌸🩷🐷🍧🍥🌷💗💖💕🦩🍬🧠💓💞',w:'🍨🍦🤍☁🥛🍚🐇🐰🦢🕊⚪🥚🐑🍙🥐⛄☃🐻‍❄👻🦷🧻◻⬜🐚',k:'🖤⚫🕷🐧♠🎱🎩⬛🎓',n:'🤎🍫🐻🟤🍪🌰☕🥨🍞🐿🟫🧸'};
+const VS25=e=>e.replace(/\uFE0F/g,''),ec25=e=>Object.keys(EC25).find(k=>EC25[k].includes(VS25(e)));
+function hc25(h){if(!hx19(h))return'';const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),L=(M+m)/2,d=M-m;if(L>.94||d<.1)return L>.55?'w':'k';if(L<.13)return'k';let H=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;H=(H*60+360)%360;return H<16||H>=346?'r':H<43?'o':H<72?'y':H<172?'g':H<250?'b':H<300?'v':'p'}
+const FR25='🍓🍎🍅🍒🍊🍑🥭🍋🍌🍍🥝🍏🍈🥑🫐🍇🍉🍐🥥';
+/* 找出 emoji 對應的成員；剛好多一個、少一個時，那一個就是她 */
+function egg25(t){
+  if(!S.deb||!S.mb.length)return null;const E=[...new Set((String(t).match(EM21)||[]).map(VS25))],C=crew22().map(x=>({...x,c:hc25(x.m.co),e:VS25(one19(x.m.em))}));if(!E.length)return null;
+  const go=byE=>{const u=new Set(),A=[];for(const c of C){const i=E.findIndex((e,k)=>!u.has(k)&&(byE?c.e&&e===c.e:c.c&&ec25(e)===c.c));if(i>=0){u.add(i);A.push({...c,x:E[i],o:i})}}return{A,u}};
+  for(const byE of[1,0]){const{A,u}=go(byE);if(C.length<3||A.length<C.length-1)continue;const miss=C.filter(c=>!A.some(a=>a.i===c.i)),left=E.filter((_,k)=>!u.has(k));if(miss.length&&left.length!==1)continue;if(!miss.length&&left.length>2)continue;
+    let odd=null;if(miss.length){odd={...miss[0],x:left[0],o:E.indexOf(left[0]),odd:1};A.push(odd)}A.sort((a,b)=>a.o-b.o);
+    const rb='roygbvp',q=A.filter(a=>!a.odd&&rb.includes(a.c)).map(a=>rb.indexOf(a.c));return{A,odd,rain:!byE&&q.length>3&&q.every((v,i)=>!i||v>q[i-1]),byE,grape:!!odd&&odd.c==='v'&&FR25.includes(odd.x)&&!E.includes('🍇'),me:A.find(a=>a.i<0)}}
+  const s=C.filter(c=>c.i>=0&&c.e&&E.includes(c.e));return s.length&&s.length<3?{one:s[0]}:null}
+const EG25={
+rain:p25(`等一下 / {E} / 這個順序是彩虹|잠깐만 / {E} / 이거 무지개 순서잖아|WAIT / {E} / that's rainbow order|待って / {E} / これ虹の順番じゃん|attends / {E} / c'est l'ordre de l'arc-en-ciel|aspetta / {E} / è l'ordine dell'arcobaleno
+照顏色排的喔 / {E} / 連順序都有想過|색깔 순서대로네 / {E} / 순서까지 생각한 거야|sorted by color / {E} / even the order was planned|色の順に並んでる / {E} / 順番まで考えてるの|rangés par couleur / {E} / même l'ordre est réfléchi|in ordine di colore / {E} / ha pensato pure all'ordine
+彩虹 / 少一個顏色都不行的那種 / {E}|무지개다 / 하나라도 빠지면 안 되는 거 / {E}|a rainbow / the kind where nobody can be missing / {E}|虹だ / 一人も欠けちゃだめなやつ / {E}|un arc-en-ciel / où personne peut manquer / {E}|un arcobaleno / di quelli dove non può mancare nessuno / {E}`),
+all:p25(`{E} / 數量剛好 {k} 個 / 是成員吧|{E} / 딱 {k}개야 / 멤버들이지|{E} / exactly {k} of them / it's the members|{E} / ちょうど{k}個 / メンバーだよね|{E} / pile {k} / c'est les membres|{E} / esattamente {k} / sono i membri
+有人看到最後那排嗎 / {x} 是 {m} 啊啊啊|마지막 줄 본 사람 / {x} 이거 {m} 아니냐고|did anyone see the last row / {x} is {m}!!|最後の列見た人 / {x} って {m} だよね|vous avez vu la dernière ligne / {x} c'est {m}|avete visto l'ultima riga / {x} è {m}
+我以為是隨便放的 / 結果每個人都有|그냥 넣은 줄 알았는데 / 멤버 다 있음|I thought they were random / everyone is in there|適当に並べたと思ったら / 全員いる|je croyais que c'était au hasard / elles y sont toutes|pensavo fossero a caso / ci sono tutte
+藏這種東西還不講 / 我差點滑過去|이런 거 숨겨 놓고 말도 안 해 / 그냥 넘길 뻔|hiding this and not saying a word / I almost scrolled past|こんなの隠して黙ってるとか / スルーするとこだった|cacher ça sans rien dire / j'ai failli passer|nascondere una cosa così senza dirlo / stavo per saltarla`),
+odd:p25(`{x} 是 {m} 對吧 / 只有她顏色不一樣 為什麼|{x} 이거 {m} 맞지 / 왜 혼자 색이 달라|{x} is {m} right / why is hers the only one off color|{x} が {m} だよね / なんで一人だけ色違うの|{x} c'est {m} non / pourquoi elle seule a pas sa couleur|{x} è {m} giusto / perché solo lei ha un altro colore
+其他人都對上了 / 剩下的 {x} 只能是 {m} 了ㅋㅋㅋ|나머지는 다 맞는데 / 남은 {x} 는 {m} 일 수밖에ㅋㅋㅋ|everyone else matches / so {x} has to be {m} lol|ほかは全部合ってる / 残った {x} は {m} しかない笑|toutes les autres collent / donc {x} c'est forcément {m} mdr|le altre tornano tutte / quindi {x} per forza {m} ahah`),
+grape:p25(`🍇 呢？ / 為什麼 {m} 是 {x} / 葡萄做錯了什麼|🍇 는? / 왜 {m} 는 {x} 야 / 포도가 뭘 잘못했는데|where's 🍇 / why is {m} {x} / what did grapes do|🍇 は？ / なんで {m} が {x} / ぶどうが何したの|et 🍇 ? / pourquoi {m} c'est {x} / qu'est-ce qu'il a fait le raisin|e 🍇? / perché {m} è {x} / cosa ha fatto l'uva
+我猜是 🍇 不夠好看 / 落選了ㅋㅋㅋ|🍇 가 안 예뻐서 / 탈락한 듯ㅋㅋㅋ|my theory: 🍇 wasn't pretty enough / eliminated lol|🍇 はビジュアル審査で / 落ちたんだと思う笑|ma théorie : 🍇 était pas assez joli / éliminé mdr|secondo me 🍇 non era abbastanza carina / eliminata ahah`),
+me:p25(`{y} 是你自己吧 / 偷偷放在裡面好可愛|{y} 는 너지 / 슬쩍 넣어 놓은 거 귀여워|{y} is you isn't it / sneaking yourself in, cute|{y} は自分でしょ / こっそり入れてるのかわいい|{y} c'est toi hein / te glisser dedans, trop mignon|{y} sei tu vero / infilarti lì di nascosto, che carina`),
+one:p25(`為什麼有 {x} / {m} 在旁邊嗎|{x} 뭐야 / 옆에 {m} 있어?|why the {x} / is {m} next to you|なんで {x} / 隣に {m} いる？|pourquoi {x} / {m} est à côté ?|perché {x} / c'è {m} accanto a te?
+{x} 我看到了喔 / 是 {m}|{x} 봤다 / {m} 네|I saw that {x} / hi {m}|{x} 見えたよ / {m} だ|j'ai vu le {x} / coucou {m}|ho visto {x} / ciao {m}`)};
+function eg25(t){const g=egg25(t);if(!g)return[];if(g.one)return[['one',{x:g.one.e,m:g.one.n}]];const o=[],E=g.A.map(a=>a.x).join(''),p=pick(g.A.filter(a=>a.i>=0&&!a.odd)),v={E,k:g.A.length,x:p.x,m:p.n};
+  o.push([g.rain?'rain':'all',v]);if(g.odd&&g.odd.i>=0)o.push([g.grape?'grape':'odd',{...v,x:g.odd.x,m:g.odd.n}]);else o.push(Math.random()<.5&&g.me?['me',{...v,y:g.me.x}]:['all',v]);return o}
+const fl25=(s,v)=>s.replace(/\{(\w+)\}/g,(a,k)=>v[k]!=null?v[k]:a);
+function ln25(P,k,l,v){const e=fresh(P,'25'+k),i=Math.max(0,L25.indexOf(l));return ln(L25[i],fl25(e[i],v||{}),fl25(e[0],v||{}))}
+/* 挑出這則貼文值得接的梗 */
+function sp25(t,n,l){const q=eg25(t).map(([k,v])=>x=>ln25(EG25[k],k,x,v)),s=String(t),m=MT25.filter(x=>x[1].test(s)).map(x=>y=>ln25(x[2],x[0],y));const o=[];if(q[0])o.push(q[0]);if(m[0])o.push(m[0]);if(q[1])o.push(q[1]);o.push(...m.slice(1));
+  const F=l?[l]:['ko','en','ja','zh','fr','it'],r=[],u=[];for(const f of o.slice(0,n)){const c=F.filter(x=>!u.includes(x)),g=!u.length&&!l?'ko':pick(c.length?c:F);u.push(g);r.push(f(L25.includes(g)?g:'en'))}return r}
+{const a=fans21;fans21=function(t,n,l){const s=sp25(t,n+(eg25(t).length>1?1:0),l);return s.length>=n?s:[...s,...a(t,n-s.length,l)]}}
+/* 全員都藏進去時：論壇開串，被換掉顏色的隊友會來問 */
+const TH25=[['{g} 이모지 숨은 의미 찾은 사람','有人發現 {g} emoji 的隱藏意思嗎'],['{n} 이번 글 마지막 줄 해석해 봄','我解讀了 {n} 這則的最後一排'],['{n} 이모지 그냥 쓰는 거 아니었네','原來 {n} 的 emoji 不是隨便放的']];
+const AS25=[['나는 왜 {x} 야? / 화난 건 아니고 진짜 궁금해서','為什麼我是 {x} / 不是生氣 是真的想知道'],['내 색 그거 아닌데ㅋㅋㅋ / 근데 {x} 귀여우니까 봐줄게','我的顏色不是那個啦ㅋㅋㅋ / 不過 {x} 很可愛 原諒你'],['팬들이 나보고 {x} 래 / 설명 좀','粉絲都叫我 {x} / 請解釋']];
+function th25(t){const g=egg25(t);if(!g||g.one)return;const v={g:S.deb.g,n:nm()},h=fresh(TH25,'th25'),list=g.A.map(a=>`${a.x} ${a.n}`).join(' / '),l2=ln25(EG25[g.grape?'grape':g.odd&&g.odd.i>=0?'odd':'all'],g.grape?'grape':g.odd&&g.odd.i>=0?'odd':'all','ko',{E:g.A.map(a=>a.x).join(''),k:g.A.length,x:(g.odd||g.A[0]).x,m:(g.odd||g.A[0]).n});
+  S.forum.unshift({t:S.t,src:'Theqoo',x:ln('ko',fl25(h[0],v),fl25(h[1],v)),cm:[ln('ko',list,list),l2,ln('ko','이런 거 찾는 재미로 팬 한다','就是為了找這種東西才當粉絲的')],me:1,v:RI(6e4,5e5)});S.forum.length=Math.min(S.forum.length,12);
+  if(g.odd&&g.odd.i>=0){const e=fresh(AS25,'as25');push('m'+g.odd.i,ln('ko',fl25(e[0],{x:g.odd.x}),fl25(e[1],{x:g.odd.x})))}}
+const see25=x=>{if(!x||x.v25)return 0;x.v25=1;if(S.fan>50)th25(x.s);return 1};
+{const a=ownGo;ownGo=function(){const n0=(S.op||[])[0];a();const x=(S.op||[])[0];if(x&&x!==n0&&see25(x)){save('auto');render()}}}
+{const a=own22;own22=function(s,c,k){a(s,c,k);see25(S.op[0])}}
+/* 舊貼文：粉絲後知後覺，補上留言 */
+const mig25=s=>{if(!s.deb||s.w25)return;const o=S;S=s;try{S.w25=1;(S.op||[]).slice(0,4).reverse().forEach(x=>{if(!x.v25&&Array.isArray(x.c)){const l=sp25(x.s,3,{wb:'zh',xhs:'zh'}[x.a]);if(l.length)x.c=[...l,...x.c].slice(0,5);see25(x)}else x.v25=1})}finally{S=o}};
+{const a=load;load=function(o){a(o);if(S===o){mig25(S);render()}}}
 
 /* ---------- 事件 ---------- */
 const AC={
