@@ -4216,7 +4216,7 @@ const ST22={a:['你在 {n} 的水瓶上貼了一張紙條，寫著「今天你�
 function sg22(k){SC=0;const w=w22(),x=crew22().find(y=>y.w===dow()&&y.i>=0);if(!x||w.sd===S.dn)return;w.sd=S.dn;w.st=fresh(ST22[k],'st22'+k).replaceAll('{n}',x.n);aff(x.i,k==='a'?5:3,-3);if(k==='a')spUp(3);log(`星期${WD22[dow()][0]}的 ${x.n}`,w.st,eff({me:k==='b'?6:3,fan:S.fan*.0008+20}));after()}
 function own22(s,c,k){S.op=S.op||[];S.op.unshift({t:S.t,d:S.d,a:'ig',s,k:Math.round(S.fan*R(k*.4,k)+60),c});S.op.length=Math.min(S.op.length,12)}
 const l22=r=>w22().sr=r;
-function sd22(){SC=0;const w=w22(),t=String(U.sd22||'').trim();if(!t)return toast('先寫一句話吧');if(guard(t)||w.sd===S.dn)return;w.sd=S.dn;const r=fans21(t,3);w.st='「'+cut19(t,60)+'」';U.sd22='';own22(t,r,.2);log(`星期${WD22[dow()][0]}是你的日子`,w.st,eff({fan:S.fan*.004+80,me:6}));l22(r);after();toast(fn12()+' 看到了')}
+function sd22(){SC=0;const w=w22(),t=String(U.sd22||'').trim();if(!t)return toast('先寫一句話吧');if(guard(t)||w.sd===S.dn)return;w.sd=S.dn;const r=fans21(t,3);w.st='「'+t+'」';U.sd22='';own22(t,r,.2);log(`星期${WD22[dow()][0]}是你的日子`,w.st,eff({fan:S.fan*.004+80,me:6}));l22(r);after();toast(fn12()+' 看到了')}
 
 /* ===== 粉絲解謎 ===== */
 const rgb22=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
@@ -4285,7 +4285,7 @@ QE.enc=d=>{d.sc=d.sc||[];const n=d.sc.length;if(!n)return{t:'一位！安可舞�
     return{t:n===1?'主歌，鏡頭拍到你了':'副歌，全場都站起來了',p:d.tx[d.tx.length-1],o:d.op.map(i=>[EA22[i][0],EA22[i][1],()=>{const a=EA22[i],s=a[2](),m=S.mb.length?pick(S.mb).n:'';d.sc.push(s);(d.us=d.us||[]).push(i);d.tx.push((a[4]?(s>=60?a[4]:a[5]):a[3]).replaceAll('{m}',m).replace('七隻手',' '+(S.mb.length+1)+' 個人的手'));ask('enc',d)}])}}
   return{t:'最後一句，留給你說',p:d.tx[2],h:`<textarea class="in gr" rows="2" id="en22" style="margin-top:10px" placeholder="對${esc(fn12())}說一句話，寫什麼都可以">${esc(U.en22||'')}</textarea>`,o:[['對著鏡頭說出來','粉絲會回應你寫的話',()=>en22(d,1)],['什麼都不說，深深鞠躬','心理恢復',()=>en22(d,0)]]}};
 function en22(d,t){let s=d.sc.reduce((a,b)=>a+cl(b),0)/3;const v=t?String(U.en22||'').trim():'';U.en22='';if(v&&!guard(v)){s+=5;const r=fans21(v,3);own22(v,r,.3);d.r=r;hot(`${nm()} 앙코르 소감`,`${nm()} 安可感言`)}else if(!t)eff({me:5});
-  const g=s>=80?'傳說級安可':s>=62?'高分安可':s>=48?'平穩安可':'驚險安可';encGo(cl(s),s>=80?1.7:s>=62?1.3:1);const l=S.log.find(x=>x.ttl==='安可舞台');if(l)l.txt=`${g}，${Math.round(cl(s))} 分。${d.tx.join('')}${v?`最後你說：「${cut19(v,60)}」`:''}`}
+  const g=s>=80?'傳說級安可':s>=62?'高分安可':s>=48?'平穩安可':'驚險安可';encGo(cl(s),s>=80?1.7:s>=62?1.3:1);const l=S.log.find(x=>x.ttl==='安可舞台');if(l)l.txt=`${g}，${Math.round(cl(s))} 分。${d.tx.join('')}${v?`最後你說：「${v}」`:''}`}
 
 /* ===== 每一天 ===== */
 function day22(){
@@ -4309,8 +4309,8 @@ const mig23=s=>{if(!s.deb)return;const o=S;S=s;try{w23()}finally{S=o}};
 /* ===== 大事記 ===== */
 function tl23(h,t){if(!S.deb||QUIET)return;const w=w23();w.tl.push({dt:dF(dOf()),h,t:t||'',n:''});if(w.tl.length>160)w.tl=[...w.tl.slice(0,12),...w.tl.slice(-140)]}
 const TL23=[[/^.+ 回歸《.+》$/],[/^世界巡演$/],[/^回家的那一場$/],[/^粉絲把謎題拼完了$/],[/^正式世界觀公開$/],[/^休養的日子$|^手寫信$|^宿舍看護$/,'第一次好好休養']];
-{const a=log;log=function(ttl,txt,fx,who,l){a(ttl,txt,fx,who,l);if(QUIET||!S||!S.deb)return;const m=TL23.find(x=>x[0].test(ttl));if(m)tl23(m[1]||ttl,cut19(txt,90))}}
-{const a=awEnd;awEnd=function(d,v){a(d,v);const l=S.log[0];if(l&&/賞|獎/.test(l.txt))tl23('年末舞台與頒獎典禮',cut19(l.txt,90))}}
+{const a=log;log=function(ttl,txt,fx,who,l){a(ttl,txt,fx,who,l);if(QUIET||!S||!S.deb)return;const m=TL23.find(x=>x[0].test(ttl));if(m)tl23(m[1]||ttl,txt)}}
+{const a=awEnd;awEnd=function(d,v){a(d,v);const l=S.log[0];if(l&&/賞|獎/.test(l.txt))tl23('年末舞台與頒獎典禮',l.txt)}}
 {const a=en22;en22=function(d,t){a(d,t);const l=S.log.find(x=>x.ttl==='安可舞台');if(l)tl23('安可舞台',l.txt)}}
 function hi23(i){const w=w23();U.hi23=null;const l=w.tl.map((x,k)=>[x,k]).reverse();dlg(`<h2>${esc(S.deb.g)} 大事記</h2><p class="sm dm" style="margin:4px 0 12px">重要的日子會自己寫進來。點一下可以加上你的註解。</p><button class="btn" data-a="he23:n">✏️ 自己寫一件事</button><div class="tl23">${l.map(([x,k])=>`<button data-a="he23:${k}"><span class="num">${esc(x.dt||'更早以前')}</span><b>${esc(x.h)}</b>${x.t?`<p>${esc(x.t)}</p>`:''}${x.n?`<p class="nt">✏️ ${esc(x.n)}</p>`:''}</button>`).join('')||'<p class="dm sm">還沒有紀錄。</p>'}</div><button class="btn c" data-a="close">關閉</button>`)}
 function he23(k){const w=w23(),x=k==='n'?{dt:dF(dOf()),h:'',t:'',n:''}:w.tl[+k];if(!x)return;dlg(`<h2>${k==='n'?'自己寫一件事':'編輯這一天'}</h2><label class="fld"><span>日期</span><input class="in" id="h23d" value="${esc(x.dt)}"></label><label class="fld"><span>發生了什麼</span><input class="in" id="h23h" value="${esc(x.h)}"></label><label class="fld"><span>你的註解</span><textarea class="in gr" rows="3" id="h23n" placeholder="寫什麼都可以">${esc(x.n)}</textarea></label><button class="btn pri" data-a="hs23:${k}">儲存</button>${k==='n'?'':`<button class="btn" data-a="hx23:${k}">刪除這一筆</button>`}<button class="btn c" data-a="hi23">返回大事記</button>`)}
@@ -4387,7 +4387,7 @@ QE.st23=d=>{const t=w23().tour;if(!t)return{t:'巡演結束了',p:'',o:[['好','
 document.addEventListener('input',e=>{if(e.target.id==='s23t')U.s23t=e.target.value});
 const EX23=['散場後，場館外還有人在合唱副歌。','有人把手燈忘在座位上，燈一直亮著。','你回到後台，發現鞋帶從第三首就鬆了。','隊友在回程的車上睡成一排，頭全部倒向同一邊。','工作人員說，今天的安靜是他聽過最大聲的。','安可結束後，沒有人往出口走。'];
 function sg23(d){const w=w23(),t=w.tour,c=t.st[t.i],v=String(U.s23t||'').trim();if(v&&guard(v))return ask('st23',d);U.s23t='';const q=cl(d.q+(v?5:0)+R(-6,8)),L=LV23[t.lv],sold=Math.round(L[1]*d.r/100);S.rev+=sold*1500;let ex='';
-  if(v){const r=fans21(v,3);own22(v,r,.35);ex=`你說：「${cut19(v,80)}」`}
+  if(v){const r=fans21(v,3);own22(v,r,.35);ex=`你說：「${v}」`}
   t.sl.push(d.r);t.q.push(q);t.i++;t.nx=S.dn+(t.rs?5:2);S.ht=Math.min(100,S.ht+4);
   const g=q>=78?'傳說場':q>=60?'好評如潮':q>=45?'溫暖的一場':'有點吃力的一場';log(`《${t.nm}》${c}`,`${g}，${sold.toLocaleString()} 人。${ex}${fresh(EX23,'ex23')}${c===S.home?'這裡是你的家鄉，連散場的廣播聽起來都很熟。':''}`,eff({st:-d.k,me:6,fan:S.fan*.003*L[2]*(q/60)+sold*.25,vo:.5}));tl23(`《${t.nm}》${c}`,`${g}。${ex}`);
   if(t.i>=t.st.length)ask('fn23',{},1)}
@@ -4476,6 +4476,20 @@ function ds24(i){const w=w24(),s=fd24(i);if(!s)return;const dt=U.dd24||dd24(),n=
 /* ---------- 第二十五部：粉絲聽懂演唱會 ment、看懂 emoji 彩蛋 ---------- */
 /* 語言順序：華|韓|英|日|法|義 */
 const L25=['zh','ko','en','ja','fr','it'],p25=s=>s.trim().split('\n').map(x=>x.split('|'));
+const CB25=/컴백|신곡|回歸|回归|新歌|新專輯|come ?back|new (song|album|single)|カムバ|新曲|nouvelle chanson|nouvel album|nuova canzone|nuovo album/i,SU25=/여름|夏|summer|\bété\b|estate/i;
+const NT25=[
+['cbs',{test:s=>CB25.test(s)&&SU25.test(s)},p25(`夏天是幾月幾號 / 請精確到分鐘|여름이 몇 월 며칠인데 / 분 단위로 말해 줘|summer WHEN / date and time please|夏って何月何日 / 分単位で教えて|l'été c'est quel jour / à la minute près svp|estate quando / giorno e ora per favore
+等等 剛剛那是劇透吧 / 公司知道嗎|잠깐 방금 스포한 거지 / 회사는 알아?|wait that was a spoiler / does the company know|待って今のネタバレだよね / 会社知ってる？|attends c'était un spoil / l'agence est au courant ?|aspetta era uno spoiler / l'agenzia lo sa?
+我夏天的行程全部取消 / 等你們|내 여름 일정 다 취소 / 기다린다|cancelling my whole summer / I'll be waiting|夏の予定全部キャンセル / 待ってる|j'annule tout mon été / je vous attends|cancello tutta l'estate / vi aspetto`)],
+['cb',{test:s=>CB25.test(s)&&!SU25.test(s)},p25(`回歸？？？ / 你剛剛說回歸？？？|컴백??? / 방금 컴백이라고 했어???|COMEBACK??? / did you just say comeback???|カムバ？？？ / 今カムバって言った？？？|COMEBACK ??? / t'as dit comeback ???|COMEBACK??? / hai detto comeback???
+終於 / 我把這句話截圖設成桌布了|드디어 / 이 말 캡처해서 배경화면 함|finally / screenshotted this for my wallpaper|やっと / スクショして壁紙にした|enfin / capture d'écran, fond d'écran|finalmente / screenshot, è il mio sfondo
+先給我主打歌的第一個字 / 一個字就好|타이틀곡 첫 글자만 / 딱 한 글자만|just give me the first letter of the title / one letter|タイトル曲の最初の一文字だけ / 一文字でいいから|juste la première lettre du titre / une seule|solo la prima lettera del titolo / una sola`)],
+['scr',/소리 ?질러|소리 ?지르|함성|尖叫|大聲(一點|叫)|make some noise|scream|騒げ|声出|faites du bruit|fate (un po' di )?(rumore|casino)|urla/i,p25(`啊啊啊啊啊啊啊啊 / 鄰居來敲門了|꺄아아아아아아악 / 옆집에서 문 두드림|AAAAAAAAAAAA / my neighbor is knocking|きゃあああああああ / 隣の人がドア叩いてる|AAAAAAAAAAAH / le voisin frappe à la porte|AAAAAAAAAAAA / il vicino sta bussando
+我在圖書館看到這則 / 我在心裡叫|도서관에서 봤는데 / 속으로 질렀다|reading this in the library / screaming internally|図書館で見ちゃった / 心の中で叫んだ|je lis ça à la bibliothèque / je crie intérieurement|lo leggo in biblioteca / urlo dentro
+昨天叫完 今天沒聲音 / 還是要叫|어제 지르고 목 나갔는데 / 그래도 지른다|lost my voice yesterday / screaming anyway|昨日叫んで声ない / それでも叫ぶ|plus de voix depuis hier / je crie quand même|ieri ho perso la voce / urlo lo stesso`)],
+['mon',/머니|\bmoney\b|マネー|錢錢|錢包|지갑|돈(줄|내|벌)/i,p25(`Money ㅋㅋㅋ / 終於講實話了|머니래ㅋㅋㅋ / 드디어 본심 나왔다|MONEY lol / finally the truth|マネーって笑 / ついに本音出た|MONEY mdr / enfin la vérité|MONEY ahah / finalmente la verità
+錢包：我準備好了 / 我：你沒有|지갑: 준비됐어 / 나: 너 비었잖아|my wallet: I'm ready / me: you're empty|財布「準備できた」 / 私「空じゃん」|mon portefeuille : je suis prêt / moi : t'es vide|il portafoglio: sono pronto / io: sei vuoto
+上次叫 honey / 這次叫 money / 我懂了|지난번엔 허니 / 이번엔 머니 / 알아들었어|last time honey / this time money / message received|この前はハニー / 今回はマネー / 了解です|la dernière fois honey / cette fois money / compris|prima honey / adesso money / capito`)]];
 const MT25=[
 ['last',/마지막 ?곡|마지막 ?노래|最後一首|最後一曲|last (song|one|track)|最後の曲|ラスト(曲|ソング)|dernière chanson|dernier morceau|ultima canzone|ultimo brano/i,p25(`不要最後一首啦 / 剛剛不是才開始嗎|마지막 곡 하지 마 / 방금 시작했잖아|no not the last song / didn't we JUST start|最後の曲やだ / さっき始まったばっかじゃん|non pas la dernière / ça vient de commencer|no l'ultima no / abbiamo appena iniziato
 每次都說最後一首 / 每次我都還沒準備好|맨날 마지막 곡이래 / 난 맨날 준비 안 됐는데|every time you say last song / every time I'm not ready|毎回最後の曲って言う / 毎回こっちは準備できてない|à chaque fois tu dis la dernière / à chaque fois je suis pas prête|dici sempre l'ultima / e io non sono mai pronta
@@ -4526,11 +4540,11 @@ one:p25(`為什麼有 {x} / {m} 在旁邊嗎|{x} 뭐야 / 옆에 {m} 있어?|why
 function eg25(t){const g=egg25(t);if(!g)return[];if(g.one)return[['one',{x:g.one.e,m:g.one.n}]];const o=[],E=g.A.map(a=>a.x).join(''),p=pick(g.A.filter(a=>a.i>=0&&!a.odd)),v={E,k:g.A.length,x:p.x,m:p.n};
   o.push([g.rain?'rain':'all',v]);if(g.odd&&g.odd.i>=0)o.push([g.grape?'grape':'odd',{...v,x:g.odd.x,m:g.odd.n}]);else o.push(Math.random()<.5&&g.me?['me',{...v,y:g.me.x}]:['all',v]);return o}
 const fl25=(s,v)=>s.replace(/\{(\w+)\}/g,(a,k)=>v[k]!=null?v[k]:a);
-function ln25(P,k,l,v){const e=fresh(P,'25'+k),i=Math.max(0,L25.indexOf(l));return ln(L25[i],fl25(e[i],v||{}),fl25(e[0],v||{}))}
+function ln25(P,k,l,v){P=P.filter(e=>!/time honey/.test(e[2])||(S.op||[]).some(y=>/honey|허니/i.test(y.s)));const e=fresh(P,'25'+k),i=Math.max(0,L25.indexOf(l));return ln(L25[i],fl25(e[i],v||{}),fl25(e[0],v||{}))}
 /* 挑出這則貼文值得接的梗 */
-function sp25(t,n,l){const q=eg25(t).map(([k,v])=>x=>ln25(EG25[k],k,x,v)),s=String(t),m=MT25.filter(x=>x[1].test(s)).map(x=>y=>ln25(x[2],x[0],y));const o=[];if(q[0])o.push(q[0]);if(m[0])o.push(m[0]);if(q[1])o.push(q[1]);o.push(...m.slice(1));
+function sp25(t,n,l){const q=eg25(t).map(([k,v])=>x=>ln25(EG25[k],k,x,v)),s=String(t),m=[...NT25,...MT25].filter(x=>x[1].test(s)).map(x=>y=>ln25(x[2],x[0],y));const o=[];if(q[0])o.push(q[0]);if(m[0])o.push(m[0]);if(q[1])o.push(q[1]);o.push(...m.slice(1));
   const F=l?[l]:['ko','en','ja','zh','fr','it'],r=[],u=[];for(const f of o.slice(0,n)){const c=F.filter(x=>!u.includes(x)),g=!u.length&&!l?'ko':pick(c.length?c:F);u.push(g);r.push(f(L25.includes(g)?g:'en'))}return r}
-{const a=fans21;fans21=function(t,n,l){const s=sp25(t,n+(eg25(t).length>1?1:0),l);return s.length>=n?s:[...s,...a(t,n-s.length,l)]}}
+{const a=fans21;fans21=function(t,n,l){const k=eg25(t).length>1?1:0,s=sp25(t,n+k+(NT25.filter(x=>x[1].test(String(t))).length>1?1:0),l);return s.length>=n?s:[...s,...a(t,n-s.length,l)]}}
 /* 全員都藏進去時：論壇開串，被換掉顏色的隊友會來問 */
 const TH25=[['{g} 이모지 숨은 의미 찾은 사람','有人發現 {g} emoji 的隱藏意思嗎'],['{n} 이번 글 마지막 줄 해석해 봄','我解讀了 {n} 這則的最後一排'],['{n} 이모지 그냥 쓰는 거 아니었네','原來 {n} 的 emoji 不是隨便放的']];
 const AS25=[['나는 왜 {x} 야? / 화난 건 아니고 진짜 궁금해서','為什麼我是 {x} / 不是生氣 是真的想知道'],['내 색 그거 아닌데ㅋㅋㅋ / 근데 {x} 귀여우니까 봐줄게','我的顏色不是那個啦ㅋㅋㅋ / 不過 {x} 很可愛 原諒你'],['팬들이 나보고 {x} 래 / 설명 좀','粉絲都叫我 {x} / 請解釋']];
@@ -4543,6 +4557,17 @@ const see25=x=>{if(!x||x.v25)return 0;x.v25=1;if(S.fan>50)th25(x.s);return 1};
 /* 舊貼文：粉絲後知後覺，補上留言 */
 const mig25=s=>{if(!s.deb||s.w25)return;const o=S;S=s;try{S.w25=1;(S.op||[]).slice(0,4).reverse().forEach(x=>{if(!x.v25&&Array.isArray(x.c)){const l=sp25(x.s,3,{wb:'zh',xhs:'zh'}[x.a]);if(l.length)x.c=[...l,...x.c].slice(0,5);see25(x)}else x.v25=1})}finally{S=o}};
 {const a=load;load=function(o){a(o);if(S===o){mig25(S);render()}}}
+
+/* 自己先劇透回歸：熱搜、經紀人 */
+const SP25=[['방금 무대에서 뭐라고 했어 / 회사 전화 계속 울려','你剛剛說了什麼 / 公司電話一直響'],['컴백 얘기 아직 비밀이라고 했잖아 / ...반응은 좋네','不是說回歸還要保密嗎 / ……不過反應很好'],['홍보팀이 보도자료를 새로 쓰고 있어 / 네 덕분에','宣傳組正在重寫新聞稿 / 託你的福']];
+function sp26(t){if(!S.deb||!CB25.test(t)||S.dn-(S.sp25||-99)<20)return;S.sp25=S.dn;const e=fresh(SP25,'sp25');push('mg',ln('ko',e[0],e[1]));hot(`${S.deb.g} 컴백 스포`,`${S.deb.g} 回歸劇透`)}
+{const a=ownGo;ownGo=function(){const n0=(S.op||[])[0];a();const x=(S.op||[])[0];if(x&&x!==n0){sp26(x.s);save('auto');render()}}}
+{const a=own22;own22=function(s,c,k){a(s,c,k);sp26(s)}}
+/* 以前被切短的話補回來；舊貼文補上新梗的留言 */
+const mig26=s=>{if(!s.deb||s.w26)return;const o=S;S=s;try{S.w26=1;const fx=x=>String(x||'').replace(/「([^」]{8,})…」/g,(m,p)=>{const q=(S.op||[]).find(y=>String(y.s).startsWith(p));return q?`「${q.s}」`:m});
+  if(S.w23)S.w23.tl.forEach(x=>{x.t=fx(x.t)});S.log.forEach(l=>{l.txt=fx(l.txt)});if(S.w22)S.w22.st=fx(S.w22.st);
+  (S.op||[]).slice(0,3).forEach(x=>{const m=NT25.filter(y=>y[1].test(String(x.s)));if(m.length&&Array.isArray(x.c)){const L=x.a==='wb'||x.a==='xhs'?['zh','zh','zh']:['ko','en','ja'];x.c=[...m.slice(0,3).map((y,i)=>ln25(y[2],y[0],L[i])),...x.c].slice(0,6)}});const c=(S.op||[])[0];if(c)sp26(c.s)}finally{S=o}};
+{const a=load;load=function(o){a(o);if(S===o){mig26(S);render()}}}
 
 /* ---------- 事件 ---------- */
 const AC={
